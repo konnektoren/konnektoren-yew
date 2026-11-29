@@ -1,9 +1,8 @@
 #[cfg(feature = "csr")]
+use super::browser;
+#[cfg(feature = "csr")]
 use crate::model::SpeechConfig;
 use yew::prelude::*;
-
-#[cfg(feature = "csr")]
-mod browser;
 
 #[derive(Properties, PartialEq)]
 pub struct ReadTextProps {
@@ -28,25 +27,4 @@ pub fn read_text(props: &ReadTextProps) -> Html {
     let _ = props;
 
     Html::default()
-}
-
-#[cfg(feature = "yew-preview")]
-mod preview {
-    use super::*;
-    use yew_preview::prelude::*;
-
-    yew_preview::create_preview!(
-        ReadText,
-        ReadTextProps {
-            text: "Hello, World!".into(),
-            lang: "en-US".into(),
-        },
-        (
-            "German",
-            ReadTextProps {
-                text: "Hallo, Welt!".into(),
-                lang: "de-DE".into(),
-            }
-        ),
-    );
 }

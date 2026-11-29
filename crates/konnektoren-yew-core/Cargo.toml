@@ -11,6 +11,7 @@ csr = [
     "yew/csr",
     "konnektoren-yew-i18n/csr",
     "dep:gloo-timers",
+    "dep:thiserror",
     "dep:wasm-bindgen",
     "web-sys/Window",
     "web-sys/SpeechSynthesis",
@@ -24,6 +25,7 @@ yew-preview = ["dep:yew-preview"]
 konnektoren-yew-i18n.workspace = true
 chrono = "0.4"
 gloo-timers = { version = "0.4", optional = true }
+thiserror = { workspace = true, optional = true }
 wasm-bindgen = { workspace = true, optional = true }
 web-sys = { workspace = true, features = ["HtmlInputElement", "HtmlSelectElement"] }
 yew.workspace = true
