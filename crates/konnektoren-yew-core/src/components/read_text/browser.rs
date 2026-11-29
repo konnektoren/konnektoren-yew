@@ -73,8 +73,17 @@ pub(crate) fn speak(text: &str, lang: &str, config: &SpeechConfig) -> impl FnOnc
                     let utterance = SpeechSynthesisUtterance::new_with_text(&text)?;
                     set(&utterance, "lang", &JsValue::from_str(&lang))?;
                     set(&utterance, "volume", &JsValue::from_f64(f64::from(volume)))?;
-                    let callback = Closure::<dyn FnMut(JsValue)>::new(|_| {
-                        warn("ReadText: speech playback failed")
+                    let callback = Closure::<dyn FnMut(JsValue)>::new(|event: JsValue| {
+                        let error = property(&event, "error")
+                            .ok()
+                            .and_then(|value| value.as_string());
+                        match error.as_deref() {
+                            Some("canceled" | "interrupted") => {}
+                            Some(code) => {
+                                warn(&format!("ReadText: speech playback failed ({code})"))
+                            }
+                            None => warn("ReadText: speech playback failed (unknown error)"),
+                        }
                     });
                     set(&utterance, "onerror", callback.as_ref())?;
                     *on_error.borrow_mut() = Some((utterance.clone(), callback));
