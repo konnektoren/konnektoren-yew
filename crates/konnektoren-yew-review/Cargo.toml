@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Challenge reviews and ratings for Konnektoren applications"
+readme = "README.md"
 
 [features]
 default = []

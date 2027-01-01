@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Seasonal event scheduling and components"
+readme = "README.md"
 
 [features]
 default = []

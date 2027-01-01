@@ -5,6 +5,12 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Yew component library for Konnektoren language learning applications"
+readme = "README.md"
+
+[package.metadata.release]
+tag = true
+tag-name = "v{{version}}"
+pre-release-hook = ["git", "cliff", "--offline", "--no-exec", "--tag", "v{{version}}", "--output", "CHANGELOG.md"]
 
 [workspace]
 members = ["crates/konnektoren-yew-seasonal-event", "crates/konnektoren-yew-web-analytics", "crates/konnektoren-yew-review", "crates/konnektoren-yew-navigation", "crates/konnektoren-yew-i18n", "crates/konnektoren-yew-faq", "crates/konnektoren-yew-history", "crates/konnektoren-yew-core", "crates/konnektoren-yew-playback"]

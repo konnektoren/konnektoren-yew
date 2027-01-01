@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Reusable navigation components for Konnektoren applications"
+readme = "README.md"
 
 [features]
 default = []

@@ -126,3 +126,14 @@ catalog-quick:
     find dist -name "*.css" | sort | xargs cat > dist/.catalog-combined.css
     OUTPUT=dist/catalog.html CSS_FILE=dist/.catalog-combined.css cargo run --bin catalog --features catalog
     rm -f dist/.catalog-combined.css
+
+# Run formatting check, lint and tests
+check: fmt-check lint test
+
+# Regenerate the changelog without bumping or tagging
+changelog:
+    git cliff --offline --no-exec --output CHANGELOG.md
+
+# Bump patch by default, or choose minor, major, or an explicit X.Y.Z; commit and tag
+release VERSION="patch":
+    cargo release {{quote(VERSION)}} --workspace --execute --no-confirm

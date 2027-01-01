@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Basic stateless Yew components shared by the Konnektoren crates: status panels, icons, pills, stat grids, times, filtered lists"
+readme = "README.md"
 
 [features]
 default = []

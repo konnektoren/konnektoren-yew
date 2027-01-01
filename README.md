@@ -121,6 +121,8 @@ just test-i18n
 *   **Format code:** `just fmt`
 *   **Check formatting:** `just fmt-check`
 *   **Lint code:** `just lint` (runs `clippy` with warnings as errors)
+*   **Check everything:** `just check` (formatting, lint and tests)
+*   **Release:** `just release`, see [RELEASING.md](RELEASING.md)
 *   **Update dependencies:** `just update`
 
 ## 📦 Project Structure
