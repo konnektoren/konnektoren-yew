@@ -1,4 +1,4 @@
-use super::*;
+use crate::*;
 use konnektoren_yew_i18n::use_i18n;
 use yew::prelude::*;
 use yew_preview::prelude::*;
@@ -244,4 +244,147 @@ yew_preview::create_preview!(
             nested: true
         }
     ),
+);
+
+/// Keeps bars that are fixed to the viewport inside the preview.
+fn in_place() -> Classes {
+    classes!("navigation-preview__bar")
+}
+
+fn group() -> NavItem<Route> {
+    NavItem::Group {
+        name: "More",
+        icon: html! { <span>{"⋯"}</span> },
+        items: links(),
+    }
+}
+
+fn link_props(compact: bool, active_route: Option<Route>) -> NavigationLinkProps<Route> {
+    NavigationLinkProps {
+        to: Route::Settings,
+        name: "Settings".into(),
+        icon: html! { <i class="fa-solid fa-cog" /> },
+        active_route,
+        compact,
+        on_navigate: Callback::noop(),
+    }
+}
+
+yew_preview::create_preview!(
+    NavigationLink<Route>,
+    link_props(false, None),
+    ("active", link_props(false, Some(Route::Settings))),
+    ("compact", link_props(true, None)),
+);
+
+fn links_props(items: Vec<NavItem<Route>>, compact: bool) -> NavigationLinksProps<Route> {
+    NavigationLinksProps {
+        items,
+        active_route: Some(Route::Home),
+        compact,
+        on_navigate: Callback::noop(),
+    }
+}
+
+yew_preview::create_preview!(
+    NavigationLinks<Route>,
+    links_props(links(), false),
+    ("compact", links_props(links(), true)),
+    ("group", links_props(vec![group()], false)),
+);
+
+yew_preview::create_preview!(
+    NavigationMenu<Route>,
+    MenuProps {
+        items: [links(), vec![group()]].concat(),
+        classes: in_place(),
+        label: "Main navigation".into(),
+    },
+);
+
+fn bar_props(layout: NavigationBarLayout) -> NavigationBarProps<Route> {
+    NavigationBarProps {
+        items: links(),
+        classes: in_place(),
+        layout,
+        brand: html! { <a href="/">{"Konnektoren"}</a> },
+        actions: html! { <button type="button">{"Language"}</button> },
+        secondary_items: links(),
+        label: "Main navigation".into(),
+        secondary_label: "More".into(),
+        active_route: Some(Route::Home),
+    }
+}
+
+yew_preview::create_preview!(
+    NavigationBar<Route>,
+    bar_props(NavigationBarLayout::Inline),
+    ("toolbar", bar_props(NavigationBarLayout::Toolbar)),
+    ("bottom", bar_props(NavigationBarLayout::Bottom)),
+);
+
+yew_preview::create_preview!(
+    ResponsiveNavigation<Route>,
+    ResponsiveNavigationProps {
+        items: links(),
+        brand: html! { <a href="/">{"Konnektoren"}</a> },
+        tools: html! { <button type="button">{"Language"}</button> },
+        secondary_items: links(),
+        label: "Main navigation".into(),
+        secondary_label: "More".into(),
+        active_route: Some(Route::Home),
+        content_target: None,
+        header_classes: Classes::new(),
+        bottom_classes: in_place(),
+    },
+);
+
+fn favourites_props(selected: &[&str], max: usize) -> NavigationFavouritesProps<Route> {
+    NavigationFavouritesProps {
+        items: ["home", "settings"]
+            .into_iter()
+            .map(String::from)
+            .zip(links())
+            .collect(),
+        selected: selected.iter().map(ToString::to_string).collect(),
+        on_toggle: Callback::noop(),
+        on_reorder: Callback::noop(),
+        fixed_items: Vec::new(),
+        max,
+        description: "Choose favourites for your navigation.".into(),
+        secondary_label: "Others".into(),
+    }
+}
+
+yew_preview::create_preview!(
+    NavigationFavourites<Route>,
+    favourites_props(&["home"], 4),
+    ("limit reached", favourites_props(&["settings"], 1)),
+);
+
+yew_preview::create_preview_with_tests!(
+    component: NavigationHeader,
+    default_props: NavigationHeaderProps {
+        brand: html! { <a href="/">{"Konnektoren"}</a> },
+        classes: Classes::new(),
+        tools: html! { <button type="button">{"Language"}</button> },
+        children: Children::default(),
+        content_target: None,
+    },
+    variants: [(
+        "with navigation",
+        NavigationHeaderProps {
+            brand: html! { <a href="/">{"Konnektoren"}</a> },
+            classes: Classes::new(),
+            tools: html! { <button type="button">{"Language"}</button> },
+            children: Children::new(vec![html! {
+                <NavigationBar<Route> items={links()} active_route={Some(Route::Home)} />
+            }]),
+            content_target: None,
+        }
+    )],
+    tests: [
+        ("Shows the brand", has_class("navigation-header__brand"), has_text("Konnektoren")),
+        ("Shows the tools", has_class("navigation-header__tools"), has_text("Language")),
+    ]
 );

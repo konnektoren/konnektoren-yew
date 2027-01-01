@@ -1,4 +1,5 @@
-use super::{NavItem, NavigationLink};
+use super::NavigationLink;
+use crate::NavItem;
 use konnektoren_yew_i18n::use_i18n;
 use yew::prelude::*;
 use yew_router::Routable;

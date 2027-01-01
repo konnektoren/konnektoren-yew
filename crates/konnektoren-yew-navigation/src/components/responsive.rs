@@ -1,4 +1,5 @@
-use super::{NavItem, NavigationBar, NavigationBarLayout, NavigationHeader};
+use super::{NavigationBar, NavigationBarLayout, NavigationHeader};
+use crate::NavItem;
 use yew::prelude::*;
 use yew_router::Routable;
 

@@ -1,4 +1,4 @@
-use super::{PlaybackOptions, PlaybackState, use_playback, use_playback_keys};
+use crate::engine::{PlaybackOptions, PlaybackState, use_playback, use_playback_keys};
 use crate::{
     Excursion, PlaybackClickWave, PlaybackCursor, PlaybackHighlight, PlaybackNotification,
     PlaybackProgress,

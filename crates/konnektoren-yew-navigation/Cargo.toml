@@ -26,3 +26,9 @@ yew-preview = { workspace = true, optional = true }
 yew = { workspace = true, features = ["ssr"] }
 tokio = { workspace = true, features = ["rt", "macros"] }
 serde_json.workspace = true
+
+# The tests of `create_preview_with_tests!` render without the i18n provider, so they are
+# ignored here; `tests/previews.rs` of `konnektoren-yew` runs the same checks inside it.
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+paste.workspace = true
+yew-preview = { workspace = true, features = ["testing", "tests-ignored"] }

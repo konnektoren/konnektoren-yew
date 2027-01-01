@@ -6,6 +6,8 @@ pub mod analytics;
 pub mod app_dependencies;
 pub mod app_version;
 mod badge;
+#[cfg(feature = "effects")]
+pub mod blink_animation;
 #[cfg(feature = "certificates")]
 mod certificates;
 pub mod challenge;
@@ -30,6 +32,7 @@ pub mod game_path;
 #[cfg(feature = "gdrive")]
 pub mod gdrive_backup;
 pub mod inbox;
+pub(crate) mod inbox_manager;
 pub mod leaderboard;
 pub mod license_credits;
 pub mod logo;
@@ -41,6 +44,7 @@ pub mod music;
 #[cfg(feature = "navigation")]
 pub mod navigation;
 pub mod profile;
+pub(crate) mod profile_points_manager;
 pub mod progress_bar;
 #[cfg(feature = "review")]
 mod review_client;

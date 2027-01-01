@@ -5,7 +5,9 @@ use crate::prelude::create_i18n_config;
 use crate::components::chat::ChatComponent;
 
 #[cfg(feature = "yew-preview")]
-use crate::components::navigation::preview::{ExampleFavourites, ExampleMenu, ExampleNavigation};
+use crate::components::navigation::preview::{
+    ExampleFavourites, ExampleMenu, ExampleNavigation, Route,
+};
 
 #[cfg(feature = "yew-preview")]
 use crate::prelude::*;
@@ -139,7 +141,7 @@ pub fn preview_groups() -> ComponentList {
             #[cfg(feature = "csr")]
             loaded_multiple_choice,
             #[cfg(feature = "effects")]
-            crate::effects::blink_animation::preview::BlinkAnimationDemo::preview(),
+            crate::effects::BlinkAnimation::preview(),
             MultipleChoiceComponent::preview(),
             MultipleChoice4Component::preview(),
             MultipleChoiceCircleComponent::preview(),
@@ -245,7 +247,8 @@ pub fn preview_groups() -> ComponentList {
         create_component_group!(
             "Profile",
             ProfileConfigComponent::preview(),
-            ProfilePointsComponent::preview()
+            ProfilePointsComponent::preview(),
+            ProfilePointsManager::preview(),
         ),
         create_component_group!(
             "Game",
@@ -307,7 +310,19 @@ pub fn preview_groups() -> ComponentList {
             CertificateComponent::preview(),
             CertificateImageComponent::preview()
         ),
-        create_component_group!("Navigation", ExampleNavigation::preview(), ExampleMenu::preview(), ExampleFavourites::preview()),
+        create_component_group!(
+            "Navigation",
+            ExampleNavigation::preview(),
+            ExampleMenu::preview(),
+            ExampleFavourites::preview(),
+            NavigationHeader::preview(),
+            NavigationBar::<Route>::preview(),
+            NavigationMenu::<Route>::preview(),
+            ResponsiveNavigation::<Route>::preview(),
+            NavigationFavourites::<Route>::preview(),
+            NavigationLinks::<Route>::preview(),
+            NavigationLink::<Route>::preview(),
+        ),
         #[cfg(feature = "marketplace")]
         create_component_group!(
             "Marketplace",
@@ -339,6 +354,7 @@ pub fn preview_groups() -> ComponentList {
             SocialLinks::preview(),
             Logo::preview(),
             InboxComponent::preview(),
+            crate::managers::InboxManager::preview(),
             SeoComponent::preview(),
             #[cfg(feature = "chat")]
             ChatComponent::preview(),

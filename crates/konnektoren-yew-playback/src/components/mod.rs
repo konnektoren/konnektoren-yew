@@ -4,6 +4,8 @@ mod exit;
 mod highlight;
 mod notification;
 mod overlay;
+#[cfg(feature = "yew-preview")]
+pub(crate) mod preview;
 mod progress;
 mod status;
 

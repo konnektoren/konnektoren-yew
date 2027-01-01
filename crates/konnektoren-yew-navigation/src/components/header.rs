@@ -1,7 +1,7 @@
 use konnektoren_yew_i18n::use_i18n;
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, PartialEq, Clone)]
 pub struct NavigationHeaderProps {
     pub brand: Html,
     /// Additional classes for app-specific styling.

@@ -150,7 +150,7 @@ konnektoren-yew/
 │   │   └── ...              # Other generic components
 │   ├── effects/             # UI-specific effects (e.g., animations, text-to-speech)
 │   ├── i18n/                # Internationalization logic and utilities
-│   ├── managers/            # Components for managing global state and interacting with providers
+│   ├── managers/            # Connects components to global state; the components live in components/
 │   ├── model/               # Application-specific data structures
 │   ├── providers/           # Yew Context Providers for global state and dependency injection
 │   ├── repository/          # Data persistence layer (local storage, GDrive, traits)

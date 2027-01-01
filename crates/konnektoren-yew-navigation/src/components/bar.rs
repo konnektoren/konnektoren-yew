@@ -1,4 +1,5 @@
-use super::{NavItem, NavigationLinks};
+use super::NavigationLinks;
+use crate::NavItem;
 use konnektoren_yew_i18n::use_i18n;
 use yew::prelude::*;
 use yew_router::prelude::{Routable, use_route};
@@ -44,7 +45,7 @@ pub fn navigation_bar<Route: Routable + 'static>(props: &NavigationBarProps<Rout
         let menu_open = menu_open.clone();
         use_effect_with(current, move |_| menu_open.set(false));
     }
-    super::use_navigation_dismiss(root.clone(), menu_open.clone());
+    crate::use_navigation_dismiss(root.clone(), menu_open.clone());
     let on_navigate = {
         let menu_open = menu_open.clone();
         Callback::from(move |()| menu_open.set(false))

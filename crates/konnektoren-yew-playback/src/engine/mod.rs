@@ -1,15 +1,13 @@
 mod keys;
 mod playback;
-#[cfg(feature = "yew-preview")]
-mod preview;
 mod runtime;
 mod target;
 mod timer;
 
+#[cfg(feature = "yew-preview")]
+pub use crate::components::preview::PlaybackEnginePreview;
 pub use keys::use_playback_keys;
 pub use playback::{PlaybackEngine, PlaybackHost, PlaybackOutcome, PlaybackState, PlaybackToken};
-#[cfg(feature = "yew-preview")]
-pub use preview::PlaybackEnginePreview;
 pub use runtime::{
     ClickEffect, PlaybackCommand, PlaybackControls, PlaybackHandle, PlaybackOptions, StepRunner,
     StepTask, use_playback,

@@ -3,7 +3,7 @@ use crate::prelude::use_inbox;
 use std::rc::Rc;
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, PartialEq, Clone)]
 pub struct InboxManagerProps {
     #[prop_or_default]
     pub children: Option<ChildrenWithProps<InboxComponent>>,
@@ -44,4 +44,17 @@ pub fn inbox_manager(props: &InboxManagerProps) -> Html {
             };
         }
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    yew_preview::create_preview_with_tests!(
+        component: InboxManager,
+        default_props: InboxManagerProps { children: None },
+        variants: [],
+        tests: [("Shows the stored inbox", exists("inbox-component"))]
+    );
 }

@@ -14,11 +14,11 @@
 mod event;
 #[cfg(feature = "gtm")]
 pub mod gtm;
-mod provider;
+mod providers;
 
 pub use event::{Parameters, TrackError, TrackResult, WebAnalytics};
 #[cfg(feature = "gtm")]
 pub use gtm::{GtmAnalytics, track_event};
-pub use provider::{
+pub use providers::{
     AnalyticsContext, WebAnalyticsProvider, WebAnalyticsProviderProps, use_web_analytics,
 };

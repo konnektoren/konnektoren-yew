@@ -122,4 +122,14 @@ pub mod preview {
             }
         )
     );
+
+    /// Shown on the demo element: on its own, the component only renders a `<style>`.
+    impl Preview for BlinkAnimation {
+        fn preview() -> ComponentItem {
+            ComponentItem {
+                name: "BlinkAnimation".to_string(),
+                ..BlinkAnimationDemo::preview()
+            }
+        }
+    }
 }

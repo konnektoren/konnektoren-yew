@@ -1,6 +1,6 @@
 #[cfg(feature = "csr")]
-use super::supported_language_from_candidates;
-use super::{I18nContext, SelectedLanguage, supported_language_code};
+use crate::i18n::supported_language_from_candidates;
+use crate::i18n::{I18nContext, SelectedLanguage, supported_language_code};
 use crate::model::Settings;
 use crate::providers::use_settings;
 use konnektoren_rs::platform::i18n::I18nConfig;
