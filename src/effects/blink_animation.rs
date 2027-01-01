@@ -89,7 +89,7 @@ pub mod preview {
     pub fn blink_animation_demo(props: &BlinkAnimationDemoProps) -> Html {
         html! {
             <>
-                <div id="blink-animation-demo" style="padding: 2rem; border: 1px solid #ccc;">
+                <div id="blink-animation-demo" class="border border-base-300 p-8">
                     { "Blink target" }
                 </div>
                 <BlinkAnimation

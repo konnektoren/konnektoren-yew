@@ -1,3 +1,19 @@
+/* Fixed colours: the map is drawn on a background image, not on a theme surface. */
+:root {
+  --map-on-image: #fff;
+  --map-title-shadow: rgba(0, 0, 0, 0.6);
+  --map-selected-glow: rgba(240, 165, 0, 0.8);
+  --map-locked: #888;
+  --map-locked-stroke: #555;
+  --map-path: rgba(255, 255, 255, 0.6);
+  --map-label-shadow: rgba(0, 0, 0, 0.8);
+  --map-control-border: rgba(255, 255, 255, 0.4);
+  --map-control: rgba(0, 0, 0, 0.65);
+  --map-control-hover: rgba(0, 0, 0, 0.85);
+  --map-control-border-hover: rgba(255, 255, 255, 0.7);
+  --map-control-active: rgba(255, 255, 255, 0.15);
+}
+
 .map {
   position: relative;
   width: 100%;
@@ -19,7 +35,7 @@
   z-index: 10;
   pointer-events: none;
   font-size: 1.1rem;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 3px var(--map-title-shadow);
 }
 
 .game-map-svg {
@@ -30,29 +46,29 @@
 
 /* Challenge nodes */
 .selected-circle {
-  fill: var(--color-primary, #f0a500);
-  stroke: #fff;
+  fill: var(--color-primary);
+  stroke: var(--map-on-image);
   stroke-width: 0.3;
-  filter: drop-shadow(0 0 4px rgba(240, 165, 0, 0.8));
+  filter: drop-shadow(0 0 4px var(--map-selected-glow));
   cursor: pointer;
   transition: r 0.15s ease;
 }
 
 .unselected-circle {
-  fill: var(--color-secondary, #3a86ff);
-  stroke: #fff;
+  fill: var(--color-secondary);
+  stroke: var(--map-on-image);
   stroke-width: 0.3;
   cursor: pointer;
   transition: fill 0.2s ease;
 }
 
 .unselected-circle:hover {
-  fill: var(--color-primary, #f0a500);
+  fill: var(--color-primary);
 }
 
 .locked-circle {
-  fill: #888;
-  stroke: #555;
+  fill: var(--map-locked);
+  stroke: var(--map-locked-stroke);
   stroke-width: 0.3;
   cursor: not-allowed;
   opacity: 0.6;
@@ -64,16 +80,16 @@
 
 /* Path between challenges */
 .map-path {
-  stroke: rgba(255, 255, 255, 0.6);
+  stroke: var(--map-path);
   stroke-dasharray: 4 3;
 }
 
 /* Challenge labels */
 .map-challenge-label {
-  fill: #fff;
+  fill: var(--map-on-image);
   font-weight: 600;
   pointer-events: none;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 2px var(--map-label-shadow);
 }
 
 /* Zoom controls — top-right, clear of any bottom UI */
@@ -90,10 +106,10 @@
 .zoom-controls button {
   width: 2.4rem;
   height: 2.4rem;
-  border: 2px solid rgba(255, 255, 255, 0.4);
+  border: 2px solid var(--map-control-border);
   border-radius: 6px;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+  background: var(--map-control);
+  color: var(--map-on-image);
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
@@ -105,10 +121,10 @@
 }
 
 .zoom-controls button:hover {
-  background: rgba(0, 0, 0, 0.85);
-  border-color: rgba(255, 255, 255, 0.7);
+  background: var(--map-control-hover);
+  border-color: var(--map-control-border-hover);
 }
 
 .zoom-controls button:active {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--map-control-active);
 }

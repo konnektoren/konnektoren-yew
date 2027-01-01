@@ -150,7 +150,7 @@ pub fn session_provider<C: SavedChallenge>(props: &SessionProviderProps<C>) -> H
     html! {
         <ContextProvider<SessionContext<C>> {context}>
             if let Some(err_msg) = (*error).clone() {
-                <div class="error-message" style="color: red; padding: 1em; margin: 1em; border: 1px solid red;">
+                <div class="error-message">
                     <h3>{"Session Error"}</h3>
                     <p>{err_msg}</p>
                 </div>

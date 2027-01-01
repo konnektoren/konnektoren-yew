@@ -1,10 +1,10 @@
 @import "./card.css";
-@import "./ad-card.css";
-@import "./button-group.css";
-@import "./input-field.css";
-@import "./badge-group.css";
+@import "./ad_card.css";
+@import "./button_group.css";
+@import "./input_field.css";
+@import "./badge_group.css";
 @import "./media.css";
 @import "./table.css";
 @import "./list.css";
-@import "./navigation-item.css";
+@import "./navigation_item.css";
 @import "./progress.css";

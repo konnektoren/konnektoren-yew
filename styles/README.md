@@ -47,23 +47,23 @@ Multi-atom patterns that form a reusable UI unit. Each molecule composes atoms a
 | File | Utilities |
 |------|-----------|
 | `card.css` | `card-base`, `card-interactive`, `card-header`, `card-title`, `card-content`, `card-footer`, `value-display`, `value-display-large`, `value-display-label` |
-| `button-group.css` | `button-group` |
-| `input-field.css` | `input-field`, `input-label`, `input-hint`, `input-error` |
-| `badge-group.css` | `badge-group`, `badge-interactive`, `badge-status`, `badge-success/error/warning/info-soft` |
-| `navigation-item.css` | `nav-item`, `nav-item-active`, `nav-item-icon`, `nav-item-label`, `nav-item-horizontal` |
+| `button_group.css` | `button-group` |
+| `input_field.css` | `input-field`, `input-label`, `input-hint`, `input-error` |
+| `badge_group.css` | `badge-group`, `badge-interactive`, `badge-status`, `badge-success/error/warning/info-soft` |
+| `navigation_item.css` | `nav-item`, `nav-item-active`, `nav-item-icon`, `nav-item-label`, `nav-item-horizontal` |
 | `progress.css` | `progress-track`, `progress-fill`, `progress-fill-gradient`, `progress-fill-primary/success/warning/error` |
 | `list.css` | `list-base`, `list-spaced`, `list-item-base`, `list-item-interactive` |
 | `table.css` | `table-base`, `table-header`, `table-header-cell`, `table-row`, `table-cell`, `table-row-success/error/highlighted` |
 | `media.css` | `media-container`, `media-image`, `media-image-hover`, `media-image-standalone`, `media-icon` |
-| `ad-card.css` | `ad-card-base`, `ad-card-interactive`, `ad-button` |
+| `ad_card.css` | `ad-card-base`, `ad-card-interactive`, `ad-button` |
 
 ### templates/
 Domain-specific compositional patterns for common page types. Build on atoms, molecules, and DaisyUI.
 
 | File | Utilities |
 |------|-----------|
-| `challenge-layout.css` | `challenge-layout-content`, `challenge-question-card`, `challenge-options-grid-2x2`, `challenge-option-card`, `challenge-help-card` |
-| `result-layout.css` | `result-summary-card`, `result-header`, `result-header-excellent/good/fair/poor`, `result-content` |
+| `challenge_layout.css` | `challenge-layout-content`, `challenge-question-card`, `challenge-options-grid-2x2`, `challenge-option-card`, `challenge-help-card` |
+| `result_layout.css` | `result-summary-card`, `result-header`, `result-header-excellent/good/fair/poor`, `result-content` |
 
 ### layouts/
 Page-level structural shells — the outermost wrappers a page renders into.

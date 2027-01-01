@@ -1,0 +1,110 @@
+/* Progress dots */
+.introjs-progress {
+    padding: 0 16px;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+}
+
+.introjs-progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--tour-disabled);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.introjs-progress-dot.active {
+    background-color: var(--tour-accent);
+    transform: scale(1.3);
+}
+
+.introjs-progress-dot:hover {
+    background-color: var(--tour-disabled-text);
+    transform: scale(1.2);
+}
+
+/* Navigation buttons */
+.introjs-button {
+    background-color: var(--tour-accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    margin: 0 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.introjs-button:hover {
+    background-color: var(--tour-accent-hover);
+    box-shadow: 0 4px 12px var(--tour-accent-shadow);
+    transform: translateY(-2px);
+}
+
+.introjs-button:active {
+    background-color: var(--tour-accent-active);
+    transform: translateY(0);
+}
+
+.introjs-button:disabled {
+    background-color: var(--tour-disabled);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.introjs-button.introjs-prevbutton {
+    background-color: var(--tour-muted);
+}
+
+.introjs-button.introjs-prevbutton:hover {
+    background-color: var(--tour-muted-hover);
+}
+
+.introjs-button.introjs-prevbutton:disabled {
+    background-color: var(--tour-disabled);
+    color: var(--tour-disabled-text);
+}
+
+/* Navigation container */
+.introjs-tooltipbuttons {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--tour-border);
+    background-color: var(--tour-surface-alt);
+    border-radius: 0 0 8px 8px;
+}
+
+/* Tooltip footer */
+.introjs-tooltipfooter {
+    display: none;
+}
+
+/* Focus/accessibility */
+.introjs-button:focus,
+.introjs-skipbutton:focus,
+.introjs-progress-dot:focus {
+    outline: 2px solid var(--tour-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .introjs-tooltipbuttons {
+        padding: 10px 12px;
+        flex-wrap: wrap;
+    }
+
+    .introjs-button {
+        flex: 1;
+        min-width: 80px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}

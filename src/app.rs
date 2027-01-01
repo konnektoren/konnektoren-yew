@@ -402,33 +402,18 @@ pub fn App() -> Html {
         <DesignProvider>
         <I18nProvider config={i18n_config}>
             <GameControllerProvider>
-            <div style="
-                font-family: Arial, sans-serif;
-                height: 100vh;
-                display: flex;
-                flex-direction: column;
-                overflow: hidden;
-            ">
-                <div style="
-                    padding: 10px;
-                    background-color: #f8f8f8;
-                    border-bottom: 1px solid #ccc;
-                    flex-shrink: 0;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    position: relative;
-                ">
-                    <h1 id="component-preview-title" style="text-align: center; margin: 0;">
+            <div class="preview-gallery">
+                <div class="preview-gallery__header">
+                    <h1 id="component-preview-title" class="preview-gallery__title">
                         { "Konnektoren Yew Components" }
                     </h1>
                     <a href="catalog.html"
                        target="_blank" rel="noopener noreferrer"
-                       style="position: absolute; right: 16px; color: #586069; font-size: 0.8rem; text-decoration: none; padding: 3px 10px; border: 1px solid #ccc; border-radius: 12px; white-space: nowrap;">
+                       class="preview-gallery__catalog">
                         { "\u{1F4C4} Catalog" }
                     </a>
                 </div>
-                <div style="flex: 1; overflow: hidden;">
+                <div class="preview-gallery__content">
                     <PreviewPage {groups} />
                 </div>
                 <div>

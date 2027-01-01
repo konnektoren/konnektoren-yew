@@ -246,7 +246,7 @@ mod preview {
     #[function_component(PreviewContent)]
     fn preview_content() -> Html {
         html! {
-            <div style="width: 200px; height: 200px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+            <div class="flex size-[200px] items-center justify-center bg-base-200">
                 {"Swipe me!"}
             </div>
         }

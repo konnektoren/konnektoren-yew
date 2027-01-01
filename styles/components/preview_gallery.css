@@ -1,0 +1,23 @@
+/* Shell of the component gallery (`yew-preview` feature). */
+.preview-gallery {
+    @apply flex h-screen flex-col overflow-hidden;
+    font-family: Arial, sans-serif;
+}
+
+.preview-gallery__header {
+    @apply relative flex shrink-0 items-center justify-center p-2.5;
+    @apply border-b border-base-300 bg-base-200;
+}
+
+.preview-gallery__title {
+    @apply m-0 text-center;
+}
+
+.preview-gallery__catalog {
+    @apply absolute right-4 rounded-xl border border-base-300 px-2.5 py-[3px];
+    @apply text-[0.8rem] whitespace-nowrap text-base-content/70;
+}
+
+.preview-gallery__content {
+    @apply flex-1 overflow-hidden;
+}

@@ -34,7 +34,8 @@
     @apply absolute top-1/2 left-1/2;
     @apply -translate-x-1/2 -translate-y-1/2;
     @apply text-2xl text-white;
-    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+    --video-play-shadow: rgba(0, 0, 0, 0.5);
+    filter: drop-shadow(2px 2px 4px var(--video-play-shadow));
     transition: transform 0.2s ease;
 }
 

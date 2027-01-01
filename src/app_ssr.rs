@@ -187,24 +187,13 @@ pub fn App() -> Html {
         <DesignProvider>
         <I18nProvider config={i18n_config}>
             <GameControllerProvider>
-            <div style="
-                font-family: Arial, sans-serif;
-                height: 100vh;
-                display: flex;
-                flex-direction: column;
-                overflow: hidden;
-            ">
-                <div style="
-                    padding: 10px;
-                    background-color: #f8f8f8;
-                    border-bottom: 1px solid #ccc;
-                    flex-shrink: 0;
-                ">
-                    <h1 style="text-align: center;">
+            <div class="preview-gallery">
+                <div class="preview-gallery__header">
+                    <h1 class="preview-gallery__title">
                         { "Konnektoren Yew Components" }
                     </h1>
                 </div>
-                <div style="flex: 1; overflow: hidden;">
+                <div class="preview-gallery__content">
                     <PreviewPage {groups} />
                 </div>
                 <div>

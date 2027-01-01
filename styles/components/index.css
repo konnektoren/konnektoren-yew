@@ -12,6 +12,7 @@
 @import "./challenge_presence.css";
 @import "./certificates/index.css";
 @import "./domain_selector.css";
+@import "./error_message.css";
 @import "./feedback_popup.css";
 @import "./gdrive_backup.css";
 @import "./inbox.css";
@@ -19,6 +20,7 @@
 @import "./license_credits.css";
 @import "./logo.css";
 @import "./marketplace/index.css";
+@import "./preview_gallery.css";
 @import "./profile_config.css";
 @import "./profile_points.css";
 @import "./progress_bar.css";

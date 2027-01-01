@@ -5,7 +5,6 @@
 .social-links__link {
     @apply transition-transform duration-300 ease-in-out;
     @apply inline-flex items-center justify-center no-underline;
-    display: inline-flex !important;
     position: relative;
 }
 

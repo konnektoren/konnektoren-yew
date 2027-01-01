@@ -1,0 +1,63 @@
+/* Overrides for the Intro.js markup of yew-tou-rs, whose class names are not BEM. */
+
+/* Tour container */
+.tour {
+    --tour-accent-hover: #0056b3;
+    --tour-accent: #007bff;
+    --tour-accent-active: #004085;
+    --tour-heading: #111827;
+    --tour-close-hover: #1f2937;
+    --tour-text: #374151;
+    --tour-muted-hover: #4b5563;
+    --tour-muted: #6b7280;
+    --tour-disabled-text: #9ca3af;
+    --tour-disabled: #d1d5db;
+    --tour-border: #e5e7eb;
+    --tour-track: #f3f4f6;
+    --tour-surface-alt: #f9fafb;
+    --tour-code: #d97706;
+    --tour-backdrop: rgba(0, 0, 0, 0.6);
+    --tour-highlight: rgba(0, 123, 255, 0.5);
+    --tour-shadow: rgba(0, 0, 0, 0.16);
+    --tour-accent-shadow: rgba(0, 86, 179, 0.3);
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.tour * {
+    box-sizing: border-box;
+}
+
+/* Overlay - the dark backdrop */
+.introjs-overlay {
+    background-color: var(--tour-backdrop);
+    pointer-events: auto;
+    z-index: 9998;
+}
+
+/* Floating element (invisible highlight area) */
+.introjsFloatingElement {
+    position: fixed;
+    border: 3px solid var(--tour-highlight);
+    border-radius: 8px;
+    box-shadow: 0 0 0 9999px var(--tour-backdrop);
+    z-index: 9999;
+    pointer-events: none;
+    background-color: transparent;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Tooltip reference layer */
+.introjs-tooltipReferenceLayer {
+    z-index: 9999;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .introjsFloatingElement {
+        border-width: 2px;
+    }
+}

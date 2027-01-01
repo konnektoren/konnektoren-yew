@@ -125,6 +125,6 @@
 /* Print - hide feedback */
 @media print {
     .feedback {
-        display: none !important;
+        display: none;
     }
 }

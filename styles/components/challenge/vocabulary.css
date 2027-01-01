@@ -234,8 +234,8 @@
         animation: none;
     }
 
-    .vocabulary-card__icon-image {
-        animation-play-state: paused !important;
+    .vocabulary-card .vocabulary-card__icon-image {
+        animation-play-state: paused;
     }
 }
 
