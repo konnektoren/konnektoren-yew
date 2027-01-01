@@ -60,7 +60,7 @@ pub fn share_page_comp(props: &SharePageProps) -> Html {
     html! {
         <div class="share-page">
             <input type="text" class="share-page__input" readonly=true value={share_url.clone()} />
-            <button onclick={on_share_click} class="btn btn--primary">{ i18n.t("Share") }</button>
+            <button onclick={on_share_click} class="btn btn-primary">{ i18n.t("Share") }</button>
             if *show_copied_message {
                 <p class="share-page__message">{ i18n.t("Link copied to clipboard!") }</p>
             }

@@ -242,7 +242,7 @@ impl SolanaWalletProvider {
     fn render_loading(&self) -> Html {
         html! {
             <div class="wallet__loading">
-                <div class="spinner"></div>
+                <div class="loading loading-spinner"></div>
                 {"Initializing Solana wallet..."}
             </div>
         }

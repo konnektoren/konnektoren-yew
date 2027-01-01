@@ -59,27 +59,6 @@
     @apply card-grid;
 }
 
-.vocabulary-grid--single {
-    @apply card-grid-single;
-}
-
-.vocabulary-grid--double {
-    @apply card-grid-double;
-}
-
-.vocabulary-grid--triple {
-    @apply card-grid-triple;
-}
-
-.vocabulary-grid--quad {
-    @apply card-grid-double;
-}
-
-.vocabulary-grid--five {
-    @apply card-grid;
-    @apply xl:grid-cols-5 max-w-[1300px] mx-auto;
-}
-
 /* Vocabulary Card */
 .vocabulary-card {
     @apply card-interactive border border-base-content/10;

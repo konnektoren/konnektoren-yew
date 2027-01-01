@@ -50,9 +50,9 @@ test-cargo:
 test-previews:
     cargo test --test previews --features catalog
 
-# Run i18n completeness check
+# Check the translations of the library and its crates
 test-i18n:
-    cargo test --test i18n_completeness
+    k9n i18n check
 
 # Generate i18n report
 i18n-report:

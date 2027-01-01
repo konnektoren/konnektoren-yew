@@ -36,8 +36,8 @@
     @apply cursor-grab;
 }
 
-.ordering__element--over {
-    @apply border-2 border-dashed border-primary;
+.ordering__element--selected {
+    @apply ring-2 ring-primary;
 }
 
 @media (hover: none) {

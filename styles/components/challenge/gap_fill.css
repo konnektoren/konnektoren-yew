@@ -22,14 +22,6 @@
     @apply bg-primary text-primary-content;
 }
 
-.gap-fill__gap--correct {
-    @apply border-success text-success;
-}
-
-.gap-fill__gap--incorrect {
-    @apply border-error text-error;
-}
-
 .gap-fill__options {
     @apply challenge-options-grid-2x2;
 }
@@ -39,10 +31,6 @@
 }
 
 .gap-fill__option:hover {
-    @apply btn-primary;
-}
-
-.gap-fill__option--selected {
     @apply btn-primary;
 }
 

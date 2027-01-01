@@ -14,16 +14,8 @@
     @apply border-b border-base-200 mb-4;
 }
 
-.result-summary__performance {
-    @apply flex items-center gap-3;
-}
-
 .result-summary__content {
     @apply flex flex-col gap-adaptive;
-}
-
-.result-summary__title {
-    @apply text-adaptive-lg font-semibold mb-4;
 }
 
 .result-summary__timer {

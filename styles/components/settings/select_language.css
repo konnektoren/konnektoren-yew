@@ -9,13 +9,3 @@
 .select-language__select {
     @apply select w-full;
 }
-
-/* Language flags */
-.language-flags {
-    @apply flex flex-wrap justify-center gap-2 my-2;
-}
-
-.language-flags__flag {
-    @apply cursor-pointer transition-transform duration-300;
-    @apply hover:scale-110 active:scale-95;
-}

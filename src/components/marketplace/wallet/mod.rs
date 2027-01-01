@@ -344,7 +344,7 @@ pub fn wallet_component<T: WalletProvider + 'static>(props: &WalletComponentProp
         <div class="wallet">
             <div class="wallet__container">
                 <div class="wallet__header">
-                    <h2>{format!("{} Wallet", provider.get_network())}</h2>
+                    <h2 class="wallet__header-title">{format!("{} Wallet", provider.get_network())}</h2>
                     <div class="wallet__network-badge">
                         {props.provider.get_network().to_string()}
                     </div>
@@ -382,7 +382,7 @@ pub fn wallet_component<T: WalletProvider + 'static>(props: &WalletComponentProp
                                 </div>
                                 if let Some(selected) = &*selected_token {
                                     if let Some(balance) = (*token_balances).get(&selected.contract_address) {
-                                        <p class="balance-display">
+                                        <p class="wallet__balance">
                                             {"Balance: "}{format!("{:.4} {}", balance.amount, balance.token.symbol)}
                                         </p>
                                     }

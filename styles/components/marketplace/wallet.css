@@ -74,6 +74,15 @@
     @apply transform-none shadow-none;
 }
 
+.wallet__loading {
+    @apply flex items-center justify-center gap-2 p-4;
+    @apply text-base-content/60;
+}
+
+.wallet__error {
+    @apply alert alert-error;
+}
+
 .wallet__connected-message {
     @apply alert alert-success;
 }

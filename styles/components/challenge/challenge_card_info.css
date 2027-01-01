@@ -2,12 +2,6 @@
     @apply w-full h-full;
 }
 
-
-/* Element: container */
-.challenge-card-info__container {
-    @apply flex flex-col gap-4;
-}
-
 /* Element: icon-container */
 .challenge-card-info__icon-container {
     @apply flex justify-center items-center;

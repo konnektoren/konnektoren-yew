@@ -36,23 +36,10 @@
     @apply flex gap-2 items-center;
 }
 
-.license-group {
-    @apply flex gap-1 items-center;
-}
-
-.license-group:not(:last-child)::after {
-    content: "OR";
-    @apply text-xs text-base-content/60 mx-1;
-}
-
 .license-badge {
     @apply badge badge-ghost text-sm;
 }
 
 .license-badge--small {
     @apply badge badge-sm badge-ghost;
-}
-
-.license-badge--requirement {
-    @apply badge;
 }

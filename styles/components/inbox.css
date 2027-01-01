@@ -110,16 +110,6 @@
     @apply text-4xl sm:text-3xl text-base-content/30;
 }
 
-/* Loading state */
-.inbox-component__loading {
-    @apply flex items-center justify-center h-full;
-}
-
-.inbox-component__loading::after {
-    content: "";
-    @apply loading loading-spinner loading-md text-primary;
-}
-
 /* Large screens */
 @screen lg {
     .inbox-component__content {

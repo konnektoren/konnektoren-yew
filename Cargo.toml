@@ -263,9 +263,6 @@ tokio = { version = "1", features = [
 ], optional = true }
 
 [dev-dependencies]
-konnektoren-platform = { git = "https://github.com/konnektoren/konnektoren-rs.git", features = [
-    "tools",
-] }
 wasm-bindgen-test.workspace = true
 tokio = { version = "1", features = ["rt", "macros"] }
 walkdir = "2"

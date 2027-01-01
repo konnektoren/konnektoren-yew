@@ -80,19 +80,6 @@
     @apply block h-auto;
 }
 
-/* Element: flip-hint */
-.challenge-card__flip-hint {
-    @apply absolute bottom-2 right-2;
-    @apply badge badge-primary badge-sm;
-    @apply text-xs opacity-0 translate-y-[10px];
-    @apply transition-all duration-300;
-    @apply pointer-events-none;
-}
-
-.challenge-card:hover .challenge-card__flip-hint {
-    @apply opacity-100 translate-y-0;
-}
-
 .challenge-card:active .challenge-card__inner {
     @apply scale-98;
 }
@@ -117,28 +104,5 @@
 
     .challenge-card__face {
         @apply p-4;
-    }
-
-    .challenge-card__flip-hint {
-        @apply text-[0.625rem];
-    }
-}
-
-/* Custom utilities */
-@layer utilities {
-    .perspective-1000 {
-        perspective: 1000px;
-    }
-
-    .rotate-y-180 {
-        transform: rotateY(180deg);
-    }
-
-    .rotate-y-0 {
-        transform: rotateY(0deg);
-    }
-
-    .scale-98 {
-        transform: scale(0.98);
     }
 }

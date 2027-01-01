@@ -106,7 +106,3 @@
 .success-rate:has(.success-rate__percentage:empty) {
     @apply opacity-60;
 }
-
-.success-rate__empty {
-    @apply empty-state;
-}

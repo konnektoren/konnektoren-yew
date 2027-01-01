@@ -179,20 +179,20 @@ pub fn gdrive_backup(props: &GDriveBackupProps) -> Html {
                 } else {
                     if let Some(err) = &*error {
                         <div class="gdrive-backup__error">
-                            <i class="fas fa-exclamation-circle"></i>
+                            <i class="fas fa-exclamation-circle gdrive-backup__error-icon"></i>
                             {err}
                         </div>
                     }
 
                     if *loading {
                         <div class="gdrive-backup__loading">
-                            <i class="fas fa-spinner fa-spin"></i>
+                            <i class="fas fa-spinner fa-spin gdrive-backup__loading-icon"></i>
                             {"Loading backups..."}
                         </div>
                     } else {
                         <div class="gdrive-backup__content">
                             <button class="gdrive-backup__button" onclick={handle_backup}>
-                                <i class="fas fa-cloud-upload-alt"></i>
+                                <i class="fas fa-cloud-upload-alt gdrive-backup__button-icon"></i>
                                 {"Backup to Google Drive"}
                             </button>
 
@@ -207,7 +207,7 @@ pub fn gdrive_backup(props: &GDriveBackupProps) -> Html {
                                                 onclick={move |_| handle_select.emit(id.clone())}
                                                 key={backup.id}
                                             >
-                                                <i class="fas fa-file"></i>
+                                                <i class="fas fa-file gdrive-backup__item-icon"></i>
                                                 <div class="gdrive-backup__item-content">
                                                     <span class="gdrive-backup__item-name">{&backup.name}</span>
                                                     <span class="gdrive-backup__item-date">{&backup.created_at}</span>

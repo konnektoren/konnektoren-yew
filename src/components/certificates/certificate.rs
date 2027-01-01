@@ -73,7 +73,7 @@ pub fn certificate(props: &CertificateProps) -> Html {
             </div>
             <div class="certificate__share">
                 <input type="text" class="certificate__share-input" readonly=true value={share_url.clone()} />
-                <button onclick={on_share_click} class="btn btn--primary">{ "Share This Achievement" }</button>
+                <button onclick={on_share_click} class="btn btn-primary">{ "Share This Achievement" }</button>
                 if *show_copied_message {
                     <p class="certificate__share-message">{"Link copied to clipboard!"}</p>
                 }

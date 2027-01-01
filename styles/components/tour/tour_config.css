@@ -2,31 +2,10 @@
     @apply flex flex-col gap-3;
 }
 
-.tour-config__title {
-    @apply text-lg font-bold text-primary mb-4;
-}
-
-.tour-config__options {
-    @apply flex flex-col gap-3;
-}
-
-.tour-config__option {
-    @apply flex flex-col gap-1;
-}
-
 .tour-config__label {
     @apply flex items-center gap-2 cursor-pointer;
 }
 
-.tour-config__label-text,
 .tour-config__text {
     @apply text-sm font-medium;
-}
-
-.tour-config__checkbox {
-    @apply checkbox checkbox-primary;
-}
-
-.tour-config__description {
-    @apply text-xs text-base-content/60 ml-7;
 }

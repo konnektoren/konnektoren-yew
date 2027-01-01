@@ -111,10 +111,21 @@ just test-wasm
 
 ### Internationalization Completeness Check
 
-Check for missing translations across supported languages:
+Check for missing translations across supported languages, in the library and its crates
+(requires [k9n](https://gitlab.com/konnektoren/konnektoren-tools)):
 
 ```bash
 just test-i18n
+```
+
+### Style Completeness Check
+
+Runs with `just test-cargo`. It fails for a component style that no component uses, and for a
+BEM class without a style. Known findings are listed in `tests/fixtures/styles/`; after
+fixing some, update the lists:
+
+```bash
+UPDATE_STYLE_BASELINE=1 cargo test --test style_completeness
 ```
 
 ## 🧹 Maintenance

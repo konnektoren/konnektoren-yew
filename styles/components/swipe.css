@@ -17,10 +17,6 @@
     transition: none;
 }
 
-.swipe__content--dragging {
-    transition: none;
-}
-
 /* Hint container */
 .swipe__hints {
     @apply absolute inset-0 pointer-events-none z-30;
@@ -88,26 +84,4 @@
 
 .swipe__hint--down:hover {
     @apply bg-warning/10;
-}
-
-/* Direction indicators */
-.swipe__direction {
-    @apply absolute inset-0 pointer-events-none opacity-0;
-    transition: opacity 0.3s ease;
-}
-
-.swipe__direction--left {
-    background: linear-gradient(to left, transparent, oklch(var(--er) / 0.2));
-}
-
-.swipe__direction--right {
-    background: linear-gradient(to right, transparent, oklch(var(--su) / 0.2));
-}
-
-.swipe__direction--up {
-    background: linear-gradient(to top, transparent, oklch(var(--in) / 0.2));
-}
-
-.swipe__direction--down {
-    background: linear-gradient(to bottom, transparent, oklch(var(--wa) / 0.2));
 }

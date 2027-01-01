@@ -14,10 +14,6 @@
     @apply bg-base-100 border-b border-base-300;
 }
 
-.leaderboard__header-cell {
-    @apply p-2 font-semibold text-left;
-}
-
 .leaderboard__row {
     @apply hover:bg-base-200 transition-colors duration-200;
 }

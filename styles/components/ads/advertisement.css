@@ -89,12 +89,6 @@
     @apply block w-full h-80 sm:h-70;
 }
 
-/* Loading state */
-.advertisement--loading {
-    @apply loading-overlay min-h-80 sm:min-h-70;
-    @apply text-base-content/60 text-sm sm:text-xs;
-}
-
 /* Responsive */
 @screen sm {
     .advertisement {
