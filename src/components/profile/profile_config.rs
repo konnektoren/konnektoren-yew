@@ -57,9 +57,10 @@ pub fn profile_config_component() -> Html {
                     let profile = profile.clone();
                     let updated_profile = updated_profile.clone();
                     async move {
-                        if let Ok(_) = profile_repository
+                        if profile_repository
                             .update_profile(PROFILE_STORAGE_KEY, &updated_profile)
                             .await
+                            .is_ok()
                         {
                             profile.set(updated_profile);
                         }

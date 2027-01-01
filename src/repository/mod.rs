@@ -12,11 +12,12 @@ mod settings_repository;
 mod local_storage;
 mod memory_storage;
 
-mod repository;
 mod repository_error;
 
 mod storage;
 mod storage_error;
+
+use serde::{Deserialize, Serialize};
 
 #[cfg(feature = "backup")]
 pub use backup::{BACKUP_KEY, Backup, BackupError, BackupInfo};
@@ -32,10 +33,19 @@ pub use settings_repository::{SETTINGS_STORAGE_KEY, SettingsRepository, Settings
 pub use local_storage::LocalStorage;
 pub use memory_storage::MemoryStorage;
 
-pub use repository::Repository;
 pub use repository_error::RepositoryError;
 
 #[cfg(feature = "gdrive")]
 pub use gdrive_backup::GDriveBackup;
 pub use storage::Storage;
 pub use storage_error::StorageError;
+
+pub trait Repository<T: Serialize + for<'de> Deserialize<'de>> {
+    fn save(
+        &self,
+        key: &str,
+        value: &T,
+    ) -> impl Future<Output = Result<(), RepositoryError>> + Send;
+    fn get(&self, key: &str) -> impl Future<Output = Result<Option<T>, RepositoryError>> + Send;
+    fn delete(&self, key: &str) -> impl Future<Output = Result<(), RepositoryError>> + Send;
+}

@@ -124,15 +124,10 @@ fn process_scss_content(content: &str, context: &mut ScssContext) {
     let class_re = Regex::new(r"^[\s\t]*\.([a-zA-Z0-9_-]+)[\s\t]*\{").unwrap();
     let bem_re = Regex::new(r"^[\s\t]*&(?:__|--|:)?([a-zA-Z0-9_-]*)").unwrap();
 
-    let mut brace_level = 0;
     let mut last_block = Vec::new();
 
     for line in content.lines() {
         let trimmed = line.trim();
-
-        // Count braces to track nesting
-        brace_level += trimmed.matches('{').count() as i32;
-        brace_level -= trimmed.matches('}').count() as i32;
 
         // Handle closing braces - pop the last block
         if trimmed.contains('}') && !last_block.is_empty() {
@@ -148,28 +143,28 @@ fn process_scss_content(content: &str, context: &mut ScssContext) {
         }
 
         // Handle BEM notation
-        if let Some(cap) = bem_re.captures(trimmed) {
-            if let Some(current_block) = last_block.last() {
-                let suffix = cap[1].to_string();
-                if trimmed.contains("__") {
-                    // Element
-                    context
-                        .classes
-                        .insert(format!("{}__{}", current_block, suffix));
-                } else if trimmed.contains("--") {
-                    // Modifier
-                    context
-                        .classes
-                        .insert(format!("{}--{}", current_block, suffix));
-                } else if trimmed.contains(':') {
-                    // Pseudo-class, not a BEM class
-                    continue;
-                } else if !suffix.is_empty() {
-                    // Handle other & cases
-                    context
-                        .classes
-                        .insert(format!("{}_{}", current_block, suffix));
-                }
+        if let Some(cap) = bem_re.captures(trimmed)
+            && let Some(current_block) = last_block.last()
+        {
+            let suffix = cap[1].to_string();
+            if trimmed.contains("__") {
+                // Element
+                context
+                    .classes
+                    .insert(format!("{}__{}", current_block, suffix));
+            } else if trimmed.contains("--") {
+                // Modifier
+                context
+                    .classes
+                    .insert(format!("{}--{}", current_block, suffix));
+            } else if trimmed.contains(':') {
+                // Pseudo-class, not a BEM class
+                continue;
+            } else if !suffix.is_empty() {
+                // Handle other & cases
+                context
+                    .classes
+                    .insert(format!("{}_{}", current_block, suffix));
             }
         }
     }

@@ -1,4 +1,4 @@
-use super::repository::Repository;
+use super::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
 use crate::model::Settings;

@@ -113,7 +113,7 @@ pub fn advertisement(props: &AdvertisementProps) -> Html {
         let ad_blocked = ad_blocked.clone();
         use_effect_with((), move |_| {
             use gloo::timers::future::TimeoutFuture;
-            use wasm_bindgen::JsValue;
+
             use web_sys::window;
 
             wasm_bindgen_futures::spawn_local(async move {

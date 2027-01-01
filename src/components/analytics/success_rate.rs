@@ -46,7 +46,7 @@ pub fn success_rate(props: &SuccessRateProps) -> Html {
 
                 <div class="success-rate__details">
                     <p class="success-rate__description">
-                        { i18n.t(&props.metric.description()) }
+                        { i18n.t(props.metric.description()) }
                     </p>
                     <SuccessRateThresholds />
                 </div>

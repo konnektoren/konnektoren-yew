@@ -47,44 +47,50 @@ impl<C: SavedChallenge> GameStatePersistence<C> for GameStatePersistenceImpl<C> 
             let state = state.clone();
 
             spawn_local(async move {
-                let mut session_guard = match session.write() {
-                    Ok(guard) => guard,
-                    Err(e) => {
-                        tracing::error!("Failed to acquire write lock on session: {}", e);
-                        return;
+                // Release the lock before the await: a second save or an update of the session
+                // would otherwise run into it.
+                let updated_session = {
+                    let mut session_guard = match session.write() {
+                        Ok(guard) => guard,
+                        Err(e) => {
+                            tracing::error!("Failed to acquire write lock on session: {}", e);
+                            return;
+                        }
+                    };
+
+                    session_guard.game_state = state.clone();
+
+                    // Check if challenge is completed and not already in history
+                    if state.challenge.start_time.is_some() && state.challenge.end_time.is_some() {
+                        let is_already_saved = Self::is_challenge_in_history(
+                            &session_guard.game_state.game.challenge_history,
+                            &state.challenge,
+                        );
+
+                        if !is_already_saved {
+                            tracing::info!(
+                                "Adding completed challenge to history: {}",
+                                state.challenge.challenge_config.id
+                            );
+
+                            session_guard
+                                .game_state
+                                .game
+                                .challenge_history
+                                .add_challenge(state.challenge.clone());
+                        } else {
+                            tracing::debug!(
+                                "Challenge already in history, skipping: {}",
+                                state.challenge.challenge_config.id
+                            );
+                        }
                     }
+
+                    session_guard.clone()
                 };
 
-                session_guard.game_state = state.clone();
-
-                // Check if challenge is completed and not already in history
-                if state.challenge.start_time.is_some() && state.challenge.end_time.is_some() {
-                    let is_already_saved = Self::is_challenge_in_history(
-                        &session_guard.game_state.game.challenge_history,
-                        &state.challenge,
-                    );
-
-                    if !is_already_saved {
-                        tracing::info!(
-                            "Adding completed challenge to history: {}",
-                            state.challenge.challenge_config.id
-                        );
-
-                        session_guard
-                            .game_state
-                            .game
-                            .challenge_history
-                            .add_challenge(state.challenge.clone());
-                    } else {
-                        tracing::debug!(
-                            "Challenge already in history, skipping: {}",
-                            state.challenge.challenge_config.id
-                        );
-                    }
-                }
-
                 if let Err(e) = session_repository
-                    .save_session(SESSION_STORAGE_KEY, &session_guard)
+                    .save_session(SESSION_STORAGE_KEY, &updated_session)
                     .await
                 {
                     tracing::error!("Failed to save session: {:?}", e);

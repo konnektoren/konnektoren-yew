@@ -60,8 +60,6 @@ pub fn svg_map(props: &SvgMapProps) -> Html {
         )
     };
 
-    let bounds = props.game_path.get_bounds();
-
     let image_src = props
         .game_path
         .map

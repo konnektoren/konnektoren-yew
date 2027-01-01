@@ -20,6 +20,14 @@
 //!
 //! For more details on running the project or contributing, please see the `README.md`.
 //!
+
+// Event handlers and effects are compiled for the browser only, which leaves their inputs
+// unused in server-side builds.
+#![cfg_attr(
+    not(feature = "csr"),
+    allow(dead_code, unused_imports, unused_variables)
+)]
+
 pub mod app;
 pub mod app_ssr;
 pub mod components;

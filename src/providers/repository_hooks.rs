@@ -14,7 +14,7 @@ use std::sync::Arc;
 use yew::prelude::*;
 
 #[cfg(feature = "ssr")]
-use super::ssr_impl::ssr_impl;
+use super::ssr_impl;
 
 #[hook]
 pub fn use_certificate_repository() -> Arc<dyn CertificateRepositoryTrait> {

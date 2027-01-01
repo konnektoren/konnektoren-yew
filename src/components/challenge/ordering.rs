@@ -180,20 +180,18 @@ pub fn ordering_component(props: &OrderingComponentProps) -> Html {
         Callback::from(move |event: DragEvent| {
             #[cfg(feature = "csr")]
             {
-                use wasm_bindgen::JsCast;
                 use web_sys::Element;
 
-                if let Some(target) = event.target_dyn_into::<Element>() {
-                    if let Ok(index) = target
+                if let Some(target) = event.target_dyn_into::<Element>()
+                    && let Ok(index) = target
                         .get_attribute("data-index")
                         .unwrap_or_default()
                         .parse::<usize>()
-                    {
-                        if let Some(data_transfer) = event.data_transfer() {
-                            let _ = data_transfer.set_data("text/plain", &index.to_string());
-                        }
-                        dragged_index.set(Some(index));
+                {
+                    if let Some(data_transfer) = event.data_transfer() {
+                        let _ = data_transfer.set_data("text/plain", &index.to_string());
                     }
+                    dragged_index.set(Some(index));
                 }
             }
         })
@@ -204,18 +202,16 @@ pub fn ordering_component(props: &OrderingComponentProps) -> Html {
         Callback::from(move |event: DragEvent| {
             #[cfg(feature = "csr")]
             {
-                use wasm_bindgen::JsCast;
                 use web_sys::Element;
 
                 event.prevent_default();
-                if let Some(target) = event.target_dyn_into::<Element>() {
-                    if let Ok(index) = target
+                if let Some(target) = event.target_dyn_into::<Element>()
+                    && let Ok(index) = target
                         .get_attribute("data-index")
                         .unwrap_or_default()
                         .parse()
-                    {
-                        drop_target_index.set(Some(index));
-                    }
+                {
+                    drop_target_index.set(Some(index));
                 }
             }
         })
@@ -238,23 +234,22 @@ pub fn ordering_component(props: &OrderingComponentProps) -> Html {
         Callback::from(move |event: DragEvent| {
             #[cfg(feature = "csr")]
             {
-                use wasm_bindgen::JsCast;
                 use web_sys::Element;
 
                 event.prevent_default();
-                if let Some(target) = event.target_dyn_into::<Element>() {
-                    if let (Some(source_idx), Ok(target_idx)) = (
+                if let Some(target) = event.target_dyn_into::<Element>()
+                    && let (Some(source_idx), Ok(target_idx)) = (
                         *dragged_index,
                         target
                             .get_attribute("data-index")
                             .unwrap_or_default()
                             .parse::<usize>(),
-                    ) {
-                        // Swap positions in current_order
-                        let mut new_order = (*current_order).clone();
-                        new_order.swap(source_idx, target_idx);
-                        current_order.set(new_order);
-                    }
+                    )
+                {
+                    // Swap positions in current_order
+                    let mut new_order = (*current_order).clone();
+                    new_order.swap(source_idx, target_idx);
+                    current_order.set(new_order);
                 }
                 dragged_index.set(None);
                 drop_target_index.set(None);
@@ -271,14 +266,13 @@ pub fn ordering_component(props: &OrderingComponentProps) -> Html {
                 use web_sys::Element;
 
                 event.prevent_default();
-                if let Ok(target) = event.target().unwrap().dyn_into::<Element>() {
-                    if let Ok(index) = target
+                if let Ok(target) = event.target().unwrap().dyn_into::<Element>()
+                    && let Ok(index) = target
                         .get_attribute("data-index")
                         .unwrap_or_default()
                         .parse()
-                    {
-                        dragged_index.set(Some(index));
-                    }
+                {
+                    dragged_index.set(Some(index));
                 }
             }
         })
@@ -297,22 +291,21 @@ pub fn ordering_component(props: &OrderingComponentProps) -> Html {
                 event.prevent_default();
                 if let Some(touch) = event.touches().get(0) {
                     let target = touch.target().unwrap();
-                    if let Ok(element) = target.dyn_into::<Element>() {
-                        if let Ok(target_idx) = element
+                    if let Ok(element) = target.dyn_into::<Element>()
+                        && let Ok(target_idx) = element
                             .get_attribute("data-index")
                             .unwrap_or_default()
                             .parse()
-                        {
-                            drop_target_index.set(Some(target_idx));
+                    {
+                        drop_target_index.set(Some(target_idx));
 
-                            // If we have both indices, perform the swap
-                            if let Some(source_idx) = *dragged_index {
-                                if source_idx != target_idx {
-                                    let mut new_order = (*current_order).clone();
-                                    new_order.swap(source_idx, target_idx);
-                                    current_order.set(new_order);
-                                }
-                            }
+                        // If we have both indices, perform the swap
+                        if let Some(source_idx) = *dragged_index
+                            && source_idx != target_idx
+                        {
+                            let mut new_order = (*current_order).clone();
+                            new_order.swap(source_idx, target_idx);
+                            current_order.set(new_order);
                         }
                     }
                 }
@@ -346,18 +339,18 @@ pub fn ordering_component(props: &OrderingComponentProps) -> Html {
                 let current_index = *current_item; // Get the current index as usize
 
                 // Check if current order is correct and emit event
-                if let Some(item) = challenge.items.get(current_index) {
-                    if let Some(on_event) = on_event.as_ref() {
-                        let is_correct = item.correct_order == *current_order;
-                        if is_correct {
-                            on_event.emit(Event::Challenge(ChallengeEvent::SolvedCorrect(
-                                current_index,
-                            )));
-                        } else {
-                            on_event.emit(Event::Challenge(ChallengeEvent::SolvedIncorrect(
-                                current_index,
-                            )));
-                        }
+                if let Some(item) = challenge.items.get(current_index)
+                    && let Some(on_event) = on_event.as_ref()
+                {
+                    let is_correct = item.correct_order == *current_order;
+                    if is_correct {
+                        on_event.emit(Event::Challenge(ChallengeEvent::SolvedCorrect(
+                            current_index,
+                        )));
+                    } else {
+                        on_event.emit(Event::Challenge(ChallengeEvent::SolvedIncorrect(
+                            current_index,
+                        )));
                     }
                 }
 

@@ -27,12 +27,11 @@ fn get_video_type(src: &str) -> VideoType {
     ];
 
     for pattern in youtube_patterns.iter() {
-        if let Ok(re) = Regex::new(pattern) {
-            if let Some(captures) = re.captures(src) {
-                if let Some(video_id) = captures.get(1) {
-                    return VideoType::YouTube(video_id.as_str().to_string());
-                }
-            }
+        if let Ok(re) = Regex::new(pattern)
+            && let Some(captures) = re.captures(src)
+            && let Some(video_id) = captures.get(1)
+        {
+            return VideoType::YouTube(video_id.as_str().to_string());
         }
     }
 

@@ -1,8 +1,9 @@
-use super::repository::Repository;
+use super::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
 use crate::model::Inbox;
 use futures::future::BoxFuture;
+use std::cmp::Reverse;
 use yew_chat::prelude::Message;
 
 pub const INBOX_STORAGE_KEY: &str = "konnektoren_inbox";
@@ -111,7 +112,9 @@ impl<S: Storage + Send + Sync> InboxRepositoryTrait for InboxRepository<S> {
         Box::pin(async move {
             let mut inbox = self.get_inbox(key).await?.unwrap_or_default();
             inbox.messages.push(message);
-            inbox.messages.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+            inbox
+                .messages
+                .sort_by_key(|message| Reverse(message.timestamp));
             self.save_inbox(key, &inbox).await
         })
     }

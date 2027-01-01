@@ -128,7 +128,7 @@ catalog = ["yew-preview", "yew-preview/catalog", "ssr"]
 gdrive = ["backup"]
 tour = ["yew-tou-rs"]
 solana = ["solana-sdk", "wallet-adapter", "spl-token"]
-sbom = ["cargo-cyclonedx"]
+sbom = ["cargo-cyclonedx", "dep:serde_json"]
 csr = [
     "konnektoren-yew-seasonal-event?/csr",
     "konnektoren-yew-i18n/csr",
@@ -281,5 +281,4 @@ yew-preview = { workspace = true, features = ["testing", "tests-ignored"] }
 [build-dependencies]
 vergen = { version = "10", features = ["build", "cargo", "rustc"] }
 cargo-cyclonedx = { version = "0.4", optional = true }
-serde.workspace = true
-serde_json = "1"
+serde_json = { version = "1", optional = true }

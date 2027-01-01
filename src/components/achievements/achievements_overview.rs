@@ -2,6 +2,7 @@ use crate::i18n::use_i18n;
 use crate::prelude::{AchievementComponent, CertificateComponent};
 use konnektoren_core::{certificates::CertificateData, prelude::AchievementDefinition};
 use konnektoren_yew_core::{FilteredList, ListItem, ListLabels};
+use std::cmp::Reverse;
 use std::rc::Rc;
 use yew::prelude::*;
 
@@ -102,7 +103,7 @@ fn render_achievements(achievements: &[AchievementDefinition]) -> Html {
 
 fn sort_certificates(certificates: &[CertificateData]) -> Vec<CertificateData> {
     let mut sorted = certificates.to_vec();
-    sorted.sort_by(|a, b| b.date.cmp(&a.date));
+    sorted.sort_by_key(|certificate| Reverse(certificate.date));
     sorted
 }
 

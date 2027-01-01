@@ -313,7 +313,7 @@ mod tests {
             .get("en")
             .expect("English translations should exist");
 
-        let en_obj = en_translations.as_object().expect("Should be an object");
+        assert!(en_translations.is_object(), "Should be an object");
 
         // Verify translation count
         let total_keys = de_obj.len();

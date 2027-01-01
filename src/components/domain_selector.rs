@@ -66,7 +66,7 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                         {
                             props.domains.iter().map(|domain| {
                                 // Translate domain name if possible
-                                let domain_name = i18n.t(&domain.name());
+                                let domain_name = i18n.t(domain.name());
 
                                 html! {
                                     <option
@@ -96,9 +96,9 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                             let is_active = props.current_domain == domain_code;
 
                             // Translate domain name and description
-                            let domain_name = i18n.t(&domain.name());
+                            let domain_name = i18n.t(domain.name());
                             let description = domain.description()
-                                .map(|d| i18n.t(&d));
+                                .map(|d| i18n.t(d));
 
                             let onclick = {
                                 let domain = domain.clone();
@@ -113,7 +113,7 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                                 <div
                                     class={classes!(
                                         "domain-selector-cards__card",
-                                        is_active.then(|| "domain-selector-cards__card--active")
+                                        is_active.then_some("domain-selector-cards__card--active")
                                     )}
                                     onclick={onclick}
                                 >
@@ -121,10 +121,10 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                                         <span class="domain-selector-cards__icon">{domain.icon()}</span>
                                         <span class="domain-selector-cards__name">{domain_name}</span>
                                         {
-                                            if props.show_descriptions && description.is_some() {
+                                            if props.show_descriptions && let Some(description) = description {
                                                 html! {
                                                     <span class="domain-selector-cards__description">
-                                                        {description.unwrap()}
+                                                        {description}
                                                     </span>
                                                 }
                                             } else {
@@ -147,9 +147,9 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                         let is_active = props.current_domain == domain_code;
 
                         // Translate domain name and description
-                        let domain_name = i18n.t(&domain.name());
+                        let domain_name = i18n.t(domain.name());
                         let title = domain.description()
-                            .map(|d| i18n.t(&d))
+                            .map(|d| i18n.t(d))
                             .unwrap_or_default();
 
                         let onclick = {
@@ -165,7 +165,7 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                             <button
                                 class={classes!(
                                     "domain-selector-buttons__button",
-                                    is_active.then(|| "domain-selector-buttons__button--active")
+                                    is_active.then_some("domain-selector-buttons__button--active")
                                 )}
                                 onclick={onclick}
                                 title={title}
@@ -186,9 +186,9 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                         let is_active = props.current_domain == domain_code;
 
                         // Translate domain name and description
-                        let domain_name = i18n.t(&domain.name());
+                        let domain_name = i18n.t(domain.name());
                         let title = domain.description()
-                            .map(|d| i18n.t(&d))
+                            .map(|d| i18n.t(d))
                             .unwrap_or_default();
 
                         let onclick = {
@@ -204,7 +204,7 @@ pub fn domain_selector_component<T: DomainConfig + 'static>(
                             <div
                                 class={classes!(
                                     "domain-selector-pills__pill",
-                                    is_active.then(|| "domain-selector-pills__pill--active")
+                                    is_active.then_some("domain-selector-pills__pill--active")
                                 )}
                                 onclick={onclick}
                                 title={title}

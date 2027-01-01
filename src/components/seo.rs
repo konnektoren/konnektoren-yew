@@ -279,10 +279,10 @@ pub fn seo(props: &SeoProps) -> Html {
             }
 
             // Update language if provided
-            if let Some(language) = &config.language {
-                if let Some(html_element) = document.document_element() {
-                    html_element.set_attribute("lang", language).unwrap();
-                }
+            if let Some(language) = &config.language
+                && let Some(html_element) = document.document_element()
+            {
+                html_element.set_attribute("lang", language).unwrap();
             }
 
             // Update structured data if provided

@@ -323,15 +323,15 @@ pub fn browser_i18n_provider(props: &I18nProviderProps) -> Html {
                     let supported = initial_config.supported_languages();
                     let lang =
                         get_path_language(&supported).or_else(|| get_url_language(&supported));
-                    if let Some(lang) = lang {
-                        if config_ctx.default_language.code() != lang.code() {
-                            let mut config = (*config_ctx).clone();
-                            config.default_language = lang;
-                            config_ctx.set(config);
-                        }
+                    if let Some(lang) = lang
+                        && config_ctx.default_language.code() != lang.code()
+                    {
+                        let mut config = (*config_ctx).clone();
+                        config.default_language = lang;
+                        config_ctx.set(config);
                     }
                 });
-                return move || drop(listener);
+                move || drop(listener)
             }
             #[cfg(not(feature = "csr"))]
             {

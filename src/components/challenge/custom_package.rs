@@ -119,29 +119,25 @@ pub fn custom_package_component(props: &CustomPackageComponentProps) -> Html {
             use_effect_with(
                 (loading.clone(), package.clone()),
                 move |(loading, package)| {
-                    if !**loading {
-                        if let Some(loaded_package) = &**package {
-                            // Set challenge data
-                            if let Some(custom_challenge) = loaded_package.get_custom_challenge() {
-                                konnektoren_js
-                                    .borrow_mut()
-                                    .set_challenge_data(custom_challenge);
-                            }
+                    if !**loading && let Some(loaded_package) = &**package {
+                        // Set challenge data
+                        if let Some(custom_challenge) = loaded_package.get_custom_challenge() {
+                            konnektoren_js
+                                .borrow_mut()
+                                .set_challenge_data(custom_challenge);
+                        }
 
-                            // Set i18n data if available
-                            if let Some(i18n_content) =
-                                loaded_package.get_file_as_string("i18n.yml")
-                            {
-                                let language = SelectedLanguage::default().get();
-                                let loader = I18nYmlLoader::new(i18n_content.as_str());
-                                let translations = loader.get(language.code()).unwrap_or_default();
-                                konnektoren_js.borrow_mut().set_i18n_data(translations);
-                            }
+                        // Set i18n data if available
+                        if let Some(i18n_content) = loaded_package.get_file_as_string("i18n.yml") {
+                            let language = SelectedLanguage::default().get();
+                            let loader = I18nYmlLoader::new(i18n_content.as_str());
+                            let translations = loader.get(language.code()).unwrap_or_default();
+                            konnektoren_js.borrow_mut().set_i18n_data(translations);
+                        }
 
-                            // Execute JS code
-                            if let Some(js_content) = loaded_package.get_js_file() {
-                                konnektoren_js.borrow_mut().execute_js(js_content.as_str());
-                            }
+                        // Execute JS code
+                        if let Some(js_content) = loaded_package.get_js_file() {
+                            konnektoren_js.borrow_mut().execute_js(js_content.as_str());
                         }
                     }
                     || ()

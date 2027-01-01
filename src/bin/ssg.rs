@@ -4,10 +4,9 @@ use std::env;
 use std::error::Error;
 use strum::IntoEnumIterator;
 use strum_macros::EnumIter;
-use tracing::{error, info};
+use tracing::info;
 use tracing_subscriber::EnvFilter;
 use yew_router::Routable;
-use yew_router::prelude::*;
 use yew_ssg::generators::{MetaTagGenerator, OpenGraphGenerator};
 use yew_ssg::{SsgConfigBuilder, StaticSiteGenerator};
 

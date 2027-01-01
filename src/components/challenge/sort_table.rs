@@ -74,21 +74,20 @@ pub fn sort_table_comp(props: &SortTableComponentProps) -> Html {
                 use web_sys::Element;
 
                 e.prevent_default();
-                if let Some(target) = e.target() {
-                    if let Ok(element) = target.dyn_into::<Element>() {
-                        if let (Ok(row_index), Ok(col_index)) = (
-                            element
-                                .get_attribute("data-row-index")
-                                .unwrap_or_default()
-                                .parse::<usize>(),
-                            element
-                                .get_attribute("data-col-index")
-                                .unwrap_or_default()
-                                .parse::<usize>(),
-                        ) {
-                            dragged_cell.set(Some((row_index, col_index)));
-                        }
-                    }
+                if let Some(target) = e.target()
+                    && let Ok(element) = target.dyn_into::<Element>()
+                    && let (Ok(row_index), Ok(col_index)) = (
+                        element
+                            .get_attribute("data-row-index")
+                            .unwrap_or_default()
+                            .parse::<usize>(),
+                        element
+                            .get_attribute("data-col-index")
+                            .unwrap_or_default()
+                            .parse::<usize>(),
+                    )
+                {
+                    dragged_cell.set(Some((row_index, col_index)));
                 }
             }
         })
@@ -104,44 +103,33 @@ pub fn sort_table_comp(props: &SortTableComponentProps) -> Html {
                 use web_sys::Element;
 
                 e.prevent_default();
-                if let Some(touch) = e.touches().get(0) {
-                    if let Some(target) = touch.target() {
-                        if let Ok(element) = target.dyn_into::<Element>() {
-                            if let (Ok(target_row_index), Ok(target_col_index)) = (
-                                element
-                                    .get_attribute("data-row-index")
-                                    .unwrap_or_default()
-                                    .parse::<usize>(),
-                                element
-                                    .get_attribute("data-col-index")
-                                    .unwrap_or_default()
-                                    .parse::<usize>(),
-                            ) {
-                                if let Some((source_row_index, source_col_index)) = *dragged_cell {
-                                    let mut updated_rows = (*rows).clone();
-                                    if source_row_index != target_row_index
-                                        || source_col_index != target_col_index
-                                    {
-                                        if source_col_index
-                                            < updated_rows[source_row_index].values.len()
-                                            && target_col_index
-                                                < updated_rows[target_row_index].values.len()
-                                        {
-                                            let src_value = updated_rows[source_row_index].values
-                                                [source_col_index]
-                                                .clone();
-                                            updated_rows[source_row_index].values
-                                                [source_col_index] = updated_rows[target_row_index]
-                                                .values[target_col_index]
-                                                .clone();
-                                            updated_rows[target_row_index].values
-                                                [target_col_index] = src_value;
-                                            rows.set(updated_rows);
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                if let Some(touch) = e.touches().get(0)
+                    && let Some(target) = touch.target()
+                    && let Ok(element) = target.dyn_into::<Element>()
+                    && let (Ok(target_row_index), Ok(target_col_index)) = (
+                        element
+                            .get_attribute("data-row-index")
+                            .unwrap_or_default()
+                            .parse::<usize>(),
+                        element
+                            .get_attribute("data-col-index")
+                            .unwrap_or_default()
+                            .parse::<usize>(),
+                    )
+                    && let Some((source_row_index, source_col_index)) = *dragged_cell
+                {
+                    let mut updated_rows = (*rows).clone();
+                    if (source_row_index != target_row_index
+                        || source_col_index != target_col_index)
+                        && source_col_index < updated_rows[source_row_index].values.len()
+                        && target_col_index < updated_rows[target_row_index].values.len()
+                    {
+                        let src_value =
+                            updated_rows[source_row_index].values[source_col_index].clone();
+                        updated_rows[source_row_index].values[source_col_index] =
+                            updated_rows[target_row_index].values[target_col_index].clone();
+                        updated_rows[target_row_index].values[target_col_index] = src_value;
+                        rows.set(updated_rows);
                     }
                 }
             }
@@ -188,21 +176,19 @@ pub fn sort_table_comp(props: &SortTableComponentProps) -> Html {
                     e.prevent_default();
                     if let Some((source_row_index, source_col_index)) = *dragged_cell {
                         let mut updated_rows = (*rows).clone();
-                        if source_row_index != target_row_index
-                            || source_col_index != target_col_index
+                        if (source_row_index != target_row_index
+                            || source_col_index != target_col_index)
+                            && source_row_index < updated_rows.len()
+                            && target_row_index < updated_rows.len()
+                            && source_col_index < updated_rows[source_row_index].values.len()
+                            && target_col_index < updated_rows[target_row_index].values.len()
                         {
-                            if source_row_index < updated_rows.len()
-                                && target_row_index < updated_rows.len()
-                                && source_col_index < updated_rows[source_row_index].values.len()
-                                && target_col_index < updated_rows[target_row_index].values.len()
-                            {
-                                let temp =
-                                    updated_rows[source_row_index].values[source_col_index].clone();
-                                updated_rows[source_row_index].values[source_col_index] =
-                                    updated_rows[target_row_index].values[target_col_index].clone();
-                                updated_rows[target_row_index].values[target_col_index] = temp;
-                                rows.set(updated_rows);
-                            }
+                            let temp =
+                                updated_rows[source_row_index].values[source_col_index].clone();
+                            updated_rows[source_row_index].values[source_col_index] =
+                                updated_rows[target_row_index].values[target_col_index].clone();
+                            updated_rows[target_row_index].values[target_col_index] = temp;
+                            rows.set(updated_rows);
                         }
                     }
                 }

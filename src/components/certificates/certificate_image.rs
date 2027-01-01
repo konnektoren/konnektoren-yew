@@ -17,7 +17,7 @@ pub fn certificate_image_component(props: &CertificateImageProps) -> Html {
         "{}://{}/?page=results&code={}",
         props.protocol.clone().unwrap_or_default(),
         props.hostname.clone().unwrap_or_default(),
-        &base64_str
+        base64_str
     );
 
     let img_src = create_certificate_data_url(

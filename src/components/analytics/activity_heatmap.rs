@@ -157,14 +157,14 @@ pub fn activity_heatmap(props: &ActivityHeatmapProps) -> Html {
     let mut cur = start_date;
     let offset = cur.weekday().to_monday_zero_offset();
     if offset > 0 {
-        cur = cur - Span::new().days(offset);
+        cur -= Span::new().days(offset);
     }
     while cur <= today {
         let mut week = Vec::with_capacity(7);
         for _ in 0..7 {
             let count = day_counts.get(&cur).copied().unwrap_or(0);
             week.push((cur, count));
-            cur = cur + Span::new().days(1);
+            cur += Span::new().days(1);
         }
         weeks.push(week);
     }

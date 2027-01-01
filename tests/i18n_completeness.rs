@@ -32,14 +32,14 @@ fn test_i18n_completeness() -> Result<(), I18nReportError> {
     // Show missing keys per language on failure
     if report.has_errors {
         for lang in &lang_codes {
-            if let Some(missing) = report.missing_translations.get(*lang) {
-                if !missing.is_empty() {
-                    let mut sorted_missing = missing.clone();
-                    sorted_missing.sort();
-                    println!("\nMissing keys for '{}':", lang);
-                    for key in &sorted_missing {
-                        println!("  - {}", key);
-                    }
+            if let Some(missing) = report.missing_translations.get(*lang)
+                && !missing.is_empty()
+            {
+                let mut sorted_missing = missing.clone();
+                sorted_missing.sort();
+                println!("\nMissing keys for '{}':", lang);
+                for key in &sorted_missing {
+                    println!("  - {}", key);
                 }
             }
         }

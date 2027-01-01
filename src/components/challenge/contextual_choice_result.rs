@@ -95,10 +95,10 @@ fn fill_template(
     for cap in re.captures_iter(template) {
         if let Some(digit_match) = cap.get(1) {
             let digit_str = digit_match.as_str();
-            if !digit_str.is_empty() {
-                if let Ok(idx) = digit_str.parse::<usize>() {
-                    used_indices.insert(idx);
-                }
+            if !digit_str.is_empty()
+                && let Ok(idx) = digit_str.parse::<usize>()
+            {
+                used_indices.insert(idx);
             }
         }
     }

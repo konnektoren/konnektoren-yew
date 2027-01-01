@@ -1,7 +1,4 @@
 use konnektoren_platform::tools::{I18nChecker, I18nReportError};
-use konnektoren_yew::i18n::create_i18n_config;
-use std::env;
-use std::fs;
 
 fn main() -> Result<(), I18nReportError> {
     // Read env vars or use defaults

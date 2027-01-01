@@ -11,7 +11,8 @@ fn main() {
 
 #[cfg(feature = "ssr")]
 fn main() {
-    yew::ServerRenderer::<konnektoren_yew::app_ssr::App>::new().render();
+    let app = yew::ServerRenderer::<konnektoren_yew::app_ssr::App>::new();
+    println!("{}", futures::executor::block_on(app.render()));
 }
 
 #[cfg(not(any(feature = "csr", feature = "ssr")))]

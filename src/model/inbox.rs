@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+use std::cmp::Reverse;
 use yew_chat::prelude::Message;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
@@ -28,7 +29,8 @@ impl Inbox {
             }
         }
 
-        self.messages.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+        self.messages
+            .sort_by_key(|message| Reverse(message.timestamp));
     }
 
     pub fn mark_as_read(&mut self, message_id: String) {
@@ -46,7 +48,8 @@ impl Inbox {
         } else {
             self.messages.push(message);
         }
-        self.messages.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+        self.messages
+            .sort_by_key(|message| Reverse(message.timestamp));
     }
 }
 

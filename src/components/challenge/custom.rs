@@ -163,7 +163,7 @@ pub async fn fetch_file(path: &str) -> Result<String, String> {
     {
         use gloo::net::http::Request;
 
-        let header_value = match path.split('.').last() {
+        let header_value = match path.split('.').next_back() {
             Some("js") => "application/javascript",
             Some("css") => "text/css",
             Some("html") => "text/html",

@@ -5,7 +5,6 @@ use solana_sdk::{hash::Hash, pubkey::Pubkey, system_instruction, transaction::Tr
 use std::str::FromStr;
 use std::sync::{Arc, RwLock};
 use wallet_adapter::{Cluster, SendOptions, Utils, WalletAdapter};
-use yew::prelude::*;
 
 #[derive(Clone)]
 pub struct SolanaWalletProvider {

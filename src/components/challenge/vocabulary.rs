@@ -13,7 +13,7 @@ pub fn calculate_total_pages(total_items: usize, items_per_page: usize) -> usize
     if total_items == 0 {
         0
     } else {
-        (total_items + items_per_page - 1) / items_per_page // Ceiling division
+        total_items.div_ceil(items_per_page) // Ceiling division
     }
 }
 
@@ -346,23 +346,23 @@ mod tests {
     #[test]
     fn test_has_next_page() {
         // 16 items total, 10 per page
-        assert_eq!(has_next_page(0, 16, 10), true); // Page 0 -> Page 1 exists
-        assert_eq!(has_next_page(1, 16, 10), false); // Page 1 -> Page 2 doesn't exist
+        assert!(has_next_page(0, 16, 10)); // Page 0 -> Page 1 exists
+        assert!(!has_next_page(1, 16, 10)); // Page 1 -> Page 2 doesn't exist
 
         // 10 items total, 10 per page
-        assert_eq!(has_next_page(0, 10, 10), false); // Page 0 -> Page 1 doesn't exist
+        assert!(!has_next_page(0, 10, 10)); // Page 0 -> Page 1 doesn't exist
 
         // 21 items total, 10 per page
-        assert_eq!(has_next_page(0, 21, 10), true); // Page 0 -> Page 1 exists
-        assert_eq!(has_next_page(1, 21, 10), true); // Page 1 -> Page 2 exists
-        assert_eq!(has_next_page(2, 21, 10), false); // Page 2 -> Page 3 doesn't exist
+        assert!(has_next_page(0, 21, 10)); // Page 0 -> Page 1 exists
+        assert!(has_next_page(1, 21, 10)); // Page 1 -> Page 2 exists
+        assert!(!has_next_page(2, 21, 10)); // Page 2 -> Page 3 doesn't exist
     }
 
     #[test]
     fn test_has_previous_page() {
-        assert_eq!(has_previous_page(0), false);
-        assert_eq!(has_previous_page(1), true);
-        assert_eq!(has_previous_page(2), true);
+        assert!(!has_previous_page(0));
+        assert!(has_previous_page(1));
+        assert!(has_previous_page(2));
     }
 }
 

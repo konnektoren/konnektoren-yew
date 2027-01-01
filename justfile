@@ -97,8 +97,10 @@ update: update-rust
 update-rust:
     cargo update
 
+# Lint the browser build (without the optional Solana wallet) and the server-side build including tests, with warnings as errors
 lint:
-    cargo clippy -- -D warnings
+    cargo clippy --workspace --target wasm32-unknown-unknown --features csr,yew-preview,chat,gdrive -- -D warnings
+    cargo clippy --workspace --all-targets --features ssg,server,yew-preview,chat,gdrive,tools -- -D warnings
 
 # Generate SBOM
 sbom:

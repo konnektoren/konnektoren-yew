@@ -70,10 +70,10 @@ impl Component for SwipeComponent {
             {
                 use wasm_bindgen::JsCast;
                 use web_sys::TouchEvent;
-                if let Ok(event) = e.dyn_into::<TouchEvent>() {
-                    if let Some(touch) = event.touches().get(0) {
-                        return SwipeMsg::DragStart(touch.client_x(), touch.client_y());
-                    }
+                if let Ok(event) = e.dyn_into::<TouchEvent>()
+                    && let Some(touch) = event.touches().get(0)
+                {
+                    return SwipeMsg::DragStart(touch.client_x(), touch.client_y());
                 }
             }
             SwipeMsg::DragEnd
@@ -185,54 +185,49 @@ impl Component for SwipeComponent {
         {
             use gloo::events::EventListener;
             use wasm_bindgen::JsCast;
-            use web_sys::{Document, Element, MouseEvent, TouchEvent};
+            use web_sys::{Element, MouseEvent, TouchEvent};
 
-            if first_render {
-                if let Some(element) = self.node_ref.cast::<Element>() {
-                    let document = web_sys::window().unwrap().document().unwrap();
+            if first_render && let Some(element) = self.node_ref.cast::<Element>() {
+                let document = web_sys::window().unwrap().document().unwrap();
 
-                    // Mouse events
-                    let mousemove = {
-                        let link = ctx.link().clone();
-                        EventListener::new(&document, "mousemove", move |event| {
-                            let event = event.dyn_ref::<MouseEvent>().unwrap();
+                // Mouse events
+                let mousemove = {
+                    let link = ctx.link().clone();
+                    EventListener::new(&document, "mousemove", move |event| {
+                        let event = event.dyn_ref::<MouseEvent>().unwrap();
+                        link.send_message(SwipeMsg::DragMove(event.client_x(), event.client_y()));
+                    })
+                };
+
+                let mouseup = {
+                    let link = ctx.link().clone();
+                    EventListener::new(&document, "mouseup", move |_| {
+                        link.send_message(SwipeMsg::DragEnd);
+                    })
+                };
+
+                // Touch events
+                let touchmove = {
+                    let link = ctx.link().clone();
+                    EventListener::new(&element, "touchmove", move |event| {
+                        let event = event.dyn_ref::<TouchEvent>().unwrap();
+                        if let Some(touch) = event.touches().get(0) {
                             link.send_message(SwipeMsg::DragMove(
-                                event.client_x(),
-                                event.client_y(),
+                                touch.client_x(),
+                                touch.client_y(),
                             ));
-                        })
-                    };
+                        }
+                    })
+                };
 
-                    let mouseup = {
-                        let link = ctx.link().clone();
-                        EventListener::new(&document, "mouseup", move |_| {
-                            link.send_message(SwipeMsg::DragEnd);
-                        })
-                    };
+                let touchend = {
+                    let link = ctx.link().clone();
+                    EventListener::new(&element, "touchend", move |_| {
+                        link.send_message(SwipeMsg::DragEnd);
+                    })
+                };
 
-                    // Touch events
-                    let touchmove = {
-                        let link = ctx.link().clone();
-                        EventListener::new(&element, "touchmove", move |event| {
-                            let event = event.dyn_ref::<TouchEvent>().unwrap();
-                            if let Some(touch) = event.touches().get(0) {
-                                link.send_message(SwipeMsg::DragMove(
-                                    touch.client_x(),
-                                    touch.client_y(),
-                                ));
-                            }
-                        })
-                    };
-
-                    let touchend = {
-                        let link = ctx.link().clone();
-                        EventListener::new(&element, "touchend", move |_| {
-                            link.send_message(SwipeMsg::DragEnd);
-                        })
-                    };
-
-                    self._listeners = vec![mousemove, mouseup, touchmove, touchend];
-                }
+                self._listeners = vec![mousemove, mouseup, touchmove, touchend];
             }
         }
     }

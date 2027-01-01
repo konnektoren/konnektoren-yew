@@ -23,7 +23,6 @@ pub fn custom_result(props: &CustomResultComponentProps) -> Html {
     #[cfg(feature = "csr")]
     let konnektoren_js = {
         use konnektoren_core::konnektoren_js::KonnektorenJs;
-        use wasm_bindgen::JsCast;
 
         use_mut_ref(|| {
             let window = web_sys::window().expect("no global `window` exists");
@@ -75,7 +74,7 @@ pub fn custom_result(props: &CustomResultComponentProps) -> Html {
                 if !content.is_empty() {
                     let language = SelectedLanguage::default().get();
                     let loader = I18nYmlLoader::new(content);
-                    let translations = loader.get(&language.code()).unwrap_or_default();
+                    let translations = loader.get(language.code()).unwrap_or_default();
                     konnektoren_js.borrow_mut().set_i18n_data(translations);
                 }
                 || ()

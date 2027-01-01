@@ -50,14 +50,12 @@ mod preview {
                     }
                 ]
             },
-            ..Default::default()
         },
         (
             "Empty cart",
             CartBadgeProps {
                 on_click: Callback::noop(),
                 cart: Cart { products: vec![] },
-                ..Default::default()
             }
         )
     );

@@ -47,17 +47,16 @@ pub fn inbox_component(props: &InboxProps) -> Html {
                     let target = e.target();
                     if let Some(target_element) =
                         target.and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+                        && !inbox_element.contains(Some(&target_element))
                     {
-                        if !inbox_element.contains(Some(&target_element)) {
-                            is_open.set(false);
-                        }
+                        is_open.set(false);
                     }
                 }
             })
         };
 
         use_effect_with(is_open.clone(), move |is_open| {
-            let cleanup_fn = if **is_open {
+            if **is_open {
                 let window = web_sys::window().unwrap();
                 let document = window.document().unwrap();
                 let handle_outside_click_clone = handle_outside_click.clone();
@@ -70,9 +69,7 @@ pub fn inbox_component(props: &InboxProps) -> Html {
                 Box::new(move || drop(listener)) as Box<dyn FnOnce()>
             } else {
                 Box::new(|| {}) as Box<dyn FnOnce()>
-            };
-
-            cleanup_fn
+            }
         });
     }
 

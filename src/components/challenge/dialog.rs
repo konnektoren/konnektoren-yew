@@ -240,17 +240,14 @@ pub fn dialog_component(props: &DialogComponentProps) -> Html {
             challenge_result.set(result);
 
             // Emit the correctness event.
-            if let Some(turn) = challenge.turns.get(turn_idx) {
-                if let Some(correct) = turn.correct_option {
-                    if let Some(on_event) = &on_event {
-                        if option_index == correct {
-                            on_event
-                                .emit(Event::Challenge(ChallengeEvent::SolvedCorrect(turn_idx)));
-                        } else {
-                            on_event
-                                .emit(Event::Challenge(ChallengeEvent::SolvedIncorrect(turn_idx)));
-                        }
-                    }
+            if let Some(turn) = challenge.turns.get(turn_idx)
+                && let Some(correct) = turn.correct_option
+                && let Some(on_event) = &on_event
+            {
+                if option_index == correct {
+                    on_event.emit(Event::Challenge(ChallengeEvent::SolvedCorrect(turn_idx)));
+                } else {
+                    on_event.emit(Event::Challenge(ChallengeEvent::SolvedIncorrect(turn_idx)));
                 }
             }
         })
@@ -285,8 +282,8 @@ pub fn dialog_component(props: &DialogComponentProps) -> Html {
 
     // ── helpers ────────────────────────────────────────────────────────────
 
-    /// Returns `true` when `speaker_id` belongs to the second speaker slot,
-    /// meaning the bubble should appear on the right (`chat-end`).
+    // Returns `true` when `speaker_id` belongs to the second speaker slot,
+    // meaning the bubble should appear on the right (`chat-end`).
     let is_end_speaker = |speaker_id: &str| -> bool { dialog.speakers[1].id == speaker_id };
 
     // ── past turns ─────────────────────────────────────────────────────────

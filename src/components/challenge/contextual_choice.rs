@@ -52,7 +52,7 @@ pub fn contextual_choice_component(props: &ContextualChoiceComponentProps) -> Ht
                     .choices
                     .iter()
                     .enumerate()
-                    .all(|(idx, _)| deps.selections.get(&(deps.item_index, idx)).is_some());
+                    .all(|(idx, _)| deps.selections.contains_key(&(deps.item_index, idx)));
 
                 if all_options_selected {
                     let all_correct =
@@ -93,12 +93,10 @@ pub fn contextual_choice_component(props: &ContextualChoiceComponentProps) -> Ht
                         if let Some(cmd) = &on_command {
                             cmd.emit(Command::Challenge(ChallengeCommand::NextTask));
                         }
-                    } else if all_correct {
-                        if let Some(cmd) = &on_command {
-                            cmd.emit(Command::Challenge(ChallengeCommand::Finish(Some(
-                                (*challenge_result).clone(),
-                            ))));
-                        }
+                    } else if all_correct && let Some(cmd) = &on_command {
+                        cmd.emit(Command::Challenge(ChallengeCommand::Finish(Some(
+                            (*challenge_result).clone(),
+                        ))));
                     }
                 }
             }
@@ -246,10 +244,10 @@ pub(crate) fn contextual_choice_template(props: &ContextualChoiceTemplateProps) 
     for cap in re.captures_iter(&props.current_item.template) {
         if let Some(digit_match) = cap.get(1) {
             let digit_str = digit_match.as_str();
-            if !digit_str.is_empty() {
-                if let Ok(idx) = digit_str.parse::<usize>() {
-                    used_indices.insert(idx);
-                }
+            if !digit_str.is_empty()
+                && let Ok(idx) = digit_str.parse::<usize>()
+            {
+                used_indices.insert(idx);
             }
         }
     }
@@ -328,12 +326,11 @@ pub(crate) fn contextual_choice_select(props: &ContextualChoiceSelectProps) -> H
         let handle_option_selection = props.handle_option_selection.clone();
         let choice_index = props.choice_index;
         Callback::from(move |e: yew::Event| {
-            use wasm_bindgen::JsCast;
-            if let Some(target) = e.target_dyn_into::<web_sys::HtmlSelectElement>() {
-                if target.selected_index() > 0 {
-                    handle_option_selection
-                        .emit((choice_index, (target.selected_index() - 1) as usize));
-                }
+            if let Some(target) = e.target_dyn_into::<web_sys::HtmlSelectElement>()
+                && target.selected_index() > 0
+            {
+                handle_option_selection
+                    .emit((choice_index, (target.selected_index() - 1) as usize));
             }
         })
     };
@@ -471,7 +468,6 @@ mod preview {
                         }]
                     }
                 ],
-                ..Default::default()
             },
             on_command: None,
             on_event: None,
@@ -515,7 +511,6 @@ mod preview {
                             }
                         ]
                     }],
-                    ..Default::default()
                 },
                 on_command: None,
                 on_event: None,
@@ -560,7 +555,6 @@ mod preview {
                             }
                         ]
                     }],
-                    ..Default::default()
                 },
                 on_command: None,
                 on_event: None,
@@ -598,7 +592,6 @@ mod preview {
                             }
                         ]
                     }],
-                    ..Default::default()
                 },
                 on_command: None,
                 on_event: None,

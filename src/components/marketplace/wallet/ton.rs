@@ -1,10 +1,11 @@
 use super::*;
 use futures::channel::oneshot;
 use js_sys::Function;
+use std::cell::RefCell;
+use std::rc::Rc;
 use std::sync::{Arc, RwLock};
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::*;
-use yew::prelude::*;
 
 #[wasm_bindgen(module = "/src/components/marketplace/wallet/ton_wallet.js")]
 extern "C" {
@@ -19,14 +20,17 @@ extern "C" {
     async fn payTonWallet(address: String, amount: u64) -> Result<JsValue, JsValue>;
 }
 
+/// A JavaScript callback that has to stay alive; closures cannot leave their thread.
+type StoredCallback<F> = Rc<RefCell<Option<Rc<Closure<F>>>>>;
+
 #[derive(Clone)]
 pub struct TonWalletProvider {
     connection: Arc<RwLock<Option<WalletConnection>>>,
     manifest_url: String,
     balance: Arc<RwLock<f64>>,
-    // Store callbacks so they aren't dropped (wrapped in Arc/RwLock).
-    _connect_callback: Arc<RwLock<Option<Arc<Closure<dyn Fn(String, String)>>>>>,
-    _disconnect_callback: Arc<RwLock<Option<Arc<Closure<dyn Fn(String)>>>>>,
+    // Store callbacks so they aren't dropped.
+    _connect_callback: StoredCallback<dyn Fn(String, String)>,
+    _disconnect_callback: StoredCallback<dyn Fn(String)>,
 }
 
 impl PartialEq for TonWalletProvider {
@@ -43,8 +47,8 @@ impl TonWalletProvider {
             connection: Arc::new(RwLock::new(None)),
             manifest_url,
             balance: Arc::new(RwLock::new(0.0)),
-            _connect_callback: Arc::new(RwLock::new(None)),
-            _disconnect_callback: Arc::new(RwLock::new(None)),
+            _connect_callback: Rc::new(RefCell::new(None)),
+            _disconnect_callback: Rc::new(RefCell::new(None)),
         }
     }
 }
@@ -57,13 +61,13 @@ impl WalletProvider for TonWalletProvider {
         }
 
         let (tx, rx) = oneshot::channel();
-        let tx = Arc::new(RwLock::new(Some(tx)));
+        let tx = Rc::new(RefCell::new(Some(tx)));
 
         // Create on_connect closure that will handle the connection response
-        let on_wallet_connect = Arc::new(Closure::wrap(Box::new({
+        let on_wallet_connect = Rc::new(Closure::wrap(Box::new({
             let tx = tx.clone();
             move |addr: String, bal: String| {
-                if let Some(tx) = tx.write().unwrap().take() {
+                if let Some(tx) = tx.borrow_mut().take() {
                     let balance = bal.parse::<u64>().unwrap_or(0) as f64 / 1_000_000_000.0;
                     let connection = WalletConnection {
                         address: addr,
@@ -77,16 +81,16 @@ impl WalletProvider for TonWalletProvider {
         // Create on_disconnect closure that will clean up the connection
         let connection = self.connection.clone();
         let balance = self.balance.clone();
-        let on_wallet_disconnect = Arc::new(Closure::wrap(Box::new(move |_addr: String| {
+        let on_wallet_disconnect = Rc::new(Closure::wrap(Box::new(move |_addr: String| {
             *connection.write().unwrap() = None;
             *balance.write().unwrap() = 0.0;
         }) as Box<dyn Fn(String)>));
 
         // Store closures in fields so they remain alive
         {
-            let mut cb_connect = self._connect_callback.write().unwrap();
+            let mut cb_connect = self._connect_callback.borrow_mut();
             *cb_connect = Some(on_wallet_connect.clone());
-            let mut cb_disconnect = self._disconnect_callback.write().unwrap();
+            let mut cb_disconnect = self._disconnect_callback.borrow_mut();
             *cb_disconnect = Some(on_wallet_disconnect.clone());
         }
 

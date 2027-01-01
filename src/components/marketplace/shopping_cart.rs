@@ -40,10 +40,7 @@ mod preview {
     yew_preview::create_preview!(
         ShoppingCartComponent,
         ShoppingCartProps {
-            cart: Cart {
-                products: vec![],
-                ..Default::default()
-            },
+            cart: Cart { products: vec![] },
             on_select: None,
         },
         (
@@ -65,7 +62,6 @@ mod preview {
                             ..Default::default()
                         }
                     ],
-                    ..Default::default()
                 },
                 on_select: None,
             }

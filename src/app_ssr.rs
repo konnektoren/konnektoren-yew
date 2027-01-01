@@ -32,7 +32,7 @@ use konnektoren_core::prelude::*;
 use std::sync::Arc;
 use yew::prelude::*;
 #[cfg(feature = "yew-preview")]
-use yew_preview::{create_component_group, create_component_item, prelude::*};
+use yew_preview::{create_component_group, prelude::*};
 
 #[function_component]
 pub fn Example() -> Html {

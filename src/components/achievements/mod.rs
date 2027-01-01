@@ -2,7 +2,7 @@ mod achievement;
 mod achievement_requirements;
 mod achievement_unlocked;
 #[cfg(feature = "certificates")]
-mod achievements;
+mod achievements_overview;
 
 pub use achievement::AchievementComponent;
 pub use achievement_requirements::{
@@ -11,6 +11,6 @@ pub use achievement_requirements::{
 };
 pub use achievement_unlocked::AchievementUnlockedComponent;
 #[cfg(feature = "certificates")]
-pub use achievements::AchievementsComponent;
+pub use achievements_overview::AchievementsComponent;
 #[cfg(all(feature = "certificates", feature = "yew-preview"))]
-pub(crate) use achievements::CertificateSummary;
+pub(crate) use achievements_overview::CertificateSummary;

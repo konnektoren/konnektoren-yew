@@ -1,4 +1,4 @@
-use super::repository::Repository;
+use super::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
 use futures::future::BoxFuture;
@@ -8,6 +8,8 @@ pub const CERTIFICATE_STORAGE_KEY: &str = "konnektoren_certificates";
 
 /// Used as `Arc<dyn CertificateRepositoryTrait>`, so methods return boxed futures instead of being `async fn`.
 pub trait CertificateRepositoryTrait: Send + Sync {
+    // Stored as a `Vec`, which `Repository` takes by reference.
+    #[allow(clippy::ptr_arg)]
     fn save_certificates<'a>(
         &'a self,
         key: &'a str,
