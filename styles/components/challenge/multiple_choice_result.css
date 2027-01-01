@@ -1,3 +1,7 @@
+.multiple-choice-result__title {
+    @apply text-adaptive-xl font-semibold mb-6 sm:mb-4;
+}
+
 .multiple-choice-result__table {
     @apply table-base table-zebra;
 }

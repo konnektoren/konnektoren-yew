@@ -41,7 +41,7 @@ pub fn average_time_taken(props: &AverageTimeTakenProps) -> Html {
                 <h3 class="average-time-taken__title">{ i18n.t(props.metric.name()) }</h3>
                 <div class={classes!("average-time-taken__trend", get_trend_modifier(&trend))}>
                     <i class={classes!("average-time-taken__trend-icon", "fas", get_trend_icon(&trend))}></i>
-                    <span class="average-time-taken__trend-label">{ i18n.t(&trend.to_string()) }</span>
+                    <span>{ i18n.t(&trend.to_string()) }</span>
                 </div>
             </div>
             <div class="average-time-taken__content">

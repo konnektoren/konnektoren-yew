@@ -27,12 +27,16 @@
     @apply mt-2 flex w-full items-center gap-3;
 }
 
-.slideshow__button--next {
-    @apply flex-1;
+.slideshow__button {
+    @apply btn min-h-11;
 }
 
-.slideshow__button {
-    min-height: 2.75rem;
+.slideshow__button--previous {
+    @apply btn-ghost;
+}
+
+.slideshow__button--next {
+    @apply btn-primary flex-1;
 }
 
 @media (orientation: landscape) and (max-height: 50rem) {

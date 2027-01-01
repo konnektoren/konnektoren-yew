@@ -6,14 +6,18 @@
     @apply flex flex-row flex-wrap items-center justify-center gap-4 sm:gap-2;
 }
 
+.challenge-actions__button {
+    @apply btn btn-lg sm:btn-md;
+}
+
 .challenge-actions__button--next {
-    @apply btn btn-primary btn-lg sm:btn-md;
+    @apply btn-primary;
 }
 
 .challenge-actions__button--previous {
-    @apply btn btn-ghost btn-lg sm:btn-md;
+    @apply btn-ghost;
 }
 
 .challenge-actions__button--help {
-    @apply btn btn-outline btn-lg sm:btn-md;
+    @apply btn-outline;
 }

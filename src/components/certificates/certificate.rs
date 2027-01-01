@@ -102,7 +102,7 @@ fn render_verification_status(verified: bool) -> Html {
 
     html! {
         <div class={classes!("certificate__verification", class)}>
-            <i class={classes!(icon, "certificate__verification-icon")}></i>
+            <i class={icon}></i>
             <span>{ text }</span>
         </div>
     }

@@ -351,7 +351,7 @@ pub fn wallet_component<T: WalletProvider + 'static>(props: &WalletComponentProp
                 </div>
                 <div class="wallet__content">
                     // Always render the provider UI first
-                    <div class="wallet__ui-section">
+                    <div>
                         {provider.render_ui((*connection).clone(), Some(on_wallet_connect.clone()), Some(on_provider_update.clone()))}
                     </div>
 

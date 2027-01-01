@@ -14,7 +14,7 @@ pub fn timer_component(props: &TimerProps) -> Html {
 
     html! {
         <div class="timer">
-            <div class="timer__icon">
+            <div>
                 <i class="fa-solid fa-clock"></i>
             </div>
             <div class="timer__content">

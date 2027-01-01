@@ -1,13 +1,16 @@
 /* Progress dots */
-.introjs-progress {
-    padding: 0 16px;
+.introjs-bullets ul {
+    margin: 0;
+    padding: 0 16px 12px;
+    list-style: none;
     display: flex;
     gap: 6px;
     justify-content: center;
     align-items: center;
 }
 
-.introjs-progress-dot {
+.introjs-bullets a {
+    display: block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -16,12 +19,12 @@
     transition: all 0.2s ease;
 }
 
-.introjs-progress-dot.active {
+.introjs-bullets a.active {
     background-color: var(--tour-accent);
     transform: scale(1.3);
 }
 
-.introjs-progress-dot:hover {
+.introjs-bullets a:hover {
     background-color: var(--tour-disabled-text);
     transform: scale(1.2);
 }
@@ -90,7 +93,7 @@
 /* Focus/accessibility */
 .introjs-button:focus,
 .introjs-skipbutton:focus,
-.introjs-progress-dot:focus {
+.introjs-bullets a:focus {
     outline: 2px solid var(--tour-accent);
     outline-offset: 2px;
 }

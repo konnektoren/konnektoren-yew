@@ -26,6 +26,14 @@
     @apply opacity-100 translate-x-0 translate-y-0;
 }
 
+.achievement__name {
+    @apply font-semibold;
+}
+
+.achievement__description {
+    @apply text-sm text-base-content/70;
+}
+
 /* Icon container */
 .achievement__icon,
 i.achievement__icon {

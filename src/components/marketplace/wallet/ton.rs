@@ -186,7 +186,7 @@ impl WalletProvider for TonWalletProvider {
         html! {
             <div class="wallet__connect-wrapper">
                 // This div must always be present for the TonConnect UI
-                <div id="ton-wallet-button" class="ton-wallet__button" />
+                <div id="ton-wallet-button" />
 
                 if let Some(_conn) = connection {
                     <div class="wallet__connected-message">

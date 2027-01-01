@@ -208,8 +208,6 @@ pub fn vocabulary_component(props: &VocabularyComponentProps) -> Html {
     let current_page_val = *current_page;
     let items_on_current_page =
         calculate_items_on_page(current_page_val, total_items, ITEMS_PER_PAGE);
-    let has_next = has_next_page(current_page_val, total_items, ITEMS_PER_PAGE);
-    let has_prev = has_previous_page(current_page_val);
 
     let handle_action = {
         let current_page = current_page.clone();
@@ -294,15 +292,6 @@ pub fn vocabulary_component(props: &VocabularyComponentProps) -> Html {
                     </p>
                     <div class="vocabulary__help-navigation">
                         <p>{i18n.t("Use the Previous/Next buttons to navigate between vocabulary pages.")}</p>
-                    </div>
-                    <div class="vocabulary__help-debug">
-                        <p>{format!("Debug: Page {}/{}, Items: {}, Has next: {}, Has prev: {}",
-                            current_page_val + 1,
-                            total_pages,
-                            items_on_current_page,
-                            has_next,
-                            has_prev
-                        )}</p>
                     </div>
                 </div>
             }

@@ -83,10 +83,10 @@ pub fn slideshow(props: &SlideshowProps) -> Html {
                 })}
             </div>
             <div class="slideshow__controls">
-                <button type="button" class="slideshow__button slideshow__button--previous btn btn-ghost" onclick={on_previous} disabled={*current == 0}>
+                <button type="button" class="slideshow__button slideshow__button--previous" onclick={on_previous} disabled={*current == 0}>
                     {props.config.previous_label.clone()}
                 </button>
-                <button type="button" class="slideshow__button slideshow__button--next btn btn-primary" onclick={on_next}>
+                <button type="button" class="slideshow__button slideshow__button--next" onclick={on_next}>
                     {if is_last { props.config.finish_label.clone() } else { props.config.next_label.clone() }}
                 </button>
             </div>

@@ -71,7 +71,7 @@ pub fn gap_fill_result_component(props: &GapFillResultComponentProps) -> Html {
                         <th class="gap-fill-result__header-cell">{ i18n.t("Result") }</th>
                     </tr>
                 </thead>
-                <tbody class="gap-fill-result__body">
+                <tbody>
                     {for results.into_iter()}
                 </tbody>
             </table>

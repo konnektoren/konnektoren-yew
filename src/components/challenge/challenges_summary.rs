@@ -88,10 +88,10 @@ pub(crate) fn level_section(props: &LevelSectionProps) -> Html {
             <div class="level-section__header">
                 <h2 class="level-section__title">{ i18n.t(&level.name) }</h2>
                 <div class="level-section__meta">
-                    <span class="level-section__count">
+                    <span>
                         { format!("{} {}", level.challenges.len(), i18n.t("Challenges")) }
                     </span>
-                    <span class="level-section__id">
+                    <span>
                         { format!("{} {}", i18n.t("ID:"), level.id) }
                     </span>
                 </div>
@@ -192,7 +192,7 @@ pub fn challenges_summary(props: &ChallengesSummaryProps) -> Html {
                             { i18n.t(&config.description) }
                         </p>
                     </header>
-                    <div class="challenges-summary__content">
+                    <div>
                         {for levels.iter().map(|level| html!{ <LevelSection level={level.clone()} /> })}
                     </div>
                 </div>

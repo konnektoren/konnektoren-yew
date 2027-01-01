@@ -23,8 +23,8 @@ pub fn success_rate(props: &SuccessRateProps) -> Html {
             <div class="success-rate__header">
                 <h3 class="success-rate__title">{ i18n.t(props.metric.name()) }</h3>
                 <div class={classes!("success-rate__trend", get_trend_modifier(&trend))}>
-                    <i class={classes!("success-rate__trend-icon", "fas", get_trend_icon(&trend))}></i>
-                    <span class="success-rate__trend-label">{ i18n.t(&trend.to_string()) }</span>
+                    <i class={classes!("fas", get_trend_icon(&trend))}></i>
+                    <span>{ i18n.t(&trend.to_string()) }</span>
                 </div>
             </div>
 

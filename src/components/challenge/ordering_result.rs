@@ -70,7 +70,7 @@ pub fn ordering_result_component(props: &OrderingResultComponentProps) -> Html {
                         <th class="ordering-result__header-cell">{ i18n.t("Result") }</th>
                     </tr>
                 </thead>
-                <tbody class="ordering-result__body">
+                <tbody>
                     {for results}
                 </tbody>
             </table>

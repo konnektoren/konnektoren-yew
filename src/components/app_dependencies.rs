@@ -101,7 +101,7 @@ pub fn app_dependencies(props: &AppDependenciesProps) -> Html {
 
     html! {
         <div class="app-dependencies">
-            <div class="app-dependencies__summary">
+            <div>
                 <div class="app-dependencies__header">
                     <span class="app-dependencies__count">
                         {format!("{} {}", sbom.components.len(), i18n.t("Dependencies"))}

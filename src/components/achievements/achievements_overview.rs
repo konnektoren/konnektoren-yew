@@ -69,14 +69,14 @@ pub fn achievements_component(props: &AchievementsProps) -> Html {
                 { i18n.t("Achievements and Certificates") }
             </h2>
             <div class="achievements__container">
-                <div class="achievements__achievements-list">
+                <div>
                     <h3 class="achievements__subtitle">
                         <i class="fa-solid fa-medal achievements__subtitle-icon"></i>
                         { i18n.t("Achievements") }
                     </h3>
                     { render_achievements(&props.achievements) }
                 </div>
-                <div class="achievements__certificates-list">
+                <div>
                     <h3 class="achievements__subtitle">
                         <i class="fa-solid fa-certificate achievements__subtitle-icon"></i>
                         { i18n.t("Certificates") }

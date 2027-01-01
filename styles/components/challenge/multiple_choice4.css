@@ -1,3 +1,7 @@
 .multiple-choice-4 {
     @apply challenge-layout-content;
 }
+
+.multiple-choice-4__content {
+    @apply w-full;
+}

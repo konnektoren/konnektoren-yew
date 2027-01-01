@@ -6,6 +6,8 @@
     box-shadow: 0 10px 40px var(--tour-shadow);
     padding: 0;
     max-width: 300px;
+    /* Longer texts need more than the height that yew-tou-rs sets inline. */
+    min-height: fit-content;
     pointer-events: auto;
     z-index: 9999;
     position: absolute;

@@ -2,6 +2,10 @@
     @apply challenge-layout-content;
 }
 
+.contextual-choice__progress {
+    @apply w-full;
+}
+
 .contextual-choice__item {
     @apply challenge-question-card;
     @apply text-adaptive-lg leading-relaxed;

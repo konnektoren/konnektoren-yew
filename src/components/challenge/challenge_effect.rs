@@ -132,7 +132,7 @@ pub fn challenge_effect_component(props: &ChallengeEffectProps) -> Html {
     html! {
         <div class="challenge-effect" id={format!("challenge-effect-{}", *counter)}>
             {(*effect).clone()}
-            <div class="challenge-effect__content">
+            <div>
                 {presence}
                 <ChallengeComponent
                     challenge={props.challenge.clone()}

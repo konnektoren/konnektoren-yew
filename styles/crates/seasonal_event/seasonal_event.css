@@ -12,6 +12,12 @@
     color: var(--color-base-content);
 }
 
+.seasonal-event__icon {
+    flex: none;
+    max-height: 3rem;
+    font-size: 2rem;
+}
+
 .seasonal-event__content {
     flex: 1 1 16rem;
 }

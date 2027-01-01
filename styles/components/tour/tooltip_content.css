@@ -1,5 +1,5 @@
 /* Content area - tooltip text */
-.introjs-tooltip-content {
+.introjs-tooltiptext {
     padding: 16px;
     color: var(--tour-text);
     font-size: 14px;
@@ -8,65 +8,65 @@
     overflow-y: auto;
 }
 
-.introjs-tooltip-content p {
+.introjs-tooltiptext p {
     margin: 0;
     padding: 0;
 }
 
-.introjs-tooltip-content strong {
+.introjs-tooltiptext strong {
     font-weight: 600;
     color: var(--tour-heading);
 }
 
-.introjs-tooltip-content em {
+.introjs-tooltiptext em {
     font-style: italic;
     color: var(--tour-muted);
 }
 
 /* Markdown/rich content in tooltip */
-.introjs-tooltip-content h1,
-.introjs-tooltip-content h2,
-.introjs-tooltip-content h3 {
+.introjs-tooltiptext h1,
+.introjs-tooltiptext h2,
+.introjs-tooltiptext h3 {
     margin: 8px 0;
     font-weight: 600;
     color: var(--tour-heading);
 }
 
-.introjs-tooltip-content h1 {
+.introjs-tooltiptext h1 {
     font-size: 16px;
 }
 
-.introjs-tooltip-content h2 {
+.introjs-tooltiptext h2 {
     font-size: 15px;
 }
 
-.introjs-tooltip-content h3 {
+.introjs-tooltiptext h3 {
     font-size: 14px;
 }
 
-.introjs-tooltip-content ul,
-.introjs-tooltip-content ol {
+.introjs-tooltiptext ul,
+.introjs-tooltiptext ol {
     margin: 8px 0;
     padding-left: 24px;
 }
 
-.introjs-tooltip-content li {
+.introjs-tooltiptext li {
     margin: 4px 0;
     color: var(--tour-text);
 }
 
-.introjs-tooltip-content a {
+.introjs-tooltiptext a {
     color: var(--tour-accent);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
-.introjs-tooltip-content a:hover {
+.introjs-tooltiptext a:hover {
     color: var(--tour-accent-hover);
     text-decoration: underline;
 }
 
-.introjs-tooltip-content code {
+.introjs-tooltiptext code {
     background-color: var(--tour-track);
     padding: 2px 6px;
     border-radius: 3px;
@@ -76,26 +76,26 @@
 }
 
 /* Scrollbar styling for tooltip content */
-.introjs-tooltip-content::-webkit-scrollbar {
+.introjs-tooltiptext::-webkit-scrollbar {
     width: 6px;
 }
 
-.introjs-tooltip-content::-webkit-scrollbar-track {
+.introjs-tooltiptext::-webkit-scrollbar-track {
     background: var(--tour-track);
     border-radius: 3px;
 }
 
-.introjs-tooltip-content::-webkit-scrollbar-thumb {
+.introjs-tooltiptext::-webkit-scrollbar-thumb {
     background: var(--tour-disabled);
     border-radius: 3px;
 }
 
-.introjs-tooltip-content::-webkit-scrollbar-thumb:hover {
+.introjs-tooltiptext::-webkit-scrollbar-thumb:hover {
     background: var(--tour-disabled-text);
 }
 
 @media (max-width: 600px) {
-    .introjs-tooltip-content {
+    .introjs-tooltiptext {
         padding: 12px;
         font-size: 13px;
     }

@@ -60,7 +60,7 @@ pub fn multiple_choice_result_component(props: &MultipleChoiceResultComponentPro
                         <th class="multiple-choice-result__header-cell">{ i18n.t("Result") }</th>
                     </tr>
                 </thead>
-                <tbody class="multiple-choice-result__body">
+                <tbody>
                     {for results.into_iter()}
                 </tbody>
             </table>

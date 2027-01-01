@@ -72,17 +72,14 @@ pub fn dialog_result_component(props: &DialogResultComponentProps) -> Html {
                 .to_owned();
 
             html! {
-                <tr class={classes!(
-                    "dialog-result__row",
-                    format!("dialog-result__row--{}", modifier)
-                )}>
+                <tr class={format!("dialog-result__row--{}", modifier)}>
                     <td class="dialog-result__cell dialog-result__cell--speaker">
                         { speaker_name }
                     </td>
-                    <td class="dialog-result__cell dialog-result__cell--correct-line">
+                    <td class="dialog-result__cell">
                         { &turn.text }
                     </td>
-                    <td class="dialog-result__cell dialog-result__cell--your-answer">
+                    <td class="dialog-result__cell">
                         { chosen_text }
                     </td>
                     <td class={classes!(

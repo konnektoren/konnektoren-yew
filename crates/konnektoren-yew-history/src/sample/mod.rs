@@ -241,7 +241,7 @@ impl History for SampleHistory {
             .filter(|s| s.piece == piece.as_str())
             .count();
         Some(html! {
-            <div class="history-sample__aside">
+            <div>
                 <h2>{piece.clone()}</h2>
                 <p>{format!("{}: {count}", ctx.t("Sessions"))}</p>
                 <button type="button" class="btn btn-ghost btn-sm" onclick={ctx.callback(|_: MouseEvent| SampleMsg::Close)}>

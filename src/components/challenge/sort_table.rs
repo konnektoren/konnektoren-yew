@@ -220,7 +220,7 @@ pub fn sort_table_comp(props: &SortTableComponentProps) -> Html {
                         }) }
                     </tr>
                 </thead>
-                <tbody class="sort-table__body">
+                <tbody>
                     { for rows.iter().enumerate().map(|(row_index, row)| {
                         let is_row_selected = matches!(*selected_cell, Some((selected_row, _)) if selected_row == row_index);
 
