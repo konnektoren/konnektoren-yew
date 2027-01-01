@@ -5,7 +5,7 @@ use crate::{
     FilterControl, History, HistoryChange, HistoryContext, HistoryFilter, HistoryItem,
     HistoryLabels, HistoryOption, HistorySort, SortEntry, SortKey, Tone,
 };
-use chrono::{DateTime, TimeZone, Utc};
+use jiff::Timestamp;
 use konnektoren_yew_core::{Stat, StatGrid};
 use yew::prelude::*;
 
@@ -27,10 +27,11 @@ impl HistoryItem for Session {
         self.piece.into()
     }
 
-    fn time(&self) -> Option<DateTime<Utc>> {
+    fn time(&self) -> Option<Timestamp> {
         self.day.and_then(|day| {
-            Utc.with_ymd_and_hms(2026, 11, day, 9 + day % 8, 30, 0)
-                .single()
+            format!("2026-11-{day:02}T{:02}:30:00Z", 9 + day % 8)
+                .parse()
+                .ok()
         })
     }
 

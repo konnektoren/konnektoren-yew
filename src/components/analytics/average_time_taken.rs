@@ -1,5 +1,5 @@
 use crate::i18n::use_i18n;
-use chrono::Duration;
+use jiff::SignedDuration;
 use konnektoren_core::analytics::Metric;
 use konnektoren_core::analytics::Trend;
 use konnektoren_core::analytics::metrics::AverageTimeTakenMetric;
@@ -8,8 +8,8 @@ use yew::prelude::*;
 #[derive(Properties, PartialEq, Clone)]
 pub struct AverageTimeTakenProps {
     pub metric: AverageTimeTakenMetric,
-    #[prop_or(Duration::days(7))]
-    pub trend_window: Duration,
+    #[prop_or(SignedDuration::from_hours(24 * 7))]
+    pub trend_window: SignedDuration,
 }
 
 // Clamp value to a gauge width: fast (<10s) fills near 100%, slow (>120s) near 100% red.
@@ -88,7 +88,7 @@ fn get_trend_icon(trend: &Trend) -> &'static str {
 #[cfg(feature = "yew-preview")]
 mod preview {
     use super::*;
-    use chrono::{Duration, Utc};
+    use jiff::Timestamp;
     use konnektoren_core::challenges::{
         Challenge, ChallengeConfig, ChallengeHistory, ChallengeType,
     };
@@ -101,8 +101,8 @@ mod preview {
         for time in challenge_times {
             let mut challenge =
                 Challenge::new(&ChallengeType::default(), &ChallengeConfig::default());
-            challenge.start_time = Some(Utc::now() - Duration::seconds(time));
-            challenge.end_time = Some(Utc::now());
+            challenge.start_time = Some(Timestamp::now() - SignedDuration::from_secs(time));
+            challenge.end_time = Some(Timestamp::now());
             history.add_challenge(challenge);
         }
 
@@ -125,9 +125,9 @@ mod preview {
     }
 
     fn create_challenge_at(duration_secs: i64, days_ago: i64) -> Challenge {
-        let end = Utc::now() - Duration::days(days_ago);
+        let end = Timestamp::now() - SignedDuration::from_hours(24 * days_ago);
         let mut challenge = Challenge::new(&ChallengeType::default(), &ChallengeConfig::default());
-        challenge.start_time = Some(end - Duration::seconds(duration_secs));
+        challenge.start_time = Some(end - SignedDuration::from_secs(duration_secs));
         challenge.end_time = Some(end);
         challenge
     }
@@ -160,49 +160,49 @@ mod preview {
         component: AverageTimeTakenComponent,
         default_props: AverageTimeTakenProps {
             metric: create_medium_metric(),
-            trend_window: Duration::days(7),
+            trend_window: SignedDuration::from_hours(24 * 7),
         },
         variants: [
             (
                 "Fast Performance (< 10s)",
                 AverageTimeTakenProps {
                     metric: create_fast_metric(),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Slow Performance (> 60s)",
                 AverageTimeTakenProps {
                     metric: create_slow_metric(),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Improving Trend",
                 AverageTimeTakenProps {
                     metric: create_improving_metric(),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Declining Trend",
                 AverageTimeTakenProps {
                     metric: create_declining_metric(),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Single Challenge",
                 AverageTimeTakenProps {
                     metric: create_single_challenge_metric(),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Empty (No Challenges)",
                 AverageTimeTakenProps {
                     metric: AverageTimeTakenMetric::new(ChallengeHistory::new()),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
         ],

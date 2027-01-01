@@ -8,7 +8,6 @@ use crate::{
     DefaultHistoryEntry, EntryContext, EntryMeta, EntryResult, History, HistoryContext,
     HistoryLabels,
 };
-use chrono::{TimeZone, Utc};
 use konnektoren_core::challenges::{
     Challenge, ChallengeConfig, ChallengeResult, ChallengeType, MultipleChoice,
     MultipleChoiceOption, PerformanceScale, Question,
@@ -144,7 +143,7 @@ pub fn sample_attempt(name: &str, correct: usize, day: u32) -> Challenge {
             })
             .collect(),
     ));
-    challenge.end_time = Utc.with_ymd_and_hms(2026, 11, day, 12, 0, 0).single();
+    challenge.end_time = format!("2026-11-{day:02}T12:00:00Z").parse().ok();
     challenge
 }
 

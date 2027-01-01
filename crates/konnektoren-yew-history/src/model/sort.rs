@@ -1,6 +1,6 @@
 use super::{HistoryItem, HistoryOption};
 use crate::components::History;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use std::cmp::Ordering;
 use yew::AttrValue;
 
@@ -10,7 +10,7 @@ use yew::AttrValue;
 pub enum SortKey {
     /// The base order: by time, then by position in the history.
     Base,
-    Time(Option<DateTime<Utc>>),
+    Time(Option<Timestamp>),
     Number(Option<f64>),
     /// Compared case-insensitively.
     Text(AttrValue),

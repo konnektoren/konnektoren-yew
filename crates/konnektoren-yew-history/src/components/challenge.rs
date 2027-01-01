@@ -20,7 +20,6 @@ mod tests {
         Direction, FilterContext, HistoryFilters, HistoryItem, HistoryLabels, HistoryOption,
         SortKey, Tone, select,
     };
-    use chrono::Utc;
     use konnektoren_core::challenges::PerformanceScale;
     use konnektoren_core::challenges::{
         ChallengeConfig, ChallengeResult, ChallengeType, MultipleChoice, MultipleChoiceOption,
@@ -63,8 +62,7 @@ mod tests {
                 })
                 .collect(),
         ));
-        challenge.end_time =
-            chrono::TimeZone::with_ymd_and_hms(&Utc, 2026, 11, day, 12, 0, 0).single();
+        challenge.end_time = format!("2026-11-{day:02}T12:00:00Z").parse().ok();
         challenge
     }
 

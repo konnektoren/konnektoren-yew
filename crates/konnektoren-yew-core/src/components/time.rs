@@ -13,7 +13,7 @@ pub struct TimeProps {
 #[function_component(Time)]
 pub fn time(props: &TimeProps) -> Html {
     let (datetime, text): (AttrValue, String) = match &props.value {
-        TimeValue::At(time) => (time.to_rfc3339().into(), format_time(*time)),
+        TimeValue::At(time) => (time.to_string().into(), format_time(*time)),
         TimeValue::Raw(timestamp) => (timestamp.clone(), display_timestamp(timestamp)),
     };
     html! { <time class={props.class.clone()} {datetime}>{text}</time> }
@@ -22,15 +22,13 @@ pub fn time(props: &TimeProps) -> Html {
 #[cfg(feature = "yew-preview")]
 mod preview {
     use super::*;
-    use chrono::{TimeZone, Utc};
     use yew_preview::prelude::*;
 
     yew_preview::create_preview!(
         Time,
         TimeProps {
-            value: Utc
-                .with_ymd_and_hms(2026, 11, 22, 14, 30, 0)
-                .single()
+            value: "2026-11-22T14:30:00Z"
+                .parse()
                 .map_or(TimeValue::Raw("".into()), TimeValue::At),
             class: Classes::new(),
         },

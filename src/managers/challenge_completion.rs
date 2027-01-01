@@ -112,7 +112,7 @@ mod tests {
         let mut repeated_notification = challenge.clone();
         repeated_notification.end_time = challenge
             .end_time
-            .map(|time| time + chrono::Duration::seconds(1));
+            .map(|time| time + jiff::SignedDuration::from_secs(1));
         assert!(!record_completion(
             &mut session,
             &mut profile,
@@ -123,10 +123,10 @@ mod tests {
         let mut retry = challenge;
         retry.start_time = retry
             .start_time
-            .map(|time| time + chrono::Duration::seconds(2));
+            .map(|time| time + jiff::SignedDuration::from_secs(2));
         retry.end_time = retry
             .end_time
-            .map(|time| time + chrono::Duration::seconds(3));
+            .map(|time| time + jiff::SignedDuration::from_secs(3));
         assert!(record_completion(&mut session, &mut profile, retry));
         assert_eq!(profile.xp, starting_xp + 20);
         assert_eq!(session.game_state.game.challenge_history.len(), 2);

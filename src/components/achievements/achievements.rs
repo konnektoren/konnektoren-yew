@@ -155,7 +155,7 @@ pub fn certificate_summary(props: &CertificateSummaryProps) -> Html {
     let cert = &props.cert;
     html! {
         <>
-            <span class="achievements__date">{ cert.date.format("%Y-%m-%d").to_string() }</span>
+            <span class="achievements__date">{ cert.date.strftime("%Y-%m-%d").to_string() }</span>
             <span class="achievements__name">{ i18n.t(&cert.game_path_name) }</span>
             <span class="achievements__performance">{ format!("{}%", cert.performance_percentage) }</span>
         </>

@@ -23,7 +23,7 @@ yew-preview = ["dep:yew-preview"]
 
 [dependencies]
 konnektoren-yew-i18n.workspace = true
-chrono = "0.4"
+jiff.workspace = true
 gloo-timers = { version = "0.4", optional = true }
 thiserror = { workspace = true, optional = true }
 wasm-bindgen = { workspace = true, optional = true }

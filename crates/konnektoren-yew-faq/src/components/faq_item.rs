@@ -48,7 +48,7 @@ mod preview {
     fn fallback_faq() -> Faq {
         Faq {
             id: "faq-preview".to_string(),
-            timestamp: chrono::Utc::now(),
+            timestamp: jiff::Timestamp::now(),
             question: "What is Konnektoren?".to_string(),
             answer: "Konnektoren helps learners practice German connectors.".to_string(),
             tags: vec!["general".into()],

@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 #[cfg(feature = "csr")]
 use gloo::net::http::Request;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 struct GoogleDriveFile {
@@ -78,13 +78,13 @@ impl<T: Serialize + for<'de> Deserialize<'de>> Backup<T> for GDriveBackup {
             let backup_name = format!(
                 "backup_{}_{}.json",
                 id,
-                chrono::Utc::now().format("%Y-%m-%d_%H-%M-%S")
+                Timestamp::now().strftime("%Y-%m-%d_%H-%M-%S")
             );
 
             Ok(BackupInfo {
                 id: backup_id,
                 name: backup_name,
-                created_at: chrono::Utc::now().to_rfc3339(),
+                created_at: Timestamp::now().to_string(),
             })
         }
     }
@@ -194,8 +194,8 @@ async fn fetch_session_from_drive(
 
 #[cfg(feature = "csr")]
 async fn upload_session(access_token: &str, session: &str) -> Result<String, BackupError> {
-    let now: DateTime<Utc> = Utc::now();
-    let date_string = now.format("%Y-%m-%d_%H-%M-%S").to_string();
+    let now = Timestamp::now();
+    let date_string = now.strftime("%Y-%m-%d_%H-%M-%S").to_string();
     let filename = format!("konnektoren-backup_{}.json", date_string);
 
     let metadata = serde_json::json!({

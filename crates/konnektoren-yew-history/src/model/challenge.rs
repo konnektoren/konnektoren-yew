@@ -6,7 +6,7 @@ use super::{
     SortKey, Tone,
 };
 use crate::components::History;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use konnektoren_core::challenges::{Challenge, Performance, PerformanceBand, PerformanceScale};
 use yew::AttrValue;
 
@@ -28,7 +28,7 @@ impl HistoryItem for Challenge {
         self.challenge_config.id.clone().into()
     }
 
-    fn time(&self) -> Option<DateTime<Utc>> {
+    fn time(&self) -> Option<Timestamp> {
         self.end_time.or(self.start_time)
     }
 

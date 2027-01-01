@@ -9,9 +9,12 @@ fn is_visible<E: SeasonalEvent>() -> bool {
 
 #[cfg(all(feature = "ssr", not(target_arch = "wasm32")))]
 fn server_is_visible<E: SeasonalEvent>() -> bool {
-    use chrono::Datelike;
-    let now = chrono::Local::now();
-    E::visible_time().contains(now.timestamp_millis(), now.month(), now.day())
+    let now = jiff::ZonedDateTime::now();
+    E::visible_time().contains(
+        now.timestamp().as_millisecond(),
+        now.month() as u32,
+        now.day() as u32,
+    )
 }
 
 /// Updates while mounted. Forced visibility also works during server rendering.

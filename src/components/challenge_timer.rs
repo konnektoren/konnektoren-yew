@@ -1,5 +1,5 @@
 use crate::components::TimerComponent;
-use chrono::Duration;
+use jiff::{SignedDuration, Timestamp};
 use konnektoren_core::challenges::{Challenge, Timed};
 use yew::prelude::*;
 
@@ -44,19 +44,19 @@ pub fn challenge_timer_component(props: &ChallengeTimerProps) -> Html {
     html! {
         <div class="challenge-timer">
         <TimerComponent
-            milliseconds={duration.map(|d| d.num_milliseconds()).unwrap_or_default()}
+            milliseconds={duration.map(|d| d.as_millis() as i64).unwrap_or_default()}
             show_milliseconds={show_milliseconds}
         />
         </div>
     }
 }
 
-fn get_duration(running: bool, challenge: &Challenge) -> Option<Duration> {
+fn get_duration(running: bool, challenge: &Challenge) -> Option<SignedDuration> {
     match running {
         true => {
-            let end = chrono::Utc::now();
+            let end = Timestamp::now();
             let start = challenge.start_time().unwrap_or(end);
-            Some(end - start)
+            Some(end.duration_since(start))
         }
         false => challenge.elapsed_time(),
     }
@@ -82,7 +82,7 @@ mod preview {
             "running",
             ChallengeTimerProps {
                 challenge: Challenge {
-                    start_time: Some(chrono::Utc::now()),
+                    start_time: Some(Timestamp::now()),
                     end_time: None,
                     ..Challenge::default()
                 },
@@ -94,7 +94,7 @@ mod preview {
             "running with milliseconds",
             ChallengeTimerProps {
                 challenge: Challenge {
-                    start_time: Some(chrono::Utc::now()),
+                    start_time: Some(Timestamp::now()),
                     end_time: None,
                     ..Challenge::default()
                 },

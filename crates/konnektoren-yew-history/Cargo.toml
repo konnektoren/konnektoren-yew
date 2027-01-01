@@ -17,7 +17,7 @@ yew-preview = ["dep:yew-preview", "konnektoren-yew-core/yew-preview"]
 konnektoren-yew-i18n.workspace = true
 konnektoren-yew-core.workspace = true
 konnektoren-core = { workspace = true, optional = true }
-chrono = "0.4"
+jiff.workspace = true
 web-sys = { workspace = true, features = ["HtmlInputElement", "HtmlSelectElement"] }
 yew.workspace = true
 yew-preview = { workspace = true, optional = true }

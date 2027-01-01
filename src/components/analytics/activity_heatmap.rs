@@ -1,5 +1,7 @@
 use crate::i18n::use_i18n;
-use chrono::{Datelike, Days, NaiveDate, Utc};
+use jiff::civil::Date;
+use jiff::tz::TimeZone;
+use jiff::{Span, Timestamp};
 use konnektoren_core::challenges::{Challenge, ChallengeHistory};
 use konnektoren_core::prelude::Performance;
 use yew::prelude::*;
@@ -18,7 +20,7 @@ pub struct ActivityHeatmapProps {
 
 #[derive(Properties, PartialEq)]
 struct DayDetailModalProps {
-    pub date: NaiveDate,
+    pub date: Date,
     pub challenges: Vec<Challenge>,
     pub on_close: Callback<()>,
 }
@@ -30,7 +32,7 @@ fn day_detail_modal(props: &DayDetailModalProps) -> Html {
     let title = format!(
         "{} {}",
         i18n.t("Challenges on"),
-        props.date.format("%B %d, %Y")
+        props.date.strftime("%B %d, %Y")
     );
     let close_label = i18n.t("Close");
     let col_challenge = i18n.t("Challenge");
@@ -56,7 +58,7 @@ fn day_detail_modal(props: &DayDetailModalProps) -> Html {
             let name = c.challenge_type.name();
             let time = c
                 .end_time
-                .map(|t| t.format("%H:%M").to_string())
+                .map(|t| t.strftime("%H:%M").to_string())
                 .unwrap_or_default();
             html! {
                 <tr class="table-row">
@@ -114,7 +116,7 @@ fn day_detail_modal(props: &DayDetailModalProps) -> Html {
 #[function_component(ActivityHeatmapComponent)]
 pub fn activity_heatmap(props: &ActivityHeatmapProps) -> Html {
     let i18n = use_i18n();
-    let selected_date: UseStateHandle<Option<NaiveDate>> = use_state(|| None);
+    let selected_date: UseStateHandle<Option<Date>> = use_state(|| None);
 
     // All i18n strings extracted upfront — avoids borrow issues inside html! closures
     let title_text = i18n.t("Activity Heatmap");
@@ -140,30 +142,29 @@ pub fn activity_heatmap(props: &ActivityHeatmapProps) -> Html {
     ];
 
     // ── Build date → count map ────────────────────────────────────────────────
-    let mut day_counts: std::collections::HashMap<NaiveDate, usize> =
-        std::collections::HashMap::new();
+    let mut day_counts: std::collections::HashMap<Date, usize> = std::collections::HashMap::new();
     for challenge in &props.challenge_history.challenges {
         if let Some(end_time) = challenge.end_time {
-            *day_counts.entry(end_time.date_naive()).or_insert(0) += 1;
+            *day_counts.entry(utc_date(end_time)).or_insert(0) += 1;
         }
     }
 
-    let today = Utc::now().date_naive();
-    let start_date = today - Days::new(props.days as u64);
+    let today = utc_date(Timestamp::now());
+    let start_date = today - Span::new().days(props.days as i64);
 
     // ── Build week grid (columns = weeks, rows = Mon–Sun) ─────────────────────
-    let mut weeks: Vec<Vec<(NaiveDate, usize)>> = Vec::new();
+    let mut weeks: Vec<Vec<(Date, usize)>> = Vec::new();
     let mut cur = start_date;
-    let offset = cur.weekday().num_days_from_monday();
+    let offset = cur.weekday().to_monday_zero_offset();
     if offset > 0 {
-        cur = cur - Days::new(offset as u64);
+        cur = cur - Span::new().days(offset);
     }
     while cur <= today {
         let mut week = Vec::with_capacity(7);
         for _ in 0..7 {
             let count = day_counts.get(&cur).copied().unwrap_or(0);
             week.push((cur, count));
-            cur = cur + Days::new(1);
+            cur = cur + Span::new().days(1);
         }
         weeks.push(week);
     }
@@ -171,12 +172,12 @@ pub fn activity_heatmap(props: &ActivityHeatmapProps) -> Html {
     // ── Per-week month label: Some("Jan") at first week of each month ─────────
     let week_month_labels: Vec<Option<String>> = {
         let mut out = Vec::with_capacity(weeks.len());
-        let mut last: Option<(u32, i32)> = None;
+        let mut last: Option<(i8, i16)> = None;
         for week in &weeks {
             if let Some((date, _)) = week.first() {
                 let key = (date.month(), date.year());
                 if last != Some(key) {
-                    out.push(Some(date.format("%b").to_string()));
+                    out.push(Some(date.strftime("%b").to_string()));
                     last = Some(key);
                 } else {
                     out.push(None);
@@ -196,7 +197,7 @@ pub fn activity_heatmap(props: &ActivityHeatmapProps) -> Html {
             .challenge_history
             .challenges
             .iter()
-            .filter(|c| c.end_time.map(|t| t.date_naive() == date).unwrap_or(false))
+            .filter(|c| c.end_time.map(|t| utc_date(t) == date).unwrap_or(false))
             .cloned()
             .collect();
         let close_cb = {
@@ -249,9 +250,9 @@ pub fn activity_heatmap(props: &ActivityHeatmapProps) -> Html {
                             let is_future = date > today;
                             let clickable = !is_future && count > 0;
                             let title = if count == 0 {
-                                format!("{}: {}", no_challenges_text, date.format("%b %d, %Y"))
+                                format!("{}: {}", no_challenges_text, date.strftime("%b %d, %Y"))
                             } else {
-                                format!("{} {} – {}", count, challenges_text, date.format("%b %d, %Y"))
+                                format!("{} {} – {}", count, challenges_text, date.strftime("%b %d, %Y"))
                             };
                             let sd = selected_date.clone();
                             let onclick = Callback::from(move |_: MouseEvent| {
@@ -313,6 +314,10 @@ pub fn activity_heatmap(props: &ActivityHeatmapProps) -> Html {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+fn utc_date(time: Timestamp) -> Date {
+    time.to_zoned_datetime(TimeZone::UTC).date()
+}
+
 fn count_to_level(count: usize, max_count: usize) -> usize {
     if count == 0 {
         return 0;
@@ -337,7 +342,7 @@ fn count_to_level(count: usize, max_count: usize) -> usize {
 #[cfg(feature = "yew-preview")]
 mod preview {
     use super::*;
-    use chrono::{Duration, Utc};
+    use jiff::SignedDuration;
     use konnektoren_core::challenges::{
         Challenge, ChallengeConfig, ChallengeHistory, ChallengeType,
     };
@@ -348,7 +353,7 @@ mod preview {
         let mut history = ChallengeHistory::new();
         let mut seq = 0usize;
         for (days_ago, count) in pattern {
-            let base = Utc::now() - Duration::days(*days_ago);
+            let base = Timestamp::now() - SignedDuration::from_hours(24 * days_ago);
             for i in 0..*count {
                 // Unique ID + staggered minutes so challenges on the same day
                 // are not considered equal by ChallengeHistory::add_challenge.
@@ -360,9 +365,9 @@ mod preview {
                         ..ChallengeConfig::default()
                     },
                 );
-                let offset = Duration::minutes(i as i64 * 15);
+                let offset = SignedDuration::from_mins(i as i64 * 15);
                 challenge.start_time = Some(base + offset);
-                challenge.end_time = Some(base + offset + Duration::minutes(5));
+                challenge.end_time = Some(base + offset + SignedDuration::from_mins(5));
                 history.add_challenge(challenge);
                 seq += 1;
             }

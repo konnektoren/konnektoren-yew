@@ -1,5 +1,5 @@
 use crate::i18n::use_i18n;
-use chrono::Duration;
+use jiff::SignedDuration;
 use konnektoren_core::analytics::Metric;
 use konnektoren_core::analytics::Trend;
 use konnektoren_core::analytics::metrics::SuccessRateMetric;
@@ -8,8 +8,8 @@ use yew::prelude::*;
 #[derive(Properties, PartialEq, Clone)]
 pub struct SuccessRateProps {
     pub metric: SuccessRateMetric,
-    #[prop_or(Duration::days(7))]
-    pub trend_window: Duration,
+    #[prop_or(SignedDuration::from_hours(24 * 7))]
+    pub trend_window: SignedDuration,
 }
 
 #[function_component(SuccessRateComponent)]
@@ -105,7 +105,7 @@ fn success_rate_thresholds() -> Html {
 #[cfg(feature = "yew-preview")]
 mod preview {
     use super::*;
-    use chrono::{Duration, Utc};
+    use jiff::Timestamp;
     use konnektoren_core::challenges::{
         ChallengeHistory, ChallengeType, MultipleChoice, MultipleChoiceOption, Question,
     };
@@ -166,8 +166,8 @@ mod preview {
         );
 
         challenge.challenge_result = Some(ChallengeResult::MultipleChoice(result_options));
-        challenge.start_time = Some(Utc::now());
-        challenge.end_time = Some(Utc::now());
+        challenge.start_time = Some(Timestamp::now());
+        challenge.end_time = Some(Timestamp::now());
 
         challenge
     }
@@ -225,42 +225,42 @@ mod preview {
         component: SuccessRateComponent,
         default_props: SuccessRateProps {
             metric: SuccessRateMetric::new(low_performance_history()),
-            trend_window: Duration::days(7),
+            trend_window: SignedDuration::from_hours(24 * 7),
         },
         variants: [
             (
                 "High Performance",
                 SuccessRateProps {
                     metric: SuccessRateMetric::new(high_performance_history()),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Medium Performance (~67%)",
                 SuccessRateProps {
                     metric: SuccessRateMetric::new(medium_performance_history()),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Lower Performance (40%)",
                 SuccessRateProps {
                     metric: SuccessRateMetric::new(lower_performance_history()),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Perfect Performance",
                 SuccessRateProps {
                     metric: SuccessRateMetric::new(perfect_performance_history()),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
             (
                 "Empty History",
                 SuccessRateProps {
                     metric: SuccessRateMetric::new(ChallengeHistory::new()),
-                    trend_window: Duration::days(7),
+                    trend_window: SignedDuration::from_hours(24 * 7),
                 }
             ),
         ],

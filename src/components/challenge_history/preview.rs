@@ -1,5 +1,5 @@
 use super::*;
-use chrono::{TimeZone, Utc};
+use jiff::SignedDuration;
 use konnektoren_core::challenges::{
     Challenge, ChallengeConfig, ChallengeHistory, ChallengeResult, ChallengeType, MultipleChoice,
     MultipleChoiceOption, Question,
@@ -55,12 +55,10 @@ fn sample_history() -> ChallengeHistory {
                 })
                 .collect(),
         ));
-        challenge.start_time = Utc
-            .with_ymd_and_hms(2026, 10, 20 + index as u32, 10, 0, 0)
-            .single();
+        challenge.start_time = format!("2026-10-{}T10:00:00Z", 20 + index).parse().ok();
         challenge.end_time = challenge
             .start_time
-            .map(|date| date + chrono::Duration::seconds(45));
+            .map(|date| date + SignedDuration::from_secs(45));
         history.add_challenge(challenge);
     }
     history

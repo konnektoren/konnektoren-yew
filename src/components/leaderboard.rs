@@ -126,7 +126,7 @@ pub fn leaderboard_comp(props: &LeaderboardProps) -> Html {
                         </thead>
                         <tbody>
                             { for leaderboard.iter().enumerate().filter(|(_, record)| record.profile_name.to_lowercase().contains(&query)).map(|(i, record)| {
-                                let elapsed_time = record.elapsed_time().unwrap_or_default().num_milliseconds();
+                                let elapsed_time = record.elapsed_time().unwrap_or_default().as_millis() as i64;
                                 html! {
                                     <tr class={classes!(
                                         "leaderboard__row",

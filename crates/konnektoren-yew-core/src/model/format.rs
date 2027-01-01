@@ -1,8 +1,8 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 /// `2026-11-22 14:30 UTC`.
-pub fn format_time(time: DateTime<Utc>) -> String {
-    time.format("%Y-%m-%d %H:%M UTC").to_string()
+pub fn format_time(time: Timestamp) -> String {
+    time.strftime("%Y-%m-%d %H:%M UTC").to_string()
 }
 
 /// An ISO timestamp like `2026-11-22T14:30:00.000Z` as `2026-11-22 14:30`; anything
@@ -27,6 +27,8 @@ mod tests {
 
     #[test]
     fn formats_timestamps_and_signs() {
+        let time = "2026-11-02T04:05:59+01:00".parse().expect("valid time");
+        assert_eq!(format_time(time), "2026-11-02 03:05 UTC");
         assert_eq!(
             display_timestamp("2026-11-22T14:30:00.000Z"),
             "2026-11-22 14:30"

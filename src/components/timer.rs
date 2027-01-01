@@ -1,4 +1,4 @@
-use chrono::Duration;
+use jiff::SignedDuration;
 use yew::prelude::*;
 
 #[derive(Clone, PartialEq, Properties)]
@@ -10,7 +10,7 @@ pub struct TimerProps {
 
 #[function_component(TimerComponent)]
 pub fn timer_component(props: &TimerProps) -> Html {
-    let duration = Duration::milliseconds(props.milliseconds);
+    let duration = SignedDuration::from_millis(props.milliseconds);
 
     html! {
         <div class="timer">
@@ -25,11 +25,11 @@ pub fn timer_component(props: &TimerProps) -> Html {
     }
 }
 
-fn format_duration(duration: Duration, show_milliseconds: bool) -> String {
-    let milliseconds = duration.num_milliseconds() % 1000;
-    let seconds = duration.num_seconds() % 60;
-    let minutes = duration.num_minutes() % 60;
-    let hours = duration.num_hours();
+fn format_duration(duration: SignedDuration, show_milliseconds: bool) -> String {
+    let milliseconds = duration.subsec_millis();
+    let seconds = duration.as_secs() % 60;
+    let minutes = duration.as_mins() % 60;
+    let hours = duration.as_hours();
 
     if show_milliseconds {
         if hours > 0 {
@@ -44,5 +44,20 @@ fn format_duration(duration: Duration, show_milliseconds: bool) -> String {
         format!("{:02}:{:02}:{:02}", hours, minutes, seconds)
     } else {
         format!("{:02}:{:02}", minutes, seconds)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn formats_durations_with_optional_hours_and_milliseconds() {
+        let short = SignedDuration::from_millis(65_042);
+        assert_eq!(format_duration(short, false), "01:05");
+        assert_eq!(format_duration(short, true), "01:05:042");
+        let long = SignedDuration::from_millis(3_725_007);
+        assert_eq!(format_duration(long, false), "01:02:05");
+        assert_eq!(format_duration(long, true), "01:02:05:007");
     }
 }

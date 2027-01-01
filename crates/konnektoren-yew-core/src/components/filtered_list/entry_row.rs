@@ -102,7 +102,6 @@ mod preview {
     use super::*;
     use crate::model::{EntryMeta, EntryResult};
     use crate::model::{TimeValue, Tone};
-    use chrono::{TimeZone, Utc};
     use yew_preview::prelude::*;
 
     fn parts() -> EntryParts {
@@ -118,10 +117,7 @@ mod preview {
                     .with_tone(Tone::Good)
                     .with_label("Result"),
             ),
-            time: Utc
-                .with_ymd_and_hms(2026, 11, 22, 14, 30, 0)
-                .single()
-                .map(TimeValue::At),
+            time: "2026-11-22T14:30:00Z".parse().ok().map(TimeValue::At),
             ..EntryParts::default()
         }
     }

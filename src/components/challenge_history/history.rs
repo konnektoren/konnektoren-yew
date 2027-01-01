@@ -47,14 +47,14 @@ pub(super) fn name(challenge: &Challenge) -> String {
 
 pub(super) fn date(challenge: &Challenge) -> Html {
     challenge.end_time.or(challenge.start_time).map(|date| html! {
-        <time datetime={date.to_rfc3339()}>{date.format("%Y-%m-%d %H:%M UTC").to_string()}</time>
+        <time datetime={date.to_string()}>{date.strftime("%Y-%m-%d %H:%M UTC").to_string()}</time>
     }).unwrap_or_else(|| html! { <span>{"—"}</span> })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::{TimeZone, Utc};
+    use jiff::Timestamp;
     use konnektoren_core::challenges::ChallengeConfig;
 
     fn attempt(id: &str, timestamp: Option<i64>) -> Challenge {
@@ -63,7 +63,7 @@ mod tests {
                 id: id.into(),
                 ..ChallengeConfig::default()
             },
-            end_time: timestamp.and_then(|timestamp| Utc.timestamp_opt(timestamp, 0).single()),
+            end_time: timestamp.and_then(|timestamp| Timestamp::from_second(timestamp).ok()),
             ..Challenge::default()
         }
     }

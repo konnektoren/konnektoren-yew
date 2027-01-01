@@ -99,7 +99,7 @@ pub fn select<'a, T: HistoryItem>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::{DateTime, TimeZone, Utc};
+    use jiff::Timestamp;
 
     #[derive(Clone, PartialEq)]
     struct Item {
@@ -112,9 +112,9 @@ mod tests {
         fn key(&self) -> AttrValue {
             self.name.into()
         }
-        fn time(&self) -> Option<DateTime<Utc>> {
+        fn time(&self) -> Option<Timestamp> {
             self.day
-                .and_then(|day| Utc.with_ymd_and_hms(2026, 11, day, 12, 0, 0).single())
+                .and_then(|day| format!("2026-11-{day:02}T12:00:00Z").parse().ok())
         }
         fn search_texts(&self) -> Vec<AttrValue> {
             vec!["extra".into()]

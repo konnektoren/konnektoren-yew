@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use yew::AttrValue;
 
 /// The data of one history record: an exercise attempt, a ranked game, …
@@ -12,7 +12,7 @@ pub trait HistoryItem: Clone + PartialEq + 'static {
 
     /// When it happened. Records without a time are ordered by their position only
     /// and come after dated ones.
-    fn time(&self) -> Option<DateTime<Utc>> {
+    fn time(&self) -> Option<Timestamp> {
         None
     }
 

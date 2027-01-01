@@ -1,5 +1,4 @@
 use crate::model::Inbox;
-use chrono::Utc;
 use yew::prelude::*;
 
 #[derive(Properties, PartialEq, Clone)]
@@ -116,7 +115,7 @@ pub fn inbox_component(props: &InboxProps) -> Html {
                                         <div class="inbox-component__message-header">
                                             <span class="inbox-component__message-sender">{&message.sender}</span>
                                             <span class="inbox-component__message-timestamp">
-                                                {message.timestamp.with_timezone(&Utc).format("%Y-%m-%d %H:%M").to_string()}
+                                                {message.timestamp.format("%Y-%m-%d %H:%M").to_string()}
                                             </span>
                                         </div>
                                         <div class="inbox-component__message-content">{&message.content}</div>
@@ -152,13 +151,13 @@ mod preview {
                         id: Some("1".to_string()),
                         sender: "System".to_string(),
                         content: "Welcome to the game!".to_string(),
-                        timestamp: Utc::now(),
+                        ..Message::default()
                     },
                     Message {
                         id: Some("2".to_string()),
                         sender: "Admin".to_string(),
                         content: "New update available".to_string(),
-                        timestamp: Utc::now(),
+                        ..Message::default()
                     },
                 ],
                 read_messages: Some(vec!["1".to_string()]),

@@ -1,5 +1,5 @@
 use super::{SeasonalEvent, VisibleTime};
-use chrono::DateTime;
+use jiff::Timestamp;
 
 /// Black Friday 2026, November 25 through 28 in Europe/Berlin.
 pub struct BlackFridayEvent;
@@ -7,12 +7,14 @@ pub struct BlackFridayEvent;
 impl SeasonalEvent for BlackFridayEvent {
     fn visible_time() -> VisibleTime {
         VisibleTime::Once {
-            start_ms: DateTime::parse_from_rfc3339("2026-11-25T00:00:00+01:00")
+            start_ms: "2026-11-25T00:00:00+01:00"
+                .parse::<Timestamp>()
                 .expect("valid Black Friday start")
-                .timestamp_millis(),
-            end_ms: DateTime::parse_from_rfc3339("2026-11-29T00:00:00+01:00")
+                .as_millisecond(),
+            end_ms: "2026-11-29T00:00:00+01:00"
+                .parse::<Timestamp>()
                 .expect("valid Black Friday end")
-                .timestamp_millis(),
+                .as_millisecond(),
         }
     }
 }
