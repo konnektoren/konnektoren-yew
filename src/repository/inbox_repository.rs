@@ -2,19 +2,38 @@ use super::repository::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
 use crate::model::Inbox;
-use async_trait::async_trait;
+use futures::future::BoxFuture;
 use yew_chat::prelude::Message;
 
 pub const INBOX_STORAGE_KEY: &str = "konnektoren_inbox";
 
-#[async_trait]
+/// Used as `Arc<dyn InboxRepositoryTrait>`, so methods return boxed futures instead of being `async fn`.
 pub trait InboxRepositoryTrait: Send + Sync {
-    async fn save_inbox(&self, key: &str, inbox: &Inbox) -> Result<(), RepositoryError>;
-    async fn get_inbox(&self, key: &str) -> Result<Option<Inbox>, RepositoryError>;
-    async fn delete_inbox(&self, key: &str) -> Result<(), RepositoryError>;
-    async fn merge_inbox(&self, key: &str, other: &Inbox) -> Result<(), RepositoryError>;
-    async fn add_message(&self, key: &str, message: Message) -> Result<(), RepositoryError>;
-    async fn mark_as_read(&self, key: &str, message_id: &str) -> Result<(), RepositoryError>;
+    fn save_inbox<'a>(
+        &'a self,
+        key: &'a str,
+        inbox: &'a Inbox,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn get_inbox<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Inbox>, RepositoryError>>;
+    fn delete_inbox<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn merge_inbox<'a>(
+        &'a self,
+        key: &'a str,
+        other: &'a Inbox,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn add_message<'a>(
+        &'a self,
+        key: &'a str,
+        message: Message,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn mark_as_read<'a>(
+        &'a self,
+        key: &'a str,
+        message_id: &'a str,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
 }
 
 #[derive(Debug, PartialEq)]
@@ -28,7 +47,6 @@ impl<S: Storage> InboxRepository<S> {
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> Repository<Inbox> for InboxRepository<S> {
     async fn save(&self, key: &str, inbox: &Inbox) -> Result<(), RepositoryError> {
         self.storage
@@ -53,40 +71,64 @@ impl<S: Storage + Send + Sync> Repository<Inbox> for InboxRepository<S> {
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> InboxRepositoryTrait for InboxRepository<S> {
-    async fn save_inbox(&self, key: &str, inbox: &Inbox) -> Result<(), RepositoryError> {
-        Repository::save(self, key, inbox).await
+    fn save_inbox<'a>(
+        &'a self,
+        key: &'a str,
+        inbox: &'a Inbox,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::save(self, key, inbox).await })
     }
 
-    async fn get_inbox(&self, key: &str) -> Result<Option<Inbox>, RepositoryError> {
-        Repository::get(self, key).await
+    fn get_inbox<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Inbox>, RepositoryError>> {
+        Box::pin(async move { Repository::get(self, key).await })
     }
 
-    async fn delete_inbox(&self, key: &str) -> Result<(), RepositoryError> {
-        Repository::delete(self, key).await
+    fn delete_inbox<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::delete(self, key).await })
     }
 
-    async fn merge_inbox(&self, key: &str, other: &Inbox) -> Result<(), RepositoryError> {
-        let mut current = self.get_inbox(key).await?.unwrap_or_default();
-        current.merge(other);
-        self.save_inbox(key, &current).await
+    fn merge_inbox<'a>(
+        &'a self,
+        key: &'a str,
+        other: &'a Inbox,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move {
+            let mut current = self.get_inbox(key).await?.unwrap_or_default();
+            current.merge(other);
+            self.save_inbox(key, &current).await
+        })
     }
 
-    async fn add_message(&self, key: &str, message: Message) -> Result<(), RepositoryError> {
-        let mut inbox = self.get_inbox(key).await?.unwrap_or_default();
-        inbox.messages.push(message);
-        inbox.messages.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
-        self.save_inbox(key, &inbox).await
+    fn add_message<'a>(
+        &'a self,
+        key: &'a str,
+        message: Message,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move {
+            let mut inbox = self.get_inbox(key).await?.unwrap_or_default();
+            inbox.messages.push(message);
+            inbox.messages.sort_by(|a, b| b.timestamp.cmp(&a.timestamp));
+            self.save_inbox(key, &inbox).await
+        })
     }
 
-    async fn mark_as_read(&self, key: &str, message_id: &str) -> Result<(), RepositoryError> {
-        let mut inbox = self.get_inbox(key).await?.unwrap_or_default();
-        let read_messages = inbox.read_messages.get_or_insert_with(Vec::new);
-        if !read_messages.contains(&message_id.to_string()) {
-            read_messages.push(message_id.to_string());
-        }
-        self.save_inbox(key, &inbox).await
+    fn mark_as_read<'a>(
+        &'a self,
+        key: &'a str,
+        message_id: &'a str,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move {
+            let mut inbox = self.get_inbox(key).await?.unwrap_or_default();
+            let read_messages = inbox.read_messages.get_or_insert_with(Vec::new);
+            if !read_messages.contains(&message_id.to_string()) {
+                read_messages.push(message_id.to_string());
+            }
+            self.save_inbox(key, &inbox).await
+        })
     }
 }
 

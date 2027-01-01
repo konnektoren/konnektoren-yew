@@ -169,7 +169,6 @@ konnektoren-yew-faq = { workspace = true, optional = true }
 konnektoren-yew-history = { workspace = true, optional = true, features = ["challenge"] }
 konnektoren-yew-playback = { workspace = true, optional = true }
 # Core dependencies
-async-trait = "0.1"
 bincode = "1"
 futures = "0.3"
 hex = "0.4"
@@ -280,7 +279,6 @@ paste.workspace = true
 yew-preview = { workspace = true, features = ["testing", "tests-ignored"] }
 
 [build-dependencies]
-anyhow = "1"
 vergen = { version = "10", features = ["build", "cargo", "rustc"] }
 cargo-cyclonedx = { version = "0.4", optional = true }
 serde.workspace = true

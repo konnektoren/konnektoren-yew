@@ -1,5 +1,7 @@
-use anyhow::Result;
+use std::error::Error;
 use vergen::*;
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 #[cfg(feature = "sbom")]
 fn generate_sbom() -> Result<()> {
@@ -34,22 +36,23 @@ fn generate_sbom_content() -> Result<String> {
             "-q",
         ])
         .output()
-        .map_err(|e| anyhow::anyhow!("Failed to execute cargo cyclonedx: {}", e))?;
+        .map_err(|e| format!("Failed to execute cargo cyclonedx: {}", e))?;
 
     if !output.status.success() {
-        return Err(anyhow::anyhow!(
+        return Err(format!(
             "SBOM generation failed: {}",
             String::from_utf8_lossy(&output.stderr)
-        ));
+        )
+        .into());
     }
 
     // Read the generated SBOM file
     let sbom = fs::read_to_string("konnektoren-yew.cdx.json")
-        .map_err(|e| anyhow::anyhow!("Failed to read generated SBOM file: {}", e))?;
+        .map_err(|e| format!("Failed to read generated SBOM file: {}", e))?;
 
     // Parse and minimize the SBOM
-    let mut value: serde_json::Value = serde_json::from_str(&sbom)
-        .map_err(|e| anyhow::anyhow!("Failed to parse SBOM JSON: {}", e))?;
+    let mut value: serde_json::Value =
+        serde_json::from_str(&sbom).map_err(|e| format!("Failed to parse SBOM JSON: {}", e))?;
 
     if let Some(obj) = value.as_object_mut() {
         // Keep only necessary fields
@@ -71,7 +74,7 @@ fn generate_sbom_content() -> Result<String> {
 
     // Serialize the minimized SBOM
     serde_json::to_string(&value)
-        .map_err(|e| anyhow::anyhow!("Failed to serialize minimized SBOM: {}", e))
+        .map_err(|e| format!("Failed to serialize minimized SBOM: {}", e).into())
 }
 
 #[cfg(not(feature = "sbom"))]

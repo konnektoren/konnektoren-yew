@@ -1,5 +1,4 @@
 use super::*;
-use async_trait::async_trait;
 use gloo::net::http::Request;
 use serde_json::json;
 use solana_sdk::{hash::Hash, pubkey::Pubkey, system_instruction, transaction::Transaction};
@@ -251,7 +250,6 @@ impl SolanaWalletProvider {
     }
 }
 
-#[async_trait(?Send)]
 impl WalletProvider for SolanaWalletProvider {
     async fn connect(&self) -> Result<WalletConnection, String> {
         // Check if already connected

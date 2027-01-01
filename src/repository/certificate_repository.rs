@@ -1,29 +1,35 @@
 use super::repository::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
-use async_trait::async_trait;
+use futures::future::BoxFuture;
 use konnektoren_core::certificates::CertificateData;
 
 pub const CERTIFICATE_STORAGE_KEY: &str = "konnektoren_certificates";
 
-#[async_trait]
+/// Used as `Arc<dyn CertificateRepositoryTrait>`, so methods return boxed futures instead of being `async fn`.
 pub trait CertificateRepositoryTrait: Send + Sync {
-    async fn save_certificates(
-        &self,
-        key: &str,
-        certificates: &Vec<CertificateData>,
-    ) -> Result<(), RepositoryError>;
-    async fn get_certificates(
-        &self,
-        key: &str,
-    ) -> Result<Option<Vec<CertificateData>>, RepositoryError>;
-    async fn delete_certificates(&self, key: &str) -> Result<(), RepositoryError>;
-    async fn add_certificate(
-        &self,
-        key: &str,
+    fn save_certificates<'a>(
+        &'a self,
+        key: &'a str,
+        certificates: &'a Vec<CertificateData>,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn get_certificates<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Vec<CertificateData>>, RepositoryError>>;
+    fn delete_certificates<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn add_certificate<'a>(
+        &'a self,
+        key: &'a str,
         certificate: CertificateData,
-    ) -> Result<(), RepositoryError>;
-    async fn list_certificates(&self, key: &str) -> Result<Vec<CertificateData>, RepositoryError>;
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn list_certificates<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Vec<CertificateData>, RepositoryError>>;
 }
 
 #[derive(Debug, PartialEq)]
@@ -37,7 +43,6 @@ impl<S: Storage> CertificateRepository<S> {
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> Repository<Vec<CertificateData>> for CertificateRepository<S> {
     async fn save(
         &self,
@@ -66,41 +71,50 @@ impl<S: Storage + Send + Sync> Repository<Vec<CertificateData>> for CertificateR
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> CertificateRepositoryTrait for CertificateRepository<S> {
-    async fn save_certificates(
-        &self,
-        key: &str,
-        certificates: &Vec<CertificateData>,
-    ) -> Result<(), RepositoryError> {
-        Repository::save(self, key, certificates).await
+    fn save_certificates<'a>(
+        &'a self,
+        key: &'a str,
+        certificates: &'a Vec<CertificateData>,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::save(self, key, certificates).await })
     }
 
-    async fn get_certificates(
-        &self,
-        key: &str,
-    ) -> Result<Option<Vec<CertificateData>>, RepositoryError> {
-        Repository::get(self, key).await
+    fn get_certificates<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Vec<CertificateData>>, RepositoryError>> {
+        Box::pin(async move { Repository::get(self, key).await })
     }
 
-    async fn delete_certificates(&self, key: &str) -> Result<(), RepositoryError> {
-        Repository::delete(self, key).await
+    fn delete_certificates<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::delete(self, key).await })
     }
 
-    async fn add_certificate(
-        &self,
-        key: &str,
+    fn add_certificate<'a>(
+        &'a self,
+        key: &'a str,
         certificate: CertificateData,
-    ) -> Result<(), RepositoryError> {
-        let mut certificates = self.get_certificates(key).await?.unwrap_or_default();
-        certificates.push(certificate);
-        self.save_certificates(key, &certificates).await
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move {
+            let mut certificates = self.get_certificates(key).await?.unwrap_or_default();
+            certificates.push(certificate);
+            self.save_certificates(key, &certificates).await
+        })
     }
 
-    async fn list_certificates(&self, key: &str) -> Result<Vec<CertificateData>, RepositoryError> {
-        self.get_certificates(key)
-            .await
-            .map(|opt| opt.unwrap_or_default())
+    fn list_certificates<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Vec<CertificateData>, RepositoryError>> {
+        Box::pin(async move {
+            self.get_certificates(key)
+                .await
+                .map(|opt| opt.unwrap_or_default())
+        })
     }
 }
 

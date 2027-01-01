@@ -1,4 +1,3 @@
-use async_trait::async_trait;
 use gloo::net::http::{RequestBuilder, Response};
 use gloo::storage::{SessionStorage, Storage};
 use serde::{Deserialize, Serialize};
@@ -151,15 +150,13 @@ impl SessionRequest for RequestBuilder {
     }
 }
 
-#[async_trait(?Send)]
 pub trait TracedResponse: TracedRequest + SessionRequest {
-    async fn send_traced(self) -> Result<Response, gloo::net::Error>;
-    async fn fetch_traced<T>(self) -> Result<T, String>
+    fn send_traced(self) -> impl Future<Output = Result<Response, gloo::net::Error>>;
+    fn fetch_traced<T>(self) -> impl Future<Output = Result<T, String>>
     where
         T: for<'de> Deserialize<'de>;
 }
 
-#[async_trait(?Send)]
 impl TracedResponse for RequestBuilder {
     async fn send_traced(self) -> Result<Response, gloo::net::Error> {
         let response = self.with_session_id().send().await?;

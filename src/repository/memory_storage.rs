@@ -1,6 +1,5 @@
 use super::storage::Storage;
 use super::storage_error::StorageError;
-use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
@@ -20,7 +19,6 @@ impl PartialEq for MemoryStorage {
     }
 }
 
-#[async_trait]
 impl Storage for MemoryStorage {
     async fn get<T: for<'de> Deserialize<'de> + Sync>(
         &self,

@@ -1,5 +1,4 @@
 use super::*;
-use async_trait::async_trait;
 use futures::channel::oneshot;
 use js_sys::Function;
 use std::sync::{Arc, RwLock};
@@ -50,7 +49,6 @@ impl TonWalletProvider {
     }
 }
 
-#[async_trait(?Send)]
 impl WalletProvider for TonWalletProvider {
     async fn connect(&self) -> Result<WalletConnection, String> {
         // If we already have a connection, just return it.

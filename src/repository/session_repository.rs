@@ -1,7 +1,7 @@
 use super::repository::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
-use async_trait::async_trait;
+use futures::future::BoxFuture;
 use konnektoren_core::challenges::{ChallengeType, SavedChallenge};
 use konnektoren_core::session::Session;
 
@@ -9,12 +9,24 @@ pub const SESSION_STORAGE_KEY: &str = "konnektoren_session";
 
 /// Stores sessions. Applications with their own challenge type use
 /// `SessionRepositoryTrait<TheirType>`.
-#[async_trait]
+///
+/// Used as `Arc<dyn SessionRepositoryTrait>`, so methods return boxed futures instead of being `async fn`.
 pub trait SessionRepositoryTrait<C: SavedChallenge = ChallengeType>: Send + Sync {
-    async fn save_session(&self, key: &str, session: &Session<C>) -> Result<(), RepositoryError>;
-    async fn get_session(&self, key: &str) -> Result<Option<Session<C>>, RepositoryError>;
-    async fn delete_session(&self, key: &str) -> Result<(), RepositoryError>;
-    async fn update_session(&self, key: &str, session: &Session<C>) -> Result<(), RepositoryError>;
+    fn save_session<'a>(
+        &'a self,
+        key: &'a str,
+        session: &'a Session<C>,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn get_session<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Session<C>>, RepositoryError>>;
+    fn delete_session<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn update_session<'a>(
+        &'a self,
+        key: &'a str,
+        session: &'a Session<C>,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
 }
 
 #[derive(Debug, PartialEq)]
@@ -28,7 +40,6 @@ impl<S: Storage> SessionRepository<S> {
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync, C: SavedChallenge> Repository<Session<C>> for SessionRepository<S> {
     async fn save(&self, key: &str, session: &Session<C>) -> Result<(), RepositoryError> {
         self.storage
@@ -53,24 +64,34 @@ impl<S: Storage + Send + Sync, C: SavedChallenge> Repository<Session<C>> for Ses
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync, C: SavedChallenge> SessionRepositoryTrait<C>
     for SessionRepository<S>
 {
-    async fn save_session(&self, key: &str, session: &Session<C>) -> Result<(), RepositoryError> {
-        Repository::<Session<C>>::save(self, key, session).await
+    fn save_session<'a>(
+        &'a self,
+        key: &'a str,
+        session: &'a Session<C>,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::<Session<C>>::save(self, key, session).await })
     }
 
-    async fn get_session(&self, key: &str) -> Result<Option<Session<C>>, RepositoryError> {
-        Repository::<Session<C>>::get(self, key).await
+    fn get_session<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Session<C>>, RepositoryError>> {
+        Box::pin(async move { Repository::<Session<C>>::get(self, key).await })
     }
 
-    async fn delete_session(&self, key: &str) -> Result<(), RepositoryError> {
-        Repository::<Session<C>>::delete(self, key).await
+    fn delete_session<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::<Session<C>>::delete(self, key).await })
     }
 
-    async fn update_session(&self, key: &str, session: &Session<C>) -> Result<(), RepositoryError> {
-        self.save_session(key, session).await
+    fn update_session<'a>(
+        &'a self,
+        key: &'a str,
+        session: &'a Session<C>,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { self.save_session(key, session).await })
     }
 }
 

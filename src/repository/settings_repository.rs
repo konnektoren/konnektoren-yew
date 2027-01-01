@@ -2,15 +2,22 @@ use super::repository::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
 use crate::model::Settings;
-use async_trait::async_trait;
+use futures::future::BoxFuture;
 
 pub const SETTINGS_STORAGE_KEY: &str = "konnektoren_settings";
 
-#[async_trait]
+/// Used as `Arc<dyn SettingsRepositoryTrait>`, so methods return boxed futures instead of being `async fn`.
 pub trait SettingsRepositoryTrait: Send + Sync {
-    async fn save_settings(&self, key: &str, settings: &Settings) -> Result<(), RepositoryError>;
-    async fn get_settings(&self, key: &str) -> Result<Option<Settings>, RepositoryError>;
-    async fn delete_settings(&self, key: &str) -> Result<(), RepositoryError>;
+    fn save_settings<'a>(
+        &'a self,
+        key: &'a str,
+        settings: &'a Settings,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn get_settings<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Settings>, RepositoryError>>;
+    fn delete_settings<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>>;
 }
 
 #[derive(Debug, PartialEq)]
@@ -24,7 +31,6 @@ impl<S: Storage> SettingsRepository<S> {
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> Repository<Settings> for SettingsRepository<S> {
     async fn save(&self, key: &str, settings: &Settings) -> Result<(), RepositoryError> {
         self.storage
@@ -49,18 +55,24 @@ impl<S: Storage + Send + Sync> Repository<Settings> for SettingsRepository<S> {
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> SettingsRepositoryTrait for SettingsRepository<S> {
-    async fn save_settings(&self, key: &str, settings: &Settings) -> Result<(), RepositoryError> {
-        Repository::save(self, key, settings).await
+    fn save_settings<'a>(
+        &'a self,
+        key: &'a str,
+        settings: &'a Settings,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::save(self, key, settings).await })
     }
 
-    async fn get_settings(&self, key: &str) -> Result<Option<Settings>, RepositoryError> {
-        Repository::get(self, key).await
+    fn get_settings<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<Settings>, RepositoryError>> {
+        Box::pin(async move { Repository::get(self, key).await })
     }
 
-    async fn delete_settings(&self, key: &str) -> Result<(), RepositoryError> {
-        Repository::delete(self, key).await
+    fn delete_settings<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::delete(self, key).await })
     }
 }
 

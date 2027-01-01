@@ -1,6 +1,5 @@
 use super::storage::Storage;
 use super::storage_error::StorageError;
-use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 
 #[cfg(feature = "csr")]
@@ -27,7 +26,6 @@ impl LocalStorage {
 }
 
 #[cfg(feature = "csr")]
-#[async_trait]
 impl Storage for LocalStorage {
     async fn get<T: for<'de> Deserialize<'de> + Sync>(
         &self,
@@ -55,7 +53,6 @@ impl Storage for LocalStorage {
 }
 
 #[cfg(not(feature = "csr"))]
-#[async_trait]
 impl Storage for LocalStorage {
     async fn get<T: for<'de> Deserialize<'de> + Sync>(
         &self,

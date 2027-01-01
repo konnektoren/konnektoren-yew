@@ -1,22 +1,28 @@
 use super::repository::Repository;
 use super::repository_error::RepositoryError;
 use super::storage::Storage;
-use async_trait::async_trait;
+use futures::future::BoxFuture;
 use konnektoren_core::prelude::PlayerProfile;
 
 pub const PROFILE_STORAGE_KEY: &str = "konnektoren_profile";
 
-#[async_trait]
+/// Used as `Arc<dyn ProfileRepositoryTrait>`, so methods return boxed futures instead of being `async fn`.
 pub trait ProfileRepositoryTrait: Send + Sync {
-    async fn save_profile(&self, key: &str, profile: &PlayerProfile)
-    -> Result<(), RepositoryError>;
-    async fn get_profile(&self, key: &str) -> Result<Option<PlayerProfile>, RepositoryError>;
-    async fn delete_profile(&self, key: &str) -> Result<(), RepositoryError>;
-    async fn update_profile(
-        &self,
-        key: &str,
-        profile: &PlayerProfile,
-    ) -> Result<(), RepositoryError>;
+    fn save_profile<'a>(
+        &'a self,
+        key: &'a str,
+        profile: &'a PlayerProfile,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn get_profile<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<PlayerProfile>, RepositoryError>>;
+    fn delete_profile<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>>;
+    fn update_profile<'a>(
+        &'a self,
+        key: &'a str,
+        profile: &'a PlayerProfile,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>>;
 }
 
 #[derive(Debug, PartialEq)]
@@ -30,7 +36,6 @@ impl<S: Storage> ProfileRepository<S> {
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> Repository<PlayerProfile> for ProfileRepository<S> {
     async fn save(&self, key: &str, profile: &PlayerProfile) -> Result<(), RepositoryError> {
         self.storage
@@ -55,30 +60,32 @@ impl<S: Storage + Send + Sync> Repository<PlayerProfile> for ProfileRepository<S
     }
 }
 
-#[async_trait]
 impl<S: Storage + Send + Sync> ProfileRepositoryTrait for ProfileRepository<S> {
-    async fn save_profile(
-        &self,
-        key: &str,
-        profile: &PlayerProfile,
-    ) -> Result<(), RepositoryError> {
-        Repository::save(self, key, profile).await
+    fn save_profile<'a>(
+        &'a self,
+        key: &'a str,
+        profile: &'a PlayerProfile,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::save(self, key, profile).await })
     }
 
-    async fn get_profile(&self, key: &str) -> Result<Option<PlayerProfile>, RepositoryError> {
-        Repository::get(self, key).await
+    fn get_profile<'a>(
+        &'a self,
+        key: &'a str,
+    ) -> BoxFuture<'a, Result<Option<PlayerProfile>, RepositoryError>> {
+        Box::pin(async move { Repository::get(self, key).await })
     }
 
-    async fn delete_profile(&self, key: &str) -> Result<(), RepositoryError> {
-        Repository::delete(self, key).await
+    fn delete_profile<'a>(&'a self, key: &'a str) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { Repository::delete(self, key).await })
     }
 
-    async fn update_profile(
-        &self,
-        key: &str,
-        profile: &PlayerProfile,
-    ) -> Result<(), RepositoryError> {
-        self.save_profile(key, profile).await
+    fn update_profile<'a>(
+        &'a self,
+        key: &'a str,
+        profile: &'a PlayerProfile,
+    ) -> BoxFuture<'a, Result<(), RepositoryError>> {
+        Box::pin(async move { self.save_profile(key, profile).await })
     }
 }
 

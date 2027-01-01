@@ -1,7 +1,6 @@
 #![cfg_attr(not(feature = "csr"), allow(unused))]
 
 use super::{Backup, BackupError, BackupInfo};
-use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 
 #[cfg(feature = "csr")]
@@ -32,8 +31,6 @@ impl GDriveBackup {
     }
 }
 
-#[cfg_attr(feature = "csr", async_trait(?Send))]
-#[cfg_attr(not(feature = "csr"), async_trait)]
 impl<T: Serialize + for<'de> Deserialize<'de>> Backup<T> for GDriveBackup {
     async fn list_backups(&self) -> Result<Vec<BackupInfo>, BackupError> {
         #[cfg(not(feature = "csr"))]
