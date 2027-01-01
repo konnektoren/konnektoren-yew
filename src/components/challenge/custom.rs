@@ -190,3 +190,45 @@ pub async fn fetch_file(path: &str) -> Result<String, String> {
         Err("SSR: Cannot fetch files".to_string())
     }
 }
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    // The files are fetched by URL; data URLs keep the preview self-contained.
+    yew_preview::create_preview_with_tests!(
+        component: CustomComponent,
+        default_props: CustomComponentProps {
+            challenge: Custom {
+                id: "custom-preview".to_string(),
+                name: "Custom challenge".to_string(),
+                description: "HTML, CSS and JavaScript of its own".to_string(),
+                html: "data:text/html;charset=utf-8,<div class='custom-preview'>\
+                    <p>Der, die oder das Apfel?</p>\
+                    <button id='custom-preview-check'>der</button>\
+                    <p id='custom-preview-feedback'></p></div>"
+                    .to_string(),
+                results_html: None,
+                css: "data:text/css;charset=utf-8,.custom-preview { padding: 1rem; } \
+                    .custom-preview button { border: 1px solid; padding: 0.25rem 1rem; }"
+                    .to_string(),
+                js: "data:text/javascript;charset=utf-8,\
+                    document.getElementById('custom-preview-check')\
+                    ?.addEventListener('click', () => {\
+                    document.getElementById('custom-preview-feedback').textContent = 'Richtig!'; });"
+                    .to_string(),
+                i18n: None,
+                data: serde_json::Value::Null,
+                task_ids: None,
+                package_url: None,
+            },
+            on_event: None,
+            on_command: None,
+        },
+        variants: [],
+        tests: [
+            ("Has challenge wrapper", has_class("custom-challenge")),
+        ]
+    );
+}

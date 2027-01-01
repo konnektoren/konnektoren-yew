@@ -47,6 +47,32 @@ fn format_duration(duration: SignedDuration, show_milliseconds: bool) -> String 
     }
 }
 
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    fn props(milliseconds: i64, show_milliseconds: bool) -> TimerProps {
+        TimerProps {
+            milliseconds,
+            show_milliseconds,
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: TimerComponent,
+        default_props: props(65_042, false),
+        variants: [
+            ("With milliseconds", props(65_042, true)),
+            ("Over an hour", props(3_725_007, false)),
+        ],
+        tests: [
+            ("Has timer wrapper", has_class("timer")),
+            ("Shows time", exists("timer__text"), has_text(":05")),
+        ]
+    );
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

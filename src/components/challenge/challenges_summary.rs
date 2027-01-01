@@ -80,7 +80,7 @@ pub struct LevelSectionProps {
 }
 
 #[function_component(LevelSection)]
-fn level_section(props: &LevelSectionProps) -> Html {
+pub(crate) fn level_section(props: &LevelSectionProps) -> Html {
     let i18n = use_i18n();
     let level = &props.level;
     html! {
@@ -396,5 +396,34 @@ mod preview {
                 ..ChallengesSummaryConfig::default()
             }
         },
+    );
+
+    fn level() -> GamePath {
+        let mut level = Game::default().game_paths[0].clone();
+        level.challenges.truncate(3);
+        level
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ChallengeInfoBlock,
+        default_props: ChallengeInfoBlockProps {
+            challenge: level().challenges[0].clone(),
+        },
+        variants: [],
+        tests: [
+            ("Has block wrapper", has_class("challenge-block")),
+            ("Shows title", has_class("challenge-block__title")),
+            ("Links to the challenge", exists("href=\"/challenge/")),
+        ]
+    );
+
+    yew_preview::create_preview_with_tests!(
+        component: LevelSection,
+        default_props: LevelSectionProps { level: level() },
+        variants: [],
+        tests: [
+            ("Has section wrapper", has_class("level-section")),
+            ("Shows every challenge", Matcher::ElementCount("h3".into(), 3)),
+        ]
     );
 }

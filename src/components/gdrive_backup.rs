@@ -1,7 +1,7 @@
 use konnektoren_core::session::Session;
 use yew::prelude::*;
 
-#[derive(Properties, Default, PartialEq)]
+#[derive(Properties, Clone, Default, PartialEq)]
 pub struct GDriveBackupProps {
     pub access_token: Option<String>,
     pub client_id: String,
@@ -234,4 +234,24 @@ pub fn gdrive_backup(props: &GDriveBackupProps) -> Html {
         // Placeholder for SSR/SSG - GDrive backup requires browser APIs and async WASM
         html! { <div class="gdrive-backup" /> }
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    // Signed out only: with an access token the component calls Google Drive.
+    yew_preview::create_preview_with_tests!(
+        component: GDriveBackupComponent,
+        default_props: GDriveBackupProps {
+            client_id: "example-client-id".to_string(),
+            redirect_uri: "http://localhost:8080/".to_string(),
+            ..GDriveBackupProps::default()
+        },
+        variants: [],
+        tests: [
+            ("Has backup wrapper", has_class("gdrive-backup")),
+        ]
+    );
 }

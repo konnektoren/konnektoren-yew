@@ -33,3 +33,12 @@ pub fn vibrate_effect(props: &VibrateEffectProps) -> Html {
 
     html! {}
 }
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    // Renders nothing; vibrates once in Chrome on Android.
+    yew_preview::create_preview!(VibrateEffectComponent, VibrateEffectProps { duration: 200 },);
+}

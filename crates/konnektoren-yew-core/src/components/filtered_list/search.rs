@@ -1,6 +1,6 @@
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ListSearchProps {
     /// Translated.
     pub label: AttrValue,
@@ -28,4 +28,32 @@ pub fn list_search(props: &ListSearchProps) -> Html {
             </span>
         </label>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    fn props(value: &'static str) -> ListSearchProps {
+        ListSearchProps {
+            label: "Search words".into(),
+            placeholder: "Word".into(),
+            value: value.into(),
+            on_input: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ListSearch,
+        default_props: props(""),
+        variants: [
+            ("With text", props("Apfel")),
+        ],
+        tests: [
+            ("Shows label", has_text("Search words")),
+            ("Has search field", has_attribute("type", "search")),
+            ("Shows placeholder", has_attribute("placeholder", "Word")),
+        ]
+    );
 }

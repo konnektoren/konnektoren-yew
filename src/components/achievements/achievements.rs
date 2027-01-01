@@ -201,4 +201,24 @@ mod preview {
             protocol: Some("http".to_string()),
         },
     );
+
+    yew_preview::create_preview_with_tests!(
+        component: CertificateSummary,
+        default_props: CertificateSummaryProps {
+            cert: CertificateData {
+                game_path_name: "Level 1".to_string(),
+                total_challenges: 10,
+                solved_challenges: 8,
+                performance_percentage: 80,
+                profile_name: "User".to_string(),
+                date: Default::default(),
+                signature: None,
+            },
+        },
+        variants: [],
+        tests: [
+            ("Shows date", exists("achievements__date")),
+            ("Shows performance", has_text("80%")),
+        ]
+    );
 }

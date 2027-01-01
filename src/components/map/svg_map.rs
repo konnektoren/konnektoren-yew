@@ -8,7 +8,7 @@ use konnektoren_core::challenges::ChallengeConfig;
 use konnektoren_core::game::GamePath;
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq, Default)]
+#[derive(Properties, Clone, PartialEq, Default)]
 pub struct SvgMapProps {
     #[prop_or(1000)]
     pub width: u32,
@@ -187,4 +187,45 @@ fn render_challenge(
             />
         </>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use konnektoren_core::game::Game;
+    use yew_preview::prelude::*;
+
+    fn props(points: Option<usize>) -> SvgMapProps {
+        let game_path = Game::default().game_paths[0].clone();
+        let (min, max) = game_path.get_bounds();
+        // One step of padding, so the outer challenges are not cut off.
+        let view_box = (
+            ModelCoordinate(min.0 - 1, min.1 - 1).to_svg(SCALE),
+            ModelCoordinate(max.0 + 1, max.1 + 1).to_svg(SCALE),
+        );
+        SvgMapProps {
+            width: 800,
+            height: 800,
+            view_box,
+            game_path,
+            current_challenge: 1,
+            on_select_challenge: None,
+            points,
+            image_src: None,
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: SvgMap,
+        default_props: props(None),
+        variants: [
+            ("No points yet", props(Some(0))),
+        ],
+        tests: [
+            ("Has map", has_class("game-map-svg")),
+            ("Shows challenges", exists("<circle"), exists("map-challenge-label")),
+            ("Connects challenges", has_class("map-path")),
+            ("Marks the current challenge", exists("class=\"selected-circle")),
+        ]
+    );
 }

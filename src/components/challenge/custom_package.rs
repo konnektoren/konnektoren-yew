@@ -187,3 +187,26 @@ pub fn custom_package_component(props: &CustomPackageComponentProps) -> Html {
         }
     }
 }
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    // Without a package: a real one has to be downloaded as a ZIP file.
+    yew_preview::create_preview_with_tests!(
+        component: CustomPackageComponent,
+        default_props: CustomPackageComponentProps {
+            challenge: Custom {
+                package_url: None,
+                ..Custom::default()
+            },
+            on_command: None,
+            on_event: None,
+        },
+        variants: [],
+        tests: [
+            ("Has package wrapper", has_class("custom-package-challenge")),
+        ]
+    );
+}

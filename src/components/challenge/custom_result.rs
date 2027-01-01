@@ -14,14 +14,6 @@ pub struct CustomResultComponentProps {
 
 #[function_component(CustomResultComponent)]
 pub fn custom_result(props: &CustomResultComponentProps) -> Html {
-    if props.challenge.results_html.is_none() {
-        return html! {
-            <div class="custom-result">
-                <p>{"No results page available for this challenge."}</p>
-            </div>
-        };
-    }
-
     let html_content = use_state(|| "".to_string());
     let css_content = use_state(|| "".to_string());
     let js_content = use_state(|| "".to_string());
@@ -55,9 +47,10 @@ pub fn custom_result(props: &CustomResultComponentProps) -> Html {
                 use wasm_bindgen_futures::spawn_local;
 
                 spawn_local(async move {
-                    if let Some(results_html) = &challenge.results_html {
-                        fetch_content(results_html, html_content).await;
-                    }
+                    let Some(results_html) = &challenge.results_html else {
+                        return;
+                    };
+                    fetch_content(results_html, html_content).await;
                     fetch_content(&challenge.css, css_content).await;
                     fetch_content(&challenge.js, js_content).await;
                     if let Some(challenge_i18n) = &challenge.i18n {
@@ -112,6 +105,15 @@ pub fn custom_result(props: &CustomResultComponentProps) -> Html {
         }
     }
 
+    // After the hooks: Yew needs the same hooks on every render.
+    if props.challenge.results_html.is_none() {
+        return html! {
+            <div class="custom-result">
+                <p>{"No results page available for this challenge."}</p>
+            </div>
+        };
+    }
+
     let parsed_html = Html::from_html_unchecked(AttrValue::from((*html_content).clone()));
 
     html! {
@@ -122,4 +124,49 @@ pub fn custom_result(props: &CustomResultComponentProps) -> Html {
             {parsed_html}
         </div>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    // The files are fetched by URL; data URLs keep the preview self-contained.
+    fn props(results_html: Option<&str>) -> CustomResultComponentProps {
+        CustomResultComponentProps {
+            challenge: Custom {
+                id: format!("custom-result-preview-{}", results_html.is_some()),
+                name: "Custom challenge".to_string(),
+                description: String::new(),
+                html: String::new(),
+                results_html: results_html.map(str::to_owned),
+                css: "data:text/css;charset=utf-8,.custom-result-preview { padding: 1rem; }"
+                    .to_string(),
+                js: "data:text/javascript;charset=utf-8,".to_string(),
+                i18n: None,
+                data: serde_json::Value::Null,
+                task_ids: None,
+                package_url: None,
+            },
+            result: CustomChallengeResult {
+                id: "custom-result-preview".to_string(),
+                performance: 0.8,
+                data: serde_json::Value::Null,
+            },
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: CustomResultComponent,
+        default_props: props(Some(
+            "data:text/html;charset=utf-8,<div class='custom-result-preview'>\
+            <h3>Ergebnis</h3><p>8 von 10 richtig</p></div>"
+        )),
+        variants: [
+            ("No results page", props(None)),
+        ],
+        tests: [
+            ("Has result wrapper", has_class("custom-result")),
+        ]
+    );
 }

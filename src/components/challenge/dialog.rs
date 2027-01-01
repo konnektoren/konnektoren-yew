@@ -56,7 +56,7 @@ fn render_scene(image: &str) -> Html {
 
 // ─── DialogSpeakerBadge ───────────────────────────────────────────────────────
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct DialogSpeakerBadgeProps {
     pub speaker: Speaker,
     #[prop_or(false)]
@@ -87,7 +87,7 @@ pub enum BubbleState {
     Incorrect,
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct DialogBubbleProps {
     pub speaker: Speaker,
     pub text: String,
@@ -132,7 +132,7 @@ pub fn dialog_bubble(props: &DialogBubbleProps) -> Html {
 
 // ─── DialogOptions ────────────────────────────────────────────────────────────
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct DialogOptionsProps {
     pub options: Vec<String>,
     #[prop_or_default]
@@ -590,5 +590,89 @@ mod preview {
                 quiz_mode: true,
             }
         ),
+    );
+
+    fn speaker(index: usize) -> Speaker {
+        make_image_dialog().speakers[index].clone()
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: DialogSpeakerBadge,
+        default_props: DialogSpeakerBadgeProps {
+            speaker: speaker(0),
+            is_active: false,
+        },
+        variants: [
+            (
+                "Active",
+                DialogSpeakerBadgeProps {
+                    speaker: speaker(0),
+                    is_active: true,
+                }
+            ),
+            (
+                "Without avatar",
+                DialogSpeakerBadgeProps {
+                    speaker: Speaker {
+                        icon: None,
+                        ..speaker(1)
+                    },
+                    is_active: false,
+                }
+            ),
+        ],
+        tests: [
+            ("Has badge", exists("dialog__speaker-badge")),
+            ("Shows name", has_class("dialog__speaker-name")),
+        ]
+    );
+
+    fn bubble(is_end: bool, state: Option<BubbleState>) -> DialogBubbleProps {
+        DialogBubbleProps {
+            speaker: speaker(usize::from(is_end)),
+            text: "Guten Morgen! Wie geht's?".to_string(),
+            is_end,
+            state,
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: DialogBubble,
+        default_props: bubble(false, None),
+        variants: [
+            ("Second speaker", bubble(true, None)),
+            ("Correct", bubble(true, Some(BubbleState::Correct))),
+            ("Incorrect", bubble(true, Some(BubbleState::Incorrect))),
+        ],
+        tests: [
+            ("Has bubble", exists("chat-bubble dialog__bubble")),
+            ("Shows text", has_text("Guten Morgen!")),
+        ]
+    );
+
+    fn options(selected: Option<usize>) -> DialogOptionsProps {
+        DialogOptionsProps {
+            options: vec![
+                "Guten Morgen, Anna!".to_string(),
+                "Gute Nacht, Anna!".to_string(),
+                "Auf Wiedersehen, Anna!".to_string(),
+            ],
+            selected,
+            correct: selected.map(|_| 0),
+            on_select: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: DialogOptions,
+        default_props: options(None),
+        variants: [
+            ("Correct answer", options(Some(0))),
+            ("Wrong answer", options(Some(1))),
+        ],
+        tests: [
+            ("Has one button per option", Matcher::ElementCount("button".into(), 3)),
+            ("Shows options", has_text("Gute Nacht, Anna!")),
+        ]
     );
 }

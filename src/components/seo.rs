@@ -296,3 +296,20 @@ pub fn seo(props: &SeoProps) -> Html {
 
     html! {}
 }
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    // Renders nothing; in the browser it updates the title and meta tags of the page.
+    yew_preview::create_preview!(
+        SeoComponent,
+        SeoProps {
+            config: SeoConfig::builder()
+                .title("Konnektoren Yew – SEO preview")
+                .description("Sets the title and meta tags of this page.")
+                .build(),
+        },
+    );
+}

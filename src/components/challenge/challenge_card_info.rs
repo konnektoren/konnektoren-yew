@@ -2,7 +2,7 @@ use crate::components::{ChallengeConfigComponent, Icon};
 use konnektoren_core::challenges::ChallengeConfig;
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ChallengeCardInfoProps {
     pub challenge_config: ChallengeConfig,
     #[prop_or_default]
@@ -46,4 +46,38 @@ pub fn challenge_card_info(props: &ChallengeCardInfoProps) -> Html {
             />
         </div>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    fn props(icon: Option<&str>, locked: bool) -> ChallengeCardInfoProps {
+        ChallengeCardInfoProps {
+            challenge_config: ChallengeConfig {
+                name: "Articles".to_string(),
+                description: "Choose der, die or das.".to_string(),
+                icon: icon.map(str::to_owned),
+                ..ChallengeConfig::default()
+            },
+            api_url: None,
+            on_select: Some(Callback::noop()),
+            on_locked: Some(Callback::noop()),
+            locked,
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ChallengeCardInfo,
+        default_props: props(Some("fa-solid fa-book"), false),
+        variants: [
+            ("Without icon", props(None, false)),
+            ("Locked", props(Some("fa-solid fa-lock"), true)),
+        ],
+        tests: [
+            ("Has info wrapper", has_class("challenge-card-info")),
+            ("Shows name", has_text("Articles")),
+        ]
+    );
 }

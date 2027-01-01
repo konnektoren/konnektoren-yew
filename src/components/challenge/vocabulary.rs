@@ -49,7 +49,7 @@ pub struct VocabularyComponentProps {
     pub on_command: Option<Callback<Command>>,
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct VocabularyCardProps {
     pub item: VocabularyItem,
     pub lang: String,
@@ -57,7 +57,7 @@ pub struct VocabularyCardProps {
 }
 
 #[function_component(VocabularyCard)]
-fn vocabulary_card(props: &VocabularyCardProps) -> Html {
+pub(crate) fn vocabulary_card(props: &VocabularyCardProps) -> Html {
     let i18n = use_i18n();
     let read_triggered = use_state(|| false);
 
@@ -144,7 +144,7 @@ fn vocabulary_card(props: &VocabularyCardProps) -> Html {
     }
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct VocabularyPageProps {
     pub items: Vec<VocabularyItem>,
     pub lang: String,
@@ -152,7 +152,7 @@ pub struct VocabularyPageProps {
 }
 
 #[function_component(VocabularyPage)]
-fn vocabulary_page(props: &VocabularyPageProps) -> Html {
+pub(crate) fn vocabulary_page(props: &VocabularyPageProps) -> Html {
     let start_index = props.current_page * 10;
     let items_to_show = props
         .items
@@ -666,5 +666,48 @@ mod preview {
                 on_event: None,
             }
         )
+    );
+
+    fn card(item: VocabularyItem) -> VocabularyCardProps {
+        VocabularyCardProps {
+            item,
+            lang: "de".to_string(),
+            on_read: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: VocabularyCard,
+        default_props: card(create_test_vocabulary().items[0].clone()),
+        variants: [
+            (
+                "Text only",
+                card(VocabularyItem {
+                    translation: None,
+                    icon: None,
+                    phonetic: None,
+                    ..create_test_vocabulary().items[0].clone()
+                })
+            ),
+        ],
+        tests: [
+            ("Has card wrapper", has_class("vocabulary-card")),
+            ("Shows word", has_text("der Apfel")),
+            ("Has read button", has_class("vocabulary-card__read-button")),
+        ]
+    );
+
+    yew_preview::create_preview_with_tests!(
+        component: VocabularyPage,
+        default_props: VocabularyPageProps {
+            items: create_test_vocabulary().items,
+            lang: "de".to_string(),
+            current_page: 0,
+        },
+        variants: [],
+        tests: [
+            ("Has grid", has_class("vocabulary-grid")),
+            ("Shows words", has_text("der Apfel"), has_text("das Haus")),
+        ]
     );
 }

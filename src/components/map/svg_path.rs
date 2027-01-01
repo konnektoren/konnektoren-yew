@@ -31,3 +31,48 @@ pub fn svg_path(props: &SvgPathProps) -> Html {
         />
     }
 }
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    /// The path is an SVG fragment, so it needs a surrounding `<svg>`.
+    fn in_svg(poly: Vec<ModelCoordinate>, stroke_width: f64) -> Html {
+        html! {
+            <svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 100 50">
+                <SvgPath {poly} {stroke_width} />
+            </svg>
+        }
+    }
+
+    impl Preview for SvgPath {
+        fn preview() -> ComponentItem {
+            let line = vec![ModelCoordinate(1, 1), ModelCoordinate(9, 4)];
+            let bend = vec![
+                ModelCoordinate(1, 4),
+                ModelCoordinate(5, 1),
+                ModelCoordinate(9, 4),
+            ];
+            ComponentItem {
+                name: "SvgPath".to_string(),
+                render: vec![
+                    ("Default".to_string(), in_svg(line, 1.5)),
+                    ("Several points".to_string(), in_svg(bend, 3.0)),
+                ],
+                args: None,
+                test_cases: vec![
+                    TestCase {
+                        name: "Has path".to_string(),
+                        matchers: vec![has_class("map-path")],
+                    },
+                    TestCase {
+                        name: "Starts at the first point".to_string(),
+                        matchers: vec![exists("d=\"M10 ")],
+                    },
+                ],
+                ssr_runner: None,
+            }
+        }
+    }
+}

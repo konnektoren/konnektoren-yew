@@ -59,3 +59,58 @@ pub fn svg_challenge(props: &SvgChallengeProps) -> Html {
         </>
     }
 }
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    /// The node is an SVG fragment, so it needs a surrounding `<svg>`.
+    fn in_svg(class_name: &str) -> Html {
+        let challenge = ChallengeConfig {
+            name: "Articles".to_string(),
+            position: Some((5, 2)),
+            ..ChallengeConfig::default()
+        };
+        html! {
+            <svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 100 50">
+                <SvgChallenge {challenge} class_name={class_name.to_string()}
+                    on_click={Callback::noop()} />
+            </svg>
+        }
+    }
+
+    impl Preview for SvgChallenge {
+        fn preview() -> ComponentItem {
+            ComponentItem {
+                name: "SvgChallenge".to_string(),
+                render: vec![
+                    (
+                        "Default".to_string(),
+                        in_svg("unselected-circle unlocked-circle"),
+                    ),
+                    (
+                        "Selected".to_string(),
+                        in_svg("selected-circle unlocked-circle"),
+                    ),
+                    (
+                        "Locked".to_string(),
+                        in_svg("unselected-circle locked-circle"),
+                    ),
+                ],
+                args: None,
+                test_cases: vec![
+                    TestCase {
+                        name: "Has node".to_string(),
+                        matchers: vec![exists("<circle")],
+                    },
+                    TestCase {
+                        name: "Shows name".to_string(),
+                        matchers: vec![has_text("Articles")],
+                    },
+                ],
+                ssr_runner: None,
+            }
+        }
+    }
+}

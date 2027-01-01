@@ -57,6 +57,45 @@ pub fn embedded_challenge_component<Outer: GameChallenge>(
     }
 }
 
+/// An application type for the preview: the built-in challenges plus its own.
+#[cfg(feature = "yew-preview")]
+pub(crate) type PreviewFamily =
+    konnektoren_core::challenges::ChallengeFamily<ChallengeType, ChallengeType>;
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use konnektoren_core::challenges::{Challenge, ChallengeConfig, ChallengeFamily};
+    use yew_preview::prelude::*;
+
+    fn props(challenge_type: PreviewFamily) -> EmbeddedChallengeProps<PreviewFamily> {
+        EmbeddedChallengeProps {
+            attempt: Challenge {
+                challenge_type,
+                challenge_config: ChallengeConfig::default().with_variant(None),
+                challenge_result: None,
+                start_time: None,
+                end_time: None,
+            },
+            embedding: PreviewFamily::first_embedding(),
+            on_command: Callback::noop(),
+            on_event: None,
+            language: None,
+            preview: false,
+            fallback: html! { <p>{"The application's own challenge"}</p> },
+        }
+    }
+
+    yew_preview::create_preview!(
+        EmbeddedChallengeComponent<PreviewFamily>,
+        props(ChallengeFamily::First(ChallengeType::default())),
+        (
+            "Fallback",
+            props(ChallengeFamily::Second(ChallengeType::default()))
+        ),
+    );
+}
+
 #[cfg(all(test, feature = "ssr"))]
 mod tests {
     use super::*;

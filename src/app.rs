@@ -118,14 +118,22 @@ pub fn preview_groups() -> ComponentList {
         preview.name = "Multiple Choice (Embedded + HTTP)".to_owned();
         preview
     };
+    #[cfg(feature = "marketplace")]
+    let wallet_token_selector = {
+        let mut preview =
+            crate::components::marketplace::wallet::token_selector::TokenSelector::preview();
+        preview.name = "TokenSelector (Wallet)".to_owned();
+        preview
+    };
 
     vec![
         create_component_group!(
             "Seasonal Events",
             konnektoren_yew_seasonal_event::BlackFriday::preview(),
             konnektoren_yew_seasonal_event::Advent::preview(),
+            konnektoren_yew_seasonal_event::SeasonalEventCard::preview(),
         ),
-        create_component_group!("Playback", konnektoren_yew_playback::PlaybackEnginePreview::preview(), konnektoren_yew_playback::PlaybackStatus::preview(), konnektoren_yew_playback::PlaybackNotification::preview(), konnektoren_yew_playback::PlaybackHighlight::preview(), konnektoren_yew_playback::PlaybackHighlightDemo::preview(), konnektoren_yew_playback::PlaybackElementHighlight::preview(), konnektoren_yew_playback::PlaybackCursor::preview(), konnektoren_yew_playback::PlaybackClickWavePreview::preview(), konnektoren_yew_playback::PlaybackOverlay::preview(), konnektoren_yew_playback::PlaybackExit::preview(), konnektoren_yew_playback::PlaybackProgress::preview()),
+        create_component_group!("Playback", konnektoren_yew_playback::PlaybackEnginePreview::preview(), konnektoren_yew_playback::PlaybackStatus::preview(), konnektoren_yew_playback::PlaybackNotification::preview(), konnektoren_yew_playback::PlaybackHighlight::preview(), konnektoren_yew_playback::PlaybackHighlightDemo::preview(), konnektoren_yew_playback::PlaybackElementHighlight::preview(), konnektoren_yew_playback::PlaybackCursor::preview(), konnektoren_yew_playback::PlaybackClickWave::preview(), konnektoren_yew_playback::PlaybackClickWavePreview::preview(), konnektoren_yew_playback::PlaybackOverlay::preview(), konnektoren_yew_playback::PlaybackExit::preview(), konnektoren_yew_playback::PlaybackProgress::preview()),
         create_component_group!(
             "Challenge",
             #[cfg(feature = "csr")]
@@ -161,6 +169,29 @@ pub fn preview_groups() -> ComponentList {
             DialogResultComponent::preview(),
             DialogObserverResultComponent::preview(),
             ChallengePresenceComponent::preview(),
+            ChallengeCardInfo::preview(),
+            CustomComponent::preview(),
+            CustomPackageComponent::preview(),
+            CustomResultComponent::preview(),
+            EmbeddedChallengeComponent::<crate::components::challenge::embedded_challenge::PreviewFamily>::preview(),
+            InformativeResultComponent::preview(),
+            VibrateEffectComponent::preview(),
+        ),
+        create_component_group!(
+            "Challenge Parts",
+            crate::components::challenge::dialog::DialogSpeakerBadge::preview(),
+            crate::components::challenge::dialog::DialogBubble::preview(),
+            crate::components::challenge::dialog::DialogOptions::preview(),
+            crate::components::challenge::ordering::OrderingElement::preview(),
+            crate::components::challenge::ordering::OrderingList::preview(),
+            crate::components::challenge::vocabulary::VocabularyCard::preview(),
+            crate::components::challenge::vocabulary::VocabularyPage::preview(),
+            crate::components::challenge::contextual_choice::ContextualChoiceProgress::preview(),
+            crate::components::challenge::contextual_choice::ContextualChoiceHelp::preview(),
+            crate::components::challenge::contextual_choice::ContextualChoiceTemplate::preview(),
+            crate::components::challenge::contextual_choice::ContextualChoiceSelect::preview(),
+            crate::components::challenge::challenges_summary::ChallengeInfoBlock::preview(),
+            crate::components::challenge::challenges_summary::LevelSection::preview(),
         ),
         #[cfg(feature = "review")]
         create_component_group!(
@@ -208,6 +239,8 @@ pub fn preview_groups() -> ComponentList {
             SuccessRateComponent::preview(),
             AverageTimeTakenComponent::preview(),
             ActivityHeatmapComponent::preview(),
+            crate::components::analytics::activity_heatmap::DayDetailModal::preview(),
+            crate::components::analytics::success_rate::SuccessRateThresholds::preview(),
         ),
         create_component_group!(
             "Profile",
@@ -219,6 +252,9 @@ pub fn preview_groups() -> ComponentList {
             #[cfg(feature = "csr")]
             GameLoaderPreview::preview(),
             MapComponent::preview(),
+            crate::components::SvgMap::preview(),
+            crate::components::SvgChallenge::preview(),
+            crate::components::SvgPath::preview(),
             GamePathComponent::preview(),
             ProgressBar::preview(),
             QuestionComponent::preview(),
@@ -232,7 +268,8 @@ pub fn preview_groups() -> ComponentList {
             ReadText::preview(),
             TranslateComponent::preview(),
             SwipeComponent::preview(),
-            VideoComponent::preview()
+            VideoComponent::preview(),
+            TimerComponent::preview(),
         ),
         #[cfg(feature = "slideshow")]
         create_component_group!("Slideshow", Slideshow::preview(), Slide::preview()),
@@ -249,7 +286,9 @@ pub fn preview_groups() -> ComponentList {
             SelectDesign::preview(),
             SelectTheme::preview(),
             AppVersionComponent::preview(),
-            AppDependenciesComponent::preview()
+            AppDependenciesComponent::preview(),
+            #[cfg(feature = "gdrive")]
+            GDriveBackupComponent::preview(),
         ),
         create_component_group!(
             "Achievements",
@@ -258,6 +297,8 @@ pub fn preview_groups() -> ComponentList {
             AchievementUnlockedComponent::preview(),
             #[cfg(feature = "certificates")]
             AchievementsComponent::preview(),
+            #[cfg(feature = "certificates")]
+            crate::components::CertificateSummary::preview(),
         ),
         crate::components::license_credits::preview::group(),
         #[cfg(feature = "certificates")]
@@ -274,6 +315,9 @@ pub fn preview_groups() -> ComponentList {
             ProductCatalogComponent::preview(),
             ShoppingCartComponent::preview(),
             CartBadgeComponent::preview(),
+            crate::components::marketplace::token::TokenDisplay::preview(),
+            crate::components::marketplace::token::TokenSelector::preview(),
+            wallet_token_selector,
             #[cfg(feature = "csr")]
             WalletComponent::<crate::components::marketplace::wallet::ton::TonWalletProvider>::preview(),
             #[cfg(feature = "solana")]
@@ -295,11 +339,19 @@ pub fn preview_groups() -> ComponentList {
             SocialLinks::preview(),
             Logo::preview(),
             InboxComponent::preview(),
+            SeoComponent::preview(),
             #[cfg(feature = "chat")]
             ChatComponent::preview(),
         ),
         #[cfg(feature = "tour")]
-        create_component_group!("Tour", crate::prelude::TourConfig::preview(), TourButton::preview()),
+        create_component_group!(
+            "Tour",
+            crate::prelude::TourConfig::preview(),
+            TourButton::preview(),
+            // The tour reads the window size while rendering.
+            #[cfg(feature = "csr")]
+            crate::components::tour::Tour::preview(),
+        ),
         create_component_group!(
             "Basics",
             LoadingState::preview(),
@@ -309,6 +361,11 @@ pub fn preview_groups() -> ComponentList {
             Pill::preview(),
             StatGrid::preview(),
             FilteredList::preview(),
+            konnektoren_yew_core::ListSearch::preview(),
+            konnektoren_yew_core::ListFilterField::preview(),
+            konnektoren_yew_core::ListSortField::preview(),
+            konnektoren_yew_core::ListCount::preview(),
+            konnektoren_yew_core::ListRows::preview(),
             Time::preview(),
             Icon::preview(),
         ),

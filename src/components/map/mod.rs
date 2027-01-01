@@ -12,3 +12,5 @@ const SCALE: i32 = 10;
 
 pub use coordinates::{BrowserCoordinate, ModelCoordinate, SvgCoordinate};
 pub use map::MapComponent;
+#[cfg(feature = "yew-preview")]
+pub(crate) use {svg_challenge::SvgChallenge, svg_map::SvgMap, svg_path::SvgPath};

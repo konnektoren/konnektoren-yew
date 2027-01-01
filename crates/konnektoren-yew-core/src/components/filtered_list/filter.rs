@@ -1,7 +1,7 @@
 use crate::model::{ListFilter, ListFilterControl};
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ListFilterFieldProps {
     pub filter: ListFilter,
     /// Translated label above toggles, e.g. "Show".
@@ -57,4 +57,64 @@ pub fn list_filter_field(props: &ListFilterFieldProps) -> Html {
             }
         }
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use crate::model::ListChoice;
+    use yew_preview::prelude::*;
+
+    fn select(disabled: bool) -> ListFilterFieldProps {
+        ListFilterFieldProps {
+            filter: ListFilter {
+                id: "article".into(),
+                label: "Article".into(),
+                control: ListFilterControl::Select,
+                value: "der".into(),
+                choices: vec![
+                    ListChoice::new("all", "All articles"),
+                    ListChoice::new("der", "der (3)"),
+                    ListChoice::new("die", "die (3)"),
+                ],
+                disabled,
+            },
+            show: "Show".into(),
+            on_change: Callback::noop(),
+        }
+    }
+
+    fn toggle(value: &'static str) -> ListFilterFieldProps {
+        ListFilterFieldProps {
+            filter: ListFilter {
+                id: "learned".into(),
+                label: "Learned".into(),
+                control: ListFilterControl::Toggle {
+                    icon: "fa-star".into(),
+                },
+                value: value.into(),
+                choices: vec![
+                    ListChoice::new("all", "All"),
+                    ListChoice::new("only", "Learned"),
+                ],
+                disabled: false,
+            },
+            show: "Show".into(),
+            on_change: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ListFilterField,
+        default_props: select(false),
+        variants: [
+            ("Disabled", select(true)),
+            ("Toggle off", toggle("all")),
+            ("Toggle on", toggle("only")),
+        ],
+        tests: [
+            ("Has field wrapper", has_class("filtered-list__field")),
+            ("Shows label", exists("filtered-list__label")),
+        ]
+    );
 }

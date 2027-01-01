@@ -12,3 +12,5 @@ pub use achievement_requirements::{
 pub use achievement_unlocked::AchievementUnlockedComponent;
 #[cfg(feature = "certificates")]
 pub use achievements::AchievementsComponent;
+#[cfg(all(feature = "certificates", feature = "yew-preview"))]
+pub(crate) use achievements::CertificateSummary;

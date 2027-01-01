@@ -29,3 +29,8 @@ web-sys = { workspace = true, optional = true, features = ["Window", "Document",
 serde_yaml.workspace = true
 yew = { workspace = true, features = ["ssr"] }
 tokio = { workspace = true, features = ["rt", "macros"] }
+
+# Used by the tests of `create_preview_with_tests!`.
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+paste.workspace = true
+yew-preview = { workspace = true, features = ["testing"] }

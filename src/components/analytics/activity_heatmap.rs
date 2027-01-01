@@ -19,14 +19,14 @@ pub struct ActivityHeatmapProps {
 // ─── Day detail modal ─────────────────────────────────────────────────────────
 
 #[derive(Properties, PartialEq)]
-struct DayDetailModalProps {
+pub(crate) struct DayDetailModalProps {
     pub date: Date,
     pub challenges: Vec<Challenge>,
     pub on_close: Callback<()>,
 }
 
 #[function_component(DayDetailModal)]
-fn day_detail_modal(props: &DayDetailModalProps) -> Html {
+pub(crate) fn day_detail_modal(props: &DayDetailModalProps) -> Html {
     let i18n = use_i18n();
 
     let title = format!(
@@ -452,4 +452,39 @@ mod preview {
             ("Shows total challenges", has_text("total challenges")),
         ]
     );
+
+    fn day_detail(challenges: Vec<Challenge>) -> Html {
+        // The transform keeps the fixed modal inside the preview area.
+        html! {
+            <div class="relative h-96 w-full transform-gpu">
+                <DayDetailModal date={jiff::civil::date(2026, 11, 21)} {challenges}
+                    on_close={Callback::noop()} />
+            </div>
+        }
+    }
+
+    impl Preview for DayDetailModal {
+        fn preview() -> ComponentItem {
+            let challenges = streak_history().challenges.into_iter().take(3).collect();
+            ComponentItem {
+                name: "DayDetailModal".to_string(),
+                render: vec![
+                    ("Default".to_string(), day_detail(challenges)),
+                    ("No challenges".to_string(), day_detail(Vec::new())),
+                ],
+                args: None,
+                test_cases: vec![
+                    TestCase {
+                        name: "Shows title".to_string(),
+                        matchers: vec![has_class("activity-heatmap__modal-title")],
+                    },
+                    TestCase {
+                        name: "Is open".to_string(),
+                        matchers: vec![has_class("modal modal-open")],
+                    },
+                ],
+                ssr_runner: None,
+            }
+        }
+    }
 }

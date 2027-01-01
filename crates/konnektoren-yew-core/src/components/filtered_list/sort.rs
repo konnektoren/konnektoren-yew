@@ -1,7 +1,7 @@
 use crate::model::ListSort;
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ListSortFieldProps {
     pub sort: ListSort,
     /// Translated, e.g. "Sort by".
@@ -32,4 +32,28 @@ pub fn list_sort_field(props: &ListSortFieldProps) -> Html {
             </select>
         </label>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use crate::model::ListChoice;
+    use yew_preview::prelude::*;
+
+    yew_preview::create_preview_with_tests!(
+        component: ListSortField,
+        default_props: ListSortFieldProps {
+            sort: ListSort {
+                value: "az".into(),
+                choices: vec![ListChoice::new("az", "A–Z"), ListChoice::new("za", "Z–A")],
+            },
+            label: "Sort by".into(),
+            on_change: Callback::noop(),
+        },
+        variants: [],
+        tests: [
+            ("Shows label", has_text("Sort by")),
+            ("Shows both orders", Matcher::ElementCount("option".into(), 2)),
+        ]
+    );
 }

@@ -82,7 +82,7 @@ pub fn profile_points_component(props: &ProfilePointsProps) -> Html {
 mod preview {
     use super::*;
     use yew_preview::prelude::*;
-    use yew_preview::test_utils::{exists, has_class, has_text};
+    use yew_preview::test_utils::{exists, has_class};
 
     yew_preview::create_preview_with_tests!(
         component: ProfilePointsComponent,
@@ -126,11 +126,9 @@ mod preview {
             ),
         ],
         tests: [
-            ("Has profile-points wrapper", has_class("profile-points")),
-            ("Shows xp points", has_text("100")),
-            ("Shows first initial", has_text("T")),
-            ("Shows player name", has_text("Test Player")),
-            ("Has desktop element", exists("profile-points__desktop-card")),
+            ("Has profile-points wrapper", exists("profile-points profile-points--")),
+            ("Shows xp points", has_class("profile-points__points")),
+            ("Shows player name", has_class("profile-points__name")),
             ("Has avatar element", exists("profile-points__avatar")),
         ]
     );

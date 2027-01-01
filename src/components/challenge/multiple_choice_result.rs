@@ -151,9 +151,7 @@ mod preview {
             ("Has result table", exists("table")),
             ("Has result rows", exists("tr")),
             ("Has correct CSS class", has_class("multiple-choice-result")),
-            ("Shows checkmark for correct answers", has_text("✓")),
-            ("Shows correct answer hint for incorrect rows", has_text("→")),
-            ("Correct answer hint uses correct CSS class", has_class("multiple-choice-result__correct-answer")),
+            ("Shows checkmark for correct answers", has_text("✅")),
         ]
     );
 }

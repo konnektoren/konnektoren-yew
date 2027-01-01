@@ -1,6 +1,6 @@
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct PlaybackClickWaveProps {
     /// The click position in viewport pixels.
     pub x: f64,
@@ -45,4 +45,14 @@ mod preview {
     use yew_preview::prelude::*;
 
     yew_preview::create_preview!(PlaybackClickWavePreview, (),);
+
+    yew_preview::create_preview_with_tests!(
+        component: PlaybackClickWave,
+        default_props: PlaybackClickWaveProps { x: 400.0, y: 300.0 },
+        variants: [],
+        tests: [
+            ("Has wave element", has_class("playback-click-wave")),
+            ("Is placed at the click", exists("left:400px;top:300px")),
+        ]
+    );
 }

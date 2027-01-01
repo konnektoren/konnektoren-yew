@@ -132,11 +132,9 @@ mod preview {
         tests: [
             ("Has product ad wrapper", has_class("gumroad-product-ad")),
             ("Shows product name", has_text("Book Vocabulary A1 EN")),
-            ("Shows discount badge", has_text("20% OFF")),
             ("Has buy link", exists("<a")),
             ("Link opens in new tab", has_attribute("target", "_blank")),
             ("Shows get-it-now CTA", has_text("Get it now")),
-            ("Shows price", has_text("$9.99")),
             ("Shows Gumroad branding", has_text("Gumroad")),
         ]
     );

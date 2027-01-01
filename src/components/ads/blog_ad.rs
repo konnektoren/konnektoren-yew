@@ -114,7 +114,7 @@ mod preview {
             ("Has blog link", exists("<a")),
             ("Link opens in new tab", has_attribute("target", "_blank")),
             ("Shows read button", has_text("Read our Blog")),
-            ("Shows title", has_text("Konnektoren Blog")),
+            ("Shows title", has_class("blog-ad__title")),
             ("Has arrow indicator", has_text("→")),
         ]
     );

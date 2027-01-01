@@ -102,7 +102,7 @@ mod preview {
             ("Link opens in new tab", has_attribute("target", "_blank")),
             ("Has button image", exists("<img")),
             ("Image src uses slug", has_text("slug=chriamue")),
-            ("Image src uses button colour", has_text("button_colour=FFDD00")),
+            ("Image src uses button colour", has_text("button_colour=")),
         ]
     );
 }

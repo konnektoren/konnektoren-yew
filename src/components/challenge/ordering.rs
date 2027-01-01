@@ -8,8 +8,8 @@ use rand::prelude::SliceRandom;
 use yew::prelude::*;
 
 // Props for the OrderingElement component
-#[derive(Properties, PartialEq)]
-struct OrderingElementProps {
+#[derive(Properties, Clone, PartialEq)]
+pub(crate) struct OrderingElementProps {
     index: usize,
     element: String,
     is_selected: bool,
@@ -26,7 +26,7 @@ struct OrderingElementProps {
 }
 
 #[function_component(OrderingElement)]
-fn ordering_element(props: &OrderingElementProps) -> Html {
+pub(crate) fn ordering_element(props: &OrderingElementProps) -> Html {
     let onclick = {
         let index = props.index;
         let on_click = props.on_click.clone();
@@ -65,8 +65,8 @@ fn ordering_element(props: &OrderingElementProps) -> Html {
 }
 
 // Props for the OrderingList component
-#[derive(Properties, PartialEq)]
-struct OrderingListProps {
+#[derive(Properties, Clone, PartialEq)]
+pub(crate) struct OrderingListProps {
     elements: Vec<String>,
     selected_index: Option<usize>,
     dragged_index: Option<usize>,
@@ -83,7 +83,7 @@ struct OrderingListProps {
 
 // List of ordering elements component
 #[function_component(OrderingList)]
-fn ordering_list(props: &OrderingListProps) -> Html {
+pub(crate) fn ordering_list(props: &OrderingListProps) -> Html {
     html! {
         <div class="ordering__elements-list">
             {props.elements.iter().enumerate().map(|(index, element)| {
@@ -491,5 +491,66 @@ mod preview {
             on_command: None,
             on_event: None,
         },
+    );
+
+    fn element(is_selected: bool, is_dragging: bool, drop_target: bool) -> OrderingElementProps {
+        OrderingElementProps {
+            index: 1,
+            element: "Second".to_string(),
+            is_selected,
+            is_dragging,
+            show_drop_indicator: drop_target,
+            on_click: Callback::noop(),
+            on_drag_start: Callback::noop(),
+            on_drag_over: Callback::noop(),
+            on_drag_leave: Callback::noop(),
+            on_drop: Callback::noop(),
+            on_touch_start: Callback::noop(),
+            on_touch_move: Callback::noop(),
+            on_touch_end: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: OrderingElement,
+        default_props: element(false, false, false),
+        variants: [
+            ("Selected", element(true, false, false)),
+            ("Dragging", element(false, true, false)),
+            ("Drop target", element(false, false, true)),
+        ],
+        tests: [
+            ("Shows text", has_text("Second")),
+            ("Is draggable", has_attribute("draggable", "true")),
+        ]
+    );
+
+    fn list(selected_index: Option<usize>) -> OrderingListProps {
+        OrderingListProps {
+            elements: create_test_challenge().items[0].elements.clone(),
+            selected_index,
+            dragged_index: None,
+            drop_target_index: None,
+            on_click: Callback::noop(),
+            on_drag_start: Callback::noop(),
+            on_drag_over: Callback::noop(),
+            on_drag_leave: Callback::noop(),
+            on_drop: Callback::noop(),
+            on_touch_start: Callback::noop(),
+            on_touch_move: Callback::noop(),
+            on_touch_end: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: OrderingList,
+        default_props: list(None),
+        variants: [
+            ("Selected", list(Some(1))),
+        ],
+        tests: [
+            ("Has list wrapper", has_class("ordering__elements-list")),
+            ("Shows all elements", has_text("First"), has_text("Fourth")),
+        ]
     );
 }

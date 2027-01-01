@@ -183,14 +183,14 @@ pub fn contextual_choice_component(props: &ContextualChoiceComponentProps) -> Ht
     }
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ContextualChoiceProgressProps {
     pub item_index: usize,
     pub total_items: usize,
 }
 
 #[function_component(ContextualChoiceProgress)]
-fn contextual_choice_progress(props: &ContextualChoiceProgressProps) -> Html {
+pub(crate) fn contextual_choice_progress(props: &ContextualChoiceProgressProps) -> Html {
     let i18n = use_i18n();
     html! {
         <div class="contextual-choice__progress">
@@ -203,13 +203,13 @@ fn contextual_choice_progress(props: &ContextualChoiceProgressProps) -> Html {
     }
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ContextualChoiceHelpProps {
     pub current_item: konnektoren_core::challenges::ContextItem,
 }
 
 #[function_component(ContextualChoiceHelp)]
-fn contextual_choice_help(props: &ContextualChoiceHelpProps) -> Html {
+pub(crate) fn contextual_choice_help(props: &ContextualChoiceHelpProps) -> Html {
     let i18n = use_i18n();
     let hints_title = i18n.t("Hints:");
     let hint_label = i18n.t("The correct answer is: ");
@@ -230,7 +230,7 @@ fn contextual_choice_help(props: &ContextualChoiceHelpProps) -> Html {
     }
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ContextualChoiceTemplateProps {
     pub current_item: konnektoren_core::challenges::ContextItem,
     pub selections: HashMap<(usize, usize), usize>,
@@ -239,7 +239,7 @@ pub struct ContextualChoiceTemplateProps {
 }
 
 #[function_component(ContextualChoiceTemplate)]
-fn contextual_choice_template(props: &ContextualChoiceTemplateProps) -> Html {
+pub(crate) fn contextual_choice_template(props: &ContextualChoiceTemplateProps) -> Html {
     let re = regex::Regex::new(r"\{(\d*)\}").unwrap();
 
     let mut used_indices = std::collections::HashSet::new();
@@ -305,7 +305,7 @@ fn contextual_choice_template(props: &ContextualChoiceTemplateProps) -> Html {
     html! { <>{for result}</> }
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ContextualChoiceSelectProps {
     pub choice_index: usize,
     pub current_item: konnektoren_core::challenges::ContextItem,
@@ -315,7 +315,7 @@ pub struct ContextualChoiceSelectProps {
 }
 
 #[function_component(ContextualChoiceSelect)]
-fn contextual_choice_select(props: &ContextualChoiceSelectProps) -> Html {
+pub(crate) fn contextual_choice_select(props: &ContextualChoiceSelectProps) -> Html {
     let i18n = use_i18n();
     let selected_value = props
         .selections
@@ -604,5 +604,87 @@ mod preview {
                 on_event: None,
             }
         )
+    );
+
+    fn item() -> ContextItem {
+        let choice = |id, correct: &str, other: &str| Choice {
+            id,
+            correct_answer: correct.to_string(),
+            options: vec![correct.to_string(), other.to_string()],
+        };
+        ContextItem {
+            template: "{0} Apfel ist rot und {1} Birne ist grün.".to_string(),
+            choices: vec![choice(0, "Der", "Die"), choice(1, "die", "der")],
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ContextualChoiceProgress,
+        default_props: ContextualChoiceProgressProps {
+            item_index: 2,
+            total_items: 5,
+        },
+        variants: [],
+        tests: [
+            ("Has progress wrapper", has_class("contextual-choice__progress")),
+        ]
+    );
+
+    yew_preview::create_preview_with_tests!(
+        component: ContextualChoiceHelp,
+        default_props: ContextualChoiceHelpProps {
+            current_item: item(),
+        },
+        variants: [],
+        tests: [
+            ("Shows one hint per choice", Matcher::ElementCount("li".into(), 2)),
+            ("Shows answers", has_text("Der"), has_text("die")),
+        ]
+    );
+
+    fn template(selections: HashMap<(usize, usize), usize>) -> ContextualChoiceTemplateProps {
+        ContextualChoiceTemplateProps {
+            current_item: item(),
+            selections,
+            item_index: 0,
+            handle_option_selection: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ContextualChoiceTemplate,
+        default_props: template(HashMap::new()),
+        variants: [
+            (
+                "Answered",
+                template(HashMap::from([((0, 0), 0), ((0, 1), 0)]))
+            ),
+        ],
+        tests: [
+            ("Shows sentence", has_text("Apfel ist rot")),
+            ("Has one select per blank", Matcher::ElementCount("select".into(), 2)),
+        ]
+    );
+
+    fn select(selections: HashMap<(usize, usize), usize>) -> ContextualChoiceSelectProps {
+        ContextualChoiceSelectProps {
+            choice_index: 0,
+            current_item: item(),
+            selections,
+            item_index: 0,
+            handle_option_selection: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ContextualChoiceSelect,
+        default_props: select(HashMap::new()),
+        variants: [
+            ("Selected", select(HashMap::from([((0, 0), 1)]))),
+        ],
+        tests: [
+            ("Has select", has_class("contextual-choice__select")),
+            ("Shows placeholder and options", Matcher::ElementCount("option".into(), 3)),
+        ]
     );
 }

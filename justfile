@@ -43,6 +43,10 @@ test: test-cargo test-wasm test-i18n
 test-cargo:
     cargo test
 
+# Render all previews and run their test cases
+test-previews:
+    cargo test --test previews --features catalog
+
 # Run i18n completeness check
 test-i18n:
     cargo test --test i18n_completeness

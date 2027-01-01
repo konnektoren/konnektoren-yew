@@ -1,6 +1,6 @@
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ListCountProps {
     pub matching: usize,
     pub total: usize,
@@ -28,4 +28,34 @@ pub fn list_count(props: &ListCountProps) -> Html {
             }
         </p>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    fn props(matching: usize, active: bool) -> ListCountProps {
+        ListCountProps {
+            matching,
+            total: 8,
+            noun: "Words".into(),
+            active,
+            clear_label: "Clear filters".into(),
+            on_clear: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: ListCount,
+        default_props: props(8, false),
+        variants: [
+            ("Filtered", props(3, true)),
+        ],
+        tests: [
+            ("Shows total", has_text("/ 8 ")),
+            ("Shows noun", has_text("Words")),
+            ("Is announced", has_attribute("role", "status")),
+        ]
+    );
 }

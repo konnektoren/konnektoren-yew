@@ -82,7 +82,7 @@ fn get_trend_icon(trend: &Trend) -> &'static str {
 }
 
 #[function_component(SuccessRateThresholds)]
-fn success_rate_thresholds() -> Html {
+pub(crate) fn success_rate_thresholds() -> Html {
     let i18n = use_i18n();
     html! {
         <div class="success-rate__thresholds">
@@ -272,6 +272,16 @@ mod preview {
             ("Shows threshold markers", has_text("80%")),
             ("Shows High Performance threshold", has_text("High Performance")),
             ("Shows Needs Improvement threshold", has_text("Needs Improvement")),
+        ]
+    );
+
+    yew_preview::create_preview_with_tests!(
+        component: SuccessRateThresholds,
+        default_props: (),
+        variants: [],
+        tests: [
+            ("Has thresholds wrapper", has_class("success-rate__thresholds")),
+            ("Shows all thresholds", has_text("80%"), has_text("60%"), has_text("40%")),
         ]
     );
 }

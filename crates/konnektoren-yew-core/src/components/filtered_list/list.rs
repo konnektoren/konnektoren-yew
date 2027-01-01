@@ -21,7 +21,7 @@ impl ListItem {
 }
 
 /// A reusable list of keyed, caller-rendered entries.
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct ListRowsProps {
     pub items: Vec<ListItem>,
     #[prop_or_default]
@@ -154,4 +154,29 @@ pub fn filtered_list(props: &FilteredListProps) -> Html {
             </div>
         </div>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    yew_preview::create_preview_with_tests!(
+        component: ListRows,
+        default_props: ListRowsProps {
+            items: ["der Apfel", "die Birne", "das Brot"]
+                .into_iter()
+                .map(|word| ListItem::new(word, html! { <span>{word}</span> }))
+                .collect(),
+            class: classes!("filtered-list__list"),
+            item_class: classes!("filtered-list__item"),
+            label: Some("Vocabulary".into()),
+        },
+        variants: [],
+        tests: [
+            ("Shows entries", has_text("der Apfel")),
+            ("Has one row per entry", Matcher::ElementCount("li".into(), 3)),
+            ("Has label", has_attribute("aria-label", "Vocabulary")),
+        ]
+    );
 }

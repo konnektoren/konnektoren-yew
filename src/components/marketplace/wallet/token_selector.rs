@@ -1,7 +1,7 @@
 use super::Token;
 use yew::prelude::*;
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct TokenSelectorProps {
     pub tokens: Vec<Token>,
     pub selected_token: Option<Token>,
@@ -40,4 +40,55 @@ pub fn token_selector(props: &TokenSelectorProps) -> Html {
             </div>
         </div>
     }
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use crate::components::marketplace::wallet::{Network, TokenType};
+    use yew_preview::prelude::*;
+
+    #[cfg(feature = "csr")]
+    const NETWORK: Network = Network::Ton;
+    #[cfg(all(feature = "solana", not(feature = "csr")))]
+    const NETWORK: Network = Network::Solana;
+    #[cfg(not(any(feature = "csr", feature = "solana")))]
+    const NETWORK: Network = Network::Placeholder;
+
+    fn token(name: &str, symbol: &str, token_type: TokenType) -> Token {
+        Token {
+            name: name.to_string(),
+            symbol: symbol.to_string(),
+            image_url: "https://cryptologos.cc/logos/toncoin-ton-logo.svg".to_string(),
+            contract_address: String::new(),
+            decimals: 9,
+            network: NETWORK,
+            token_type,
+        }
+    }
+
+    fn props(selected: Option<usize>) -> TokenSelectorProps {
+        let tokens = vec![
+            token("Toncoin", "TON", TokenType::Native),
+            token("Example Token", "EXT", TokenType::Custom),
+        ];
+        TokenSelectorProps {
+            selected_token: selected.map(|index| tokens[index].clone()),
+            tokens,
+            on_select: Callback::noop(),
+        }
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: TokenSelector,
+        default_props: props(None),
+        variants: [
+            ("Selected", props(Some(0))),
+        ],
+        tests: [
+            ("Has selector wrapper", has_class("token-selector")),
+            ("Has one button per token", Matcher::ElementCount("button".into(), 2)),
+            ("Shows token names", has_text("Toncoin"), has_text("Example Token")),
+        ]
+    );
 }

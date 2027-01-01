@@ -38,7 +38,7 @@ pub enum TokenNetwork {
     // Add other networks as needed
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct TokenSelectorProps {
     pub tokens: Vec<Token>,
     pub selected_token: Option<Token>,
@@ -99,9 +99,72 @@ pub fn token_display(props: &TokenDisplayProps) -> Html {
     }
 }
 
-#[derive(Properties, PartialEq)]
+#[derive(Properties, Clone, PartialEq)]
 pub struct TokenDisplayProps {
     pub token: Token,
     #[prop_or_default]
     pub balance: Option<f64>,
+}
+
+#[cfg(feature = "yew-preview")]
+mod preview {
+    use super::*;
+    use yew_preview::prelude::*;
+
+    fn tokens() -> Vec<Token> {
+        vec![
+            Token::native_sol(),
+            Token {
+                name: "Example Token".to_string(),
+                symbol: "EXT".to_string(),
+                token_type: TokenType::SPL,
+                ..Token::native_sol()
+            },
+        ]
+    }
+
+    yew_preview::create_preview_with_tests!(
+        component: TokenSelector,
+        default_props: TokenSelectorProps {
+            tokens: tokens(),
+            selected_token: None,
+            on_select: Callback::noop(),
+        },
+        variants: [
+            (
+                "Selected",
+                TokenSelectorProps {
+                    tokens: tokens(),
+                    selected_token: Some(Token::native_sol()),
+                    on_select: Callback::noop(),
+                }
+            ),
+        ],
+        tests: [
+            ("Has selector wrapper", has_class("token-selector")),
+            ("Has one button per token", Matcher::ElementCount("button".into(), 2)),
+            ("Shows token names", has_text("Solana"), has_text("Example Token")),
+        ]
+    );
+
+    yew_preview::create_preview_with_tests!(
+        component: TokenDisplay,
+        default_props: TokenDisplayProps {
+            token: Token::native_sol(),
+            balance: None,
+        },
+        variants: [
+            (
+                "With balance",
+                TokenDisplayProps {
+                    token: Token::native_sol(),
+                    balance: Some(12.5),
+                }
+            ),
+        ],
+        tests: [
+            ("Has display wrapper", has_class("token-display")),
+            ("Shows name and symbol", has_text("Solana"), has_text("SOL")),
+        ]
+    );
 }
