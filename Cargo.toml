@@ -3,6 +3,8 @@ name = "konnektoren-yew"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+description = "Yew component library for Konnektoren language learning applications"
 
 [workspace]
 members = ["crates/konnektoren-yew-seasonal-event", "crates/konnektoren-yew-web-analytics", "crates/konnektoren-yew-review", "crates/konnektoren-yew-navigation", "crates/konnektoren-yew-i18n", "crates/konnektoren-yew-faq", "crates/konnektoren-yew-history", "crates/konnektoren-yew-core", "crates/konnektoren-yew-playback"]
@@ -12,6 +14,7 @@ resolver = "3"
 version = "0.8.1"
 edition = "2024"
 license = "MIT"
+repository = "https://github.com/konnektoren/konnektoren-yew"
 
 [workspace.dependencies]
 konnektoren-yew-seasonal-event = { path = "crates/konnektoren-yew-seasonal-event", default-features = false }

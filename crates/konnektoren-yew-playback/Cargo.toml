@@ -3,6 +3,7 @@ name = "konnektoren-yew-playback"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Scripted UI playback for Konnektoren applications"
 
 [features]

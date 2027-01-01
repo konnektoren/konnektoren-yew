@@ -3,6 +3,7 @@ name = "konnektoren-yew-seasonal-event"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Seasonal event scheduling and components"
 
 [features]

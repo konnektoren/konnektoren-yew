@@ -3,6 +3,7 @@ name = "konnektoren-yew-history"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Searchable, filterable and sortable history pages for Konnektoren applications"
 
 [features]

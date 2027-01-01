@@ -3,6 +3,7 @@ name = "konnektoren-yew-web-analytics"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 description = "Consent-aware web analytics events for Konnektoren applications"
 
 [features]
