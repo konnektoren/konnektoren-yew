@@ -149,5 +149,20 @@
   "Could not load credits.": "تعذر تحميل معلومات المصادر.",
   "Loading license…": "جارٍ تحميل الترخيص…",
   "Could not load license.": "تعذر تحميل الترخيص.",
-  "Open license file": "فتح ملف الترخيص"
+  "Open license file": "فتح ملف الترخيص",
+  "Search": "بحث",
+  "Search dependencies...": "البحث في الاعتماديات…",
+  "Dependencies": "الاعتماديات",
+  "Credit groups": "مجموعات المصادر",
+  "Credits and licenses": "الشكر والتراخيص",
+  "Players": "اللاعبون",
+  "Nothing here yet.": "لا يوجد شيء هنا بعد.",
+  "Nothing matches these filters.": "لا توجد نتائج تطابق عوامل التصفية هذه.",
+  "Sort by": "الترتيب حسب",
+  "Show": "عرض",
+  "Clear filters": "مسح عوامل التصفية",
+  "Show more": "عرض المزيد",
+  "Show List": "عرض القائمة",
+  "Hide List": "إخفاء القائمة",
+  "Unknown": "غير معروف"
 }
