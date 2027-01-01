@@ -164,5 +164,14 @@
   "Show more": "显示更多",
   "Show List": "显示列表",
   "Hide List": "隐藏列表",
-  "Unknown": "未知"
+  "Unknown": "未知",
+  "Navigation preview": "导航预览",
+  "Move earlier": "前移",
+  "Move later": "后移",
+  "Use the arrows to change the order of your favourites.": "使用箭头调整收藏顺序。",
+  "Home": "首页",
+  "Others": "其他",
+  "Favourites": "收藏",
+  "Choose favourites for your navigation.": "为你的导航选择收藏。",
+  "Discover tips, tutorials, and insights about language learning and connecting cultures.": "发现有关语言学习和文化交流的技巧、教程与见解。"
 }
