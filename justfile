@@ -21,6 +21,9 @@ setup-rust:
 serve:
     trunk serve --features=csr,yew-preview,chat
 
+# Start the component preview gallery (the app itself is the gallery)
+preview: serve
+
 # Build the project for release
 build: sbom
     #!/usr/bin/env bash

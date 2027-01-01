@@ -47,6 +47,8 @@ Start a local development server with hot-reloading. This will enable client-sid
 just serve
 ```
 
+`just preview` does the same; the app is the component preview gallery.
+
 Then, open your browser to `http://localhost:8080`.
 
 ### Building for Release

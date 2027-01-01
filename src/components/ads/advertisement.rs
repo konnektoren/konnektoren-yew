@@ -211,6 +211,8 @@ pub fn advertisement(props: &AdvertisementProps) -> Html {
                             {ad_info_label}
                             <div class="advertisement__container">
                                 <ins class="adsbygoogle"
+                                    // AdSense does not officially support sizing the unit from an external style sheet.
+                                    // ast-grep-ignore: yew-inline-style
                                     style="display:block; width:100%; height:320px;"
                                     data-ad-client={client.clone()}
                                     data-ad-slot={slot.clone()}

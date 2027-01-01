@@ -471,13 +471,8 @@ mod preview {
     }
 
     #[cfg(feature = "csr")]
-    pub type TonWallet = WalletComponent<TonWalletProvider>;
-    #[cfg(feature = "solana")]
-    pub type SolanaWallet = WalletComponent<SolanaWalletProvider>;
-
-    #[cfg(feature = "csr")]
     yew_preview::create_preview!(
-        TonWallet,
+        WalletComponent<TonWalletProvider>,
         WalletComponentProps {
             provider: TonWalletProvider::new(
                 "https://konnektoren.help/assets/tonconnect-manifest.json".to_string()
@@ -504,7 +499,7 @@ mod preview {
 
     #[cfg(feature = "solana")]
     yew_preview::create_preview!(
-        SolanaWallet,
+        WalletComponent<SolanaWalletProvider>,
         WalletComponentProps {
             provider: SolanaWalletProvider::new(Network::SolanaDevnet),
             tokens: get_devnet_tokens(),

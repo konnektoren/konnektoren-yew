@@ -38,8 +38,8 @@
     z-index: 9998;
 }
 
-/* Floating element (invisible highlight area) */
-.introjsFloatingElement {
+/* Floating element (invisible highlight area), in camelCase like the reference layer below */
+[class~="introjsFloatingElement"] {
     position: fixed;
     border: 3px solid var(--tour-highlight);
     border-radius: 8px;
@@ -51,13 +51,13 @@
 }
 
 /* Tooltip reference layer */
-.introjs-tooltipReferenceLayer {
+[class~="introjs-tooltipReferenceLayer"] {
     z-index: 9999;
     pointer-events: none;
 }
 
 @media (max-width: 600px) {
-    .introjsFloatingElement {
+    [class~="introjsFloatingElement"] {
         border-width: 2px;
     }
 }
