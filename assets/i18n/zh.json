@@ -149,5 +149,20 @@
   "Could not load credits.": "无法加载致谢。",
   "Loading license…": "正在加载许可证…",
   "Could not load license.": "无法加载许可证。",
-  "Open license file": "打开许可证文件"
+  "Open license file": "打开许可证文件",
+  "Search": "搜索",
+  "Search dependencies...": "搜索依赖…",
+  "Dependencies": "依赖",
+  "Credit groups": "致谢分组",
+  "Credits and licenses": "致谢与许可",
+  "Players": "玩家",
+  "Nothing here yet.": "这里还没有内容。",
+  "Nothing matches these filters.": "没有符合这些筛选条件的内容。",
+  "Sort by": "排序方式",
+  "Show": "显示",
+  "Clear filters": "清除筛选",
+  "Show more": "显示更多",
+  "Show List": "显示列表",
+  "Hide List": "隐藏列表",
+  "Unknown": "未知"
 }

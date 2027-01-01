@@ -149,5 +149,20 @@
   "Could not load credits.": "Quellenangaben konnten nicht geladen werden.",
   "Loading license…": "Lizenz wird geladen…",
   "Could not load license.": "Lizenz konnte nicht geladen werden.",
-  "Open license file": "Lizenzdatei öffnen"
+  "Open license file": "Lizenzdatei öffnen",
+  "Search": "Suche",
+  "Search dependencies...": "Abhängigkeiten suchen…",
+  "Dependencies": "Abhängigkeiten",
+  "Credit groups": "Gruppen von Quellenangaben",
+  "Credits and licenses": "Mitwirkende und Lizenzen",
+  "Players": "Spieler",
+  "Nothing here yet.": "Hier gibt es noch nichts.",
+  "Nothing matches these filters.": "Keine Treffer für diese Filter.",
+  "Sort by": "Sortieren nach",
+  "Show": "Anzeigen",
+  "Clear filters": "Filter zurücksetzen",
+  "Show more": "Mehr anzeigen",
+  "Show List": "Liste anzeigen",
+  "Hide List": "Liste ausblenden",
+  "Unknown": "Unbekannt"
 }

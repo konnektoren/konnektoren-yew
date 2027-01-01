@@ -149,5 +149,20 @@
   "Could not load credits.": "No se pudieron cargar los créditos.",
   "Loading license…": "Cargando licencia…",
   "Could not load license.": "No se pudo cargar la licencia.",
-  "Open license file": "Abrir archivo de licencia"
+  "Open license file": "Abrir archivo de licencia",
+  "Search": "Buscar",
+  "Search dependencies...": "Buscar dependencias…",
+  "Dependencies": "Dependencias",
+  "Credit groups": "Grupos de créditos",
+  "Credits and licenses": "Créditos y licencias",
+  "Players": "Jugadores",
+  "Nothing here yet.": "Aún no hay nada aquí.",
+  "Nothing matches these filters.": "Nada coincide con estos filtros.",
+  "Sort by": "Ordenar por",
+  "Show": "Mostrar",
+  "Clear filters": "Quitar filtros",
+  "Show more": "Mostrar más",
+  "Show List": "Mostrar lista",
+  "Hide List": "Ocultar lista",
+  "Unknown": "Desconocido"
 }

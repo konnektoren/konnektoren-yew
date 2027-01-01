@@ -4,23 +4,29 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title data-ssg="title">Konnektoren Yew</title>
-        <link rel="stylesheet" href="/konnektoren-yew/index-2c30ea5c48e7e5ad.css" integrity="sha384-h6ARZEH5jN5+cHkS7GXI7+nZwzGv9hvTFLs2nCGpaa5oFdd1YBqkIHqUFGJIarJK"/>
+        <link rel="stylesheet" href="/konnektoren-yew/index-7a701fb07f2ee5a2.css" integrity="sha384-Yr0mjueg80hlBXntMDR46DVRJ5vFC1vCeQEcsE2eFC5ONerAkpK/rX/tpHxHYfPp"/>
         <link rel="stylesheet" href="/konnektoren-yew/vendors-5ff9694b65028ead.css" integrity="sha384-hTeohY/oPalIJwhbG4GEPtp9KS3E8lnMQoOD7iUXLlQltNlXnreht/9F7LCaSCIU"/>
         
         
 <script type="module">
-import init, * as bindings from '/konnektoren-yew/konnektoren-yew-bin-b807c5700b50cfee.js';
-
-const wasm = await init({ module_or_path: '/konnektoren-yew/konnektoren-yew-bin-5660f13b3aebaf36_bg.wasm' });
-
+import init, * as bindings from '/konnektoren-yew/konnektoren-yew-bin-b05070bd481dcd87.js';
 
 window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/konnektoren-yew/konnektoren-yew-bin-0d8a06ad9ffae2a3_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
 
 
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-    <link rel="modulepreload" href="/konnektoren-yew/konnektoren-yew-bin-b807c5700b50cfee.js" crossorigin="anonymous" integrity="sha384-xvnSTnGPfFQmWVG87nOLz6w0kvVOOW93nTFNxEx398VbXpUK7lpUF15oSeymjQyl"><link rel="modulepreload" href="/konnektoren-yew/snippets/konnektoren-yew-797cbbc2a877c412/src/components/marketplace/wallet/ton_wallet.js" crossorigin="anonymous" integrity="sha384-a+El+JKcj9MK8Kak0SVvYZNL73cgioA/c8l5scIcefHJPT66Fd9AZeBx1o6gnGjN"><link rel="preload" href="/konnektoren-yew/konnektoren-yew-bin-5660f13b3aebaf36_bg.wasm" crossorigin="anonymous" integrity="sha384-IZr+V6XWXPM0+337GM31mHbwdhMb3g7J9kNpt3STwr0VmUMUL6gioeegK5wUveUg" as="fetch" type="application/wasm"></head>
+    <link rel="modulepreload" href="/konnektoren-yew/konnektoren-yew-bin-b05070bd481dcd87.js" crossorigin="anonymous" integrity="sha384-2BHnECBERYdCb2AjIi3fU6TP6aH2zAwgDJwkzMcXwl1RGORXJrcPTr/tbgS6moEo"><link rel="modulepreload" href="/konnektoren-yew/snippets/konnektoren-yew-797cbbc2a877c412/src/components/marketplace/wallet/ton_wallet.js" crossorigin="anonymous" integrity="sha384-a+El+JKcj9MK8Kak0SVvYZNL73cgioA/c8l5scIcefHJPT66Fd9AZeBx1o6gnGjN"><link rel="preload" href="/konnektoren-yew/konnektoren-yew-bin-0d8a06ad9ffae2a3_bg.wasm" crossorigin="anonymous" integrity="sha384-hF/nyzhkxC99tF0aqHMvgYDdgkyhHr4h1QAB41TCqIWMudeFZlp6egPHFlpn5SLC" as="fetch" type="application/wasm"></head>
     <body>
         <div id="app" data-ssg="content"></div>
     </body>

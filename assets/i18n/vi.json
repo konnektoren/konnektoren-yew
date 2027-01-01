@@ -149,5 +149,20 @@
   "Could not load credits.": "Không thể tải thông tin ghi công.",
   "Loading license…": "Đang tải giấy phép…",
   "Could not load license.": "Không thể tải giấy phép.",
-  "Open license file": "Mở tệp giấy phép"
+  "Open license file": "Mở tệp giấy phép",
+  "Search": "Tìm kiếm",
+  "Search dependencies...": "Tìm phụ thuộc…",
+  "Dependencies": "Các phụ thuộc",
+  "Credit groups": "Nhóm ghi công",
+  "Credits and licenses": "Ghi công và giấy phép",
+  "Players": "Người chơi",
+  "Nothing here yet.": "Chưa có gì ở đây.",
+  "Nothing matches these filters.": "Không có mục nào khớp với các bộ lọc này.",
+  "Sort by": "Sắp xếp theo",
+  "Show": "Hiển thị",
+  "Clear filters": "Xóa bộ lọc",
+  "Show more": "Hiện thêm",
+  "Show List": "Hiện danh sách",
+  "Hide List": "Ẩn danh sách",
+  "Unknown": "Không rõ"
 }

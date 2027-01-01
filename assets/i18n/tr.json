@@ -149,5 +149,20 @@
   "Could not load credits.": "Katkılar yüklenemedi.",
   "Loading license…": "Lisans yükleniyor…",
   "Could not load license.": "Lisans yüklenemedi.",
-  "Open license file": "Lisans dosyasını aç"
+  "Open license file": "Lisans dosyasını aç",
+  "Search": "Arama",
+  "Search dependencies...": "Bağımlılık ara…",
+  "Dependencies": "Bağımlılıklar",
+  "Credit groups": "Katkı grupları",
+  "Credits and licenses": "Katkılar ve lisanslar",
+  "Players": "Oyuncular",
+  "Nothing here yet.": "Burada henüz bir şey yok.",
+  "Nothing matches these filters.": "Bu filtrelerle eşleşen bir şey yok.",
+  "Sort by": "Sırala",
+  "Show": "Göster",
+  "Clear filters": "Filtreleri temizle",
+  "Show more": "Daha fazla göster",
+  "Show List": "Listeyi göster",
+  "Hide List": "Listeyi gizle",
+  "Unknown": "Bilinmiyor"
 }

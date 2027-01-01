@@ -149,5 +149,20 @@
   "Could not load credits.": "Could not load credits.",
   "Loading license…": "Loading license…",
   "Could not load license.": "Could not load license.",
-  "Open license file": "Open license file"
+  "Open license file": "Open license file",
+  "Search": "Search",
+  "Search dependencies...": "Search dependencies...",
+  "Dependencies": "Dependencies",
+  "Credit groups": "Credit groups",
+  "Credits and licenses": "Credits and licenses",
+  "Players": "Players",
+  "Nothing here yet.": "Nothing here yet.",
+  "Nothing matches these filters.": "Nothing matches these filters.",
+  "Sort by": "Sort by",
+  "Show": "Show",
+  "Clear filters": "Clear filters",
+  "Show more": "Show more",
+  "Show List": "Show List",
+  "Hide List": "Hide List",
+  "Unknown": "Unknown"
 }

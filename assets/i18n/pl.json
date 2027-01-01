@@ -149,5 +149,20 @@
   "Could not load credits.": "Nie udało się załadować informacji o autorach.",
   "Loading license…": "Ładowanie licencji…",
   "Could not load license.": "Nie udało się załadować licencji.",
-  "Open license file": "Otwórz plik licencji"
+  "Open license file": "Otwórz plik licencji",
+  "Search": "Szukaj",
+  "Search dependencies...": "Szukaj zależności…",
+  "Dependencies": "Zależności",
+  "Credit groups": "Grupy autorów",
+  "Credits and licenses": "Podziękowania i licencje",
+  "Players": "Gracze",
+  "Nothing here yet.": "Nic tu jeszcze nie ma.",
+  "Nothing matches these filters.": "Nic nie pasuje do tych filtrów.",
+  "Sort by": "Sortuj według",
+  "Show": "Pokaż",
+  "Clear filters": "Wyczyść filtry",
+  "Show more": "Pokaż więcej",
+  "Show List": "Pokaż listę",
+  "Hide List": "Ukryj listę",
+  "Unknown": "Nieznana"
 }
