@@ -139,7 +139,7 @@ pub fn example_favourites(_props: &ExampleFavouritesProps) -> Html {
             <ResponsiveNavigation<Route> brand={html! { <a href="/">{"Konnektoren"}</a> }}
                 items={primary} secondary_items={secondary} secondary_label="Others" />
             <section class="navigation-preview__favourites">
-                <p>{i18n.t("Choose your favourites for your navigation.")}</p>
+                <p>{i18n.t("Choose favourites for your navigation.")}</p>
                 <div class="navigation-preview__selection" aria-label={i18n.t("Navigation preview")}>
                     <p class="navigation-preview__title">{i18n.t("Navigation preview")}</p>
                     <div class="navigation-preview__queue">

@@ -8,9 +8,21 @@ faqs:
       "🤔 What is Konnektoren?":
         de: "🤔 Was ist Konnektoren?"
         uk: "🤔 Що таке Konnektoren?"
+        es: "🤔 ¿Qué es Konnektoren?"
+        ar: "🤔 ما هو Konnektoren؟"
+        zh: "🤔 什么是 Konnektoren？"
+        pl: "🤔 Czym jest Konnektoren?"
+        tr: "🤔 Konnektoren nedir?"
+        vi: "🤔 Konnektoren là gì?"
       "Konnektoren is a web3-oriented platform designed to help you learn and practice German connectors (Konnektoren) in an engaging way. It runs directly in your browser using WebAssembly for high performance and privacy. 🚀💻":
         de: "Konnektoren ist eine Web3-orientierte Plattform, die entwickelt wurde, um dir auf spielerische Weise beim Lernen und Üben deutscher Konnektoren zu helfen. Sie läuft direkt in deinem Browser mit WebAssembly für hohe Leistung und Privatsphäre. 🚀💻"
         uk: "Konnektoren - це веб3-орієнтована платформа, розроблена для того, щоб допомогти вам вивчати та практикувати німецькі сполучники (Konnektoren) у захоплюючий спосіб. Вона працює безпосередньо у вашому браузері, використовуючи WebAssembly для високої продуктивності та конфіденційності. 🚀💻"
+        es: "Konnektoren es una plataforma orientada a la web3, diseñada para ayudarte a aprender y practicar los conectores alemanes (Konnektoren) de forma amena. Funciona directamente en tu navegador con WebAssembly para ofrecer alto rendimiento y privacidad. 🚀💻"
+        ar: "Konnektoren منصة موجّهة نحو web3، صُمّمت لمساعدتك على تعلّم أدوات الربط الألمانية (Konnektoren) والتدرّب عليها بطريقة ممتعة. تعمل مباشرة في متصفحك باستخدام WebAssembly لأداء عالٍ وخصوصية أفضل. 🚀💻"
+        zh: "Konnektoren 是一个面向 web3 的平台，旨在帮助你以有趣的方式学习和练习德语连接词（Konnektoren）。它借助 WebAssembly 直接在你的浏览器中运行，兼顾高性能与隐私。🚀💻"
+        pl: "Konnektoren to platforma zorientowana na web3, która pomaga w ciekawy sposób uczyć się i ćwiczyć niemieckie spójniki (Konnektoren). Działa bezpośrednio w przeglądarce dzięki WebAssembly, co zapewnia wysoką wydajność i prywatność. 🚀💻"
+        tr: "Konnektoren, Almanca bağlaçları (Konnektoren) eğlenceli bir şekilde öğrenmene ve pratik yapmana yardımcı olmak için tasarlanmış web3 odaklı bir platformdur. Yüksek performans ve gizlilik için WebAssembly ile doğrudan tarayıcında çalışır. 🚀💻"
+        vi: "Konnektoren là nền tảng định hướng web3, được thiết kế để giúp bạn học và luyện tập các từ nối tiếng Đức (Konnektoren) một cách thú vị. Nền tảng chạy trực tiếp trong trình duyệt của bạn bằng WebAssembly, mang lại hiệu năng cao và quyền riêng tư. 🚀💻"
 
   - id: general-theme-switch
     timestamp: "2026-07-03T00:00:00+01:00"
@@ -21,6 +33,18 @@ faqs:
       "🌗 Can I switch between light and dark mode?":
         de: "🌗 Kann ich zwischen hellem und dunklem Modus wechseln?"
         uk: "🌗 Чи можу я перемикатися між світлим і темним режимом?"
+        es: "🌗 ¿Puedo cambiar entre el modo claro y el oscuro?"
+        ar: "🌗 هل يمكنني التبديل بين الوضع الفاتح والداكن؟"
+        zh: "🌗 我可以在浅色和深色模式之间切换吗？"
+        pl: "🌗 Czy mogę przełączać się między trybem jasnym a ciemnym?"
+        tr: "🌗 Açık ve koyu mod arasında geçiş yapabilir miyim?"
+        vi: "🌗 Tôi có thể chuyển đổi giữa chế độ sáng và tối không?"
       "Absolutely! Head to Settings and pick your preferred theme — light or dark. Your choice is saved locally and applies across the whole app instantly. Easy on the eyes, day or night! 🌙☀️":
         de: "Klar! Geh zu den Einstellungen und wähle dein bevorzugtes Design — hell oder dunkel. Deine Wahl wird lokal gespeichert und gilt sofort für die gesamte App. Schonend für die Augen, Tag und Nacht! 🌙☀️"
         uk: "Звичайно! Перейдіть до Налаштувань і виберіть бажану тему — світлу або темну. Ваш вибір зберігається локально і миттєво застосовується до всього застосунку. Приємно для очей, вдень чи вночі! 🌙☀️"
+        es: "¡Por supuesto! Ve a Configuración y elige el tema que prefieras: claro u oscuro. Tu elección se guarda localmente y se aplica al instante en toda la aplicación. ¡Agradable para la vista, de día y de noche! 🌙☀️"
+        ar: "بالتأكيد! انتقل إلى الإعدادات واختر المظهر الذي تفضّله، فاتحًا كان أو داكنًا. يُحفظ اختيارك محليًا ويُطبَّق فورًا على التطبيق بأكمله. مريح للعين ليلًا ونهارًا! 🌙☀️"
+        zh: "当然可以！前往“设置”，选择你喜欢的主题：浅色或深色。你的选择会保存在本地，并立即应用于整个应用。无论白天黑夜，都很护眼！🌙☀️"
+        pl: "Oczywiście! Przejdź do Ustawień i wybierz preferowany motyw — jasny lub ciemny. Twój wybór jest zapisywany lokalnie i od razu działa w całej aplikacji. Przyjemnie dla oczu, w dzień i w nocy! 🌙☀️"
+        tr: "Elbette! Ayarlar'a git ve tercih ettiğin temayı seç: açık veya koyu. Seçimin yerel olarak kaydedilir ve tüm uygulamaya anında uygulanır. Gece gündüz gözlerini yormaz! 🌙☀️"
+        vi: "Tất nhiên rồi! Hãy vào Cài đặt và chọn giao diện bạn thích: sáng hoặc tối. Lựa chọn của bạn được lưu cục bộ và áp dụng ngay cho toàn bộ ứng dụng. Dịu mắt cả ngày lẫn đêm! 🌙☀️"

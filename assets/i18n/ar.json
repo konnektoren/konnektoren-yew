@@ -164,5 +164,14 @@
   "Show more": "عرض المزيد",
   "Show List": "عرض القائمة",
   "Hide List": "إخفاء القائمة",
-  "Unknown": "غير معروف"
+  "Unknown": "غير معروف",
+  "Navigation preview": "معاينة التنقل",
+  "Move earlier": "تقديم",
+  "Move later": "تأخير",
+  "Use the arrows to change the order of your favourites.": "استخدم الأسهم لتغيير ترتيب المفضلة.",
+  "Home": "الصفحة الرئيسية",
+  "Others": "أخرى",
+  "Favourites": "المفضلة",
+  "Choose favourites for your navigation.": "اختر المفضلة لشريط التنقل.",
+  "Discover tips, tutorials, and insights about language learning and connecting cultures.": "اكتشف نصائح ودروسًا وأفكارًا حول تعلّم اللغات والتواصل بين الثقافات."
 }
